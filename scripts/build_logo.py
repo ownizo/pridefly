@@ -53,7 +53,6 @@ for suffix, color in (('', NAVY), ('-white', '#FFFFFF')):
     body = mark('l' + suffix) + f'<path d="{d}" transform="translate(118 72)" fill="{color}"/>'
     write(f'pridefly-logo{suffix}.svg', body, round(W), H)
 
-# Favicon: símbolo num quadrado navy arredondado
-fav = (f'<rect width="100" height="100" rx="22" fill="{NAVY}"/><g transform="translate(8 8) scale(.84)">{mark("f", "#FFFFFF")}</g>')
-write('favicon.svg', fav, 100, 100)
+# Favicon: o avião com as cores, fundo transparente (pedido do Hugo, 8 dez 2026)
+write('favicon.svg', mark('f'), 100, 100)
 print('ok', round(W))
