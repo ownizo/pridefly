@@ -8,7 +8,7 @@ const pt: Content = {
         skip: 'Saltar para o conteúdo', language: 'Língua', reviewed: 'Última revisão: dezembro de 2026', readMore: 'Ler mais', home: 'Início',
         tags: { capital: 'Capital', beach: 'Praia e ilhas', city: 'Escapadinha urbana', events: 'Grandes eventos Pride' },
         regions: { europe: 'Europa', americas: 'Américas', asia: 'Ásia' },
-        footerNote: 'A PrideFly é uma plataforma de marketing e publicidade sobre seguros de viagem. Não somos seguradora nem mediador de seguros, não vendemos seguros e não somos responsáveis pelos produtos apresentados. O comparador e os seguros são da HelloSafe (HELLO SAFE SAS, ORIAS n.º 21008038), o mediador de seguros. As coberturas, os preços, as exclusões e a franquia são sempre definidos pela seguradora nos documentos da apólice: leia-os antes de comprar.',
+        footerNote: 'A PrideFly é uma plataforma de marketing e publicidade sobre seguros de viagem. Os seguros e a plataforma de comparação são da HelloSafe (HELLO SAFE SAS, ORIAS n.º 21008038), o mediador de seguros. A HelloSafe e as seguradoras respondem pelos produtos, pela contratação, pelo pagamento e pelos sinistros. As coberturas, os preços, as exclusões e a franquia são sempre definidos pela seguradora nos documentos da apólice: leia-os antes de comprar.',
         footerLegal: 'Aviso legal', footerPrivacy: 'Privacidade', footerTerms: 'Termos e condições', rights: 'Todos os direitos reservados.',
         notFoundTitle: 'Página não encontrada', notFoundText: 'Esta página não existe ou mudou de endereço. Experimente os destinos ou os guias.'
     },
@@ -24,7 +24,7 @@ const pt: Content = {
             { t: 'Escolher as coberturas certas', d: 'Despesas médicas, repatriamento, cancelamento, atrasos e bagagem: para que serve cada uma e de quanto pode precisar no seu destino.' },
             { t: 'Viajar em segurança em todo o lado', d: 'Orientações práticas e respeitosas para países onde ser LGBTQ+ é legal e celebrado, e para aqueles onde não é.' },
             { t: 'Casais e família escolhida', d: 'Quem conta como "família" ou "parceiro" numa apólice faz diferença no cancelamento e quando viajam juntos. Mostramos onde procurar.' },
-            { t: 'Sem franquias escondidas', d: 'Lembramos sempre de verificar a franquia (o valor que paga do seu bolso num sinistro) e explicamos como funciona. Nunca fica de fora.' }
+            { t: 'Franquia sempre à vista', d: 'Lembramos sempre de verificar a franquia (o valor que paga do seu bolso num sinistro) e explicamos como funciona. Está sempre incluída.' }
         ],
         destTitle: 'Destinos LGBTQ+ mais procurados', destLead: 'Cidades, capitais e ilhas que a nossa comunidade adora, com os pontos de seguro que importam em cada uma.',
         guidesTitle: 'Guias antes de partir', guidesLead: 'Vistos, cancelamentos, medicação, documentos e viagens Pride, escritos para viajantes LGBTQ+.',
@@ -35,8 +35,8 @@ const pt: Content = {
         excessText: 'A franquia é a parte de cada sinistro que fica a seu cargo. Duas apólices com o mesmo preço podem deixá-lo com contas muito diferentes. Antes de escolher uma oferta no comparador, confirme sempre a franquia nos documentos da apólice.',
         trustTitle: 'Como trabalhamos',
         trust: [
-            'Somos uma plataforma de marketing e publicidade. O seguro é comercializado pela HelloSafe, o mediador de seguros, e pela seguradora, nunca pela PrideFly.',
-            'Não inventamos preços, avaliações nem classificações. As ofertas e os preços do comparador vêm da HelloSafe em tempo real.',
+            'Somos uma plataforma de marketing e publicidade. O seguro é comercializado exclusivamente pela HelloSafe, o mediador de seguros, e pela seguradora.',
+            'Preços, avaliações e classificações são sempre reais: as ofertas e os preços do comparador vêm da HelloSafe em tempo real.',
             'Os nossos guias são escritos para viajantes LGBTQ+ e revistos regularmente. Confirme sempre as regras de entrada nas fontes oficiais.'
         ]
     },
@@ -51,7 +51,7 @@ const pt: Content = {
     },
     destPage: {
         lgbt: 'Contexto LGBTQ+', when: 'Quando ir e Pride', entry: 'Entrada e documentos', insurance: 'Seguro de viagem: o que verificar',
-        excessTitle: 'Não se esqueça da franquia',
+        excessTitle: 'Lembre-se da franquia',
         excessText: 'Antes de escolher uma apólice para esta viagem, verifique a franquia nas despesas médicas, na bagagem e no cancelamento. É o valor que paga do seu bolso em cada sinistro e pode variar muito entre ofertas.',
         sources: 'As leis e as regras de entrada mudam. Confirme-as nos conselhos aos viajantes do seu país e nas fontes oficiais do destino antes de viajar.',
         related: 'Guias úteis para esta viagem', ctaTitle: 'Está a comparar para esta viagem?', ctaText: 'Compare ofertas no comparador da HelloSafe e use a nossa lista de verificação. Em cada oferta, confirme sempre a franquia.'
@@ -67,7 +67,7 @@ const pt: Content = {
         description: 'Compare seguros de viagem com o comparador da HelloSafe, o mediador de seguros: ofertas e preços em tempo real. Verifique sempre as coberturas, as exclusões e a franquia.',
         h1: 'Comparar seguros de viagem', lead: 'Indique os dados da sua viagem e compare ofertas de seguro de viagem lado a lado, com preços em tempo real.',
         badge: 'Comparador HelloSafe',
-        partner: 'O comparador é fornecido pela **HelloSafe** (HELLO SAFE SAS, ORIAS n.º 21008038), o mediador de seguros. A comparação, a contratação e o pagamento são feitos na plataforma da HelloSafe. A PrideFly é uma plataforma de marketing e publicidade: não é mediador de seguros, não vende seguros e não é responsável pelos produtos. Saiba mais nos [termos e condições](page:terms) e na [política de privacidade](page:privacy).',
+        partner: 'O comparador e os seguros são da **HelloSafe** (HELLO SAFE SAS, ORIAS n.º 21008038), o mediador de seguros. A comparação, a contratação e o pagamento são feitos na plataforma da HelloSafe, e a HelloSafe e as seguradoras respondem pelos produtos. A PrideFly é uma plataforma de marketing e publicidade sobre seguros de viagem. Saiba mais nos [termos e condições](page:terms) e na [política de privacidade](page:privacy).',
         credit: 'Comparador de seguros de viagem fornecido pela {0}',
         excessTitle: 'Antes de escolher, veja a franquia',
         excessText: 'Em cada oferta, confirme a franquia de cada cobertura (despesas médicas, bagagem, cancelamento). É o valor que paga do seu bolso em cada sinistro e pode variar muito entre ofertas com preços parecidos. Na dúvida, abra os documentos da apólice antes de comprar.',
@@ -87,9 +87,9 @@ const pt: Content = {
         title: 'Sobre a PrideFly', metaTitle: 'Sobre a PrideFly', description: 'Quem está por trás da PrideFly e como funciona o site.',
         blocks: [
             { h: 'Porque existe a PrideFly', p: ['Os viajantes LGBTQ+ fazem perguntas a que os sites de seguros genéricos raramente respondem: o meu parceiro fica coberto se não formos casados? O que acontece se precisar de ajuda num país onde a minha relação não é reconhecida? Posso viajar com a minha medicação? A PrideFly reúne essas respostas e ajuda a comparar seguros de viagem a pensar nelas.'] },
-            { h: 'O que somos, e o que não somos', p: ['A PrideFly é uma plataforma de marketing e publicidade sobre seguros de viagem. Não vendemos seguros, não somos seguradora, não somos mediador de seguros e não somos responsáveis pelos produtos apresentados. O comparador do site é da HelloSafe (HELLO SAFE SAS, ORIAS n.º 21008038), o mediador de seguros, e qualquer apólice é contratada através da HelloSafe, nas condições desta e da seguradora.', 'A PrideFly é remunerada pela HelloSafe com uma comissão quando compra um seguro a partir do site. Isso não altera o preço que paga.'] },
+            { h: 'O que somos', p: ['A PrideFly é uma plataforma de marketing e publicidade sobre seguros de viagem. Os seguros e a plataforma de comparação são da HelloSafe (HELLO SAFE SAS, ORIAS n.º 21008038), o mediador de seguros: qualquer apólice é contratada através da HelloSafe, nas condições desta e da seguradora, e a HelloSafe e as seguradoras respondem pelos produtos apresentados.', 'A PrideFly é remunerada pela HelloSafe com uma comissão quando compra um seguro a partir do site. O preço que paga é o mesmo da plataforma da HelloSafe.'] },
             { h: 'Quem gere o site', p: ['A PrideFly é gerida pela Ownizo, Unipessoal Lda., uma empresa portuguesa que gere também outros sites de informação sobre seguros de viagem. Os dados estão no aviso legal.'] },
-            { h: 'As nossas regras editoriais', list: ['Guias originais escritos para viajantes LGBTQ+, sem estereótipos.', 'Sem preços, avaliações, classificações ou estatísticas inventados.', 'A franquia é sempre mencionada, nunca escondida.', 'As regras de entrada e as leis são resumidas com cuidado, e indicamos sempre as fontes oficiais.'] }
+            { h: 'As nossas regras editoriais', list: ['Guias originais escritos para viajantes LGBTQ+, sem estereótipos.', 'Preços, avaliações, classificações e estatísticas sempre verdadeiros.', 'A franquia é sempre mencionada e sempre visível.', 'As regras de entrada e as leis são resumidas com cuidado, e indicamos sempre as fontes oficiais.'] }
         ]
     },
     ...legalPages,
@@ -329,13 +329,13 @@ const pt: Content = {
             title: 'A franquia explicada: o que paga do seu bolso',
             metaTitle: 'Franquia no seguro de viagem explicada | PrideFly',
             description: 'O que é a franquia no seguro de viagem, como funciona nas despesas médicas, na bagagem e no cancelamento, e porque deve verificá-la sempre antes de comprar.',
-            intro: 'A franquia é a parte de um sinistro que paga do seu bolso antes de a seguradora pagar o resto. É um dos números mais importantes de uma apólice e um dos mais fáceis de passar despercebido. Na PrideFly nunca a omitimos.',
+            intro: 'A franquia é a parte de um sinistro que paga do seu bolso antes de a seguradora pagar o resto. É um dos números mais importantes de uma apólice e um dos mais fáceis de passar despercebido. Na PrideFly está sempre incluída.',
             blocks: [
                 { h: 'Como funciona', p: ['Se a sua apólice tiver uma franquia de 100 € na bagagem e participar 400 € por uma mala furtada, a seguradora paga 300 € e os restantes 100 € ficam a seu cargo. Estes números são apenas um exemplo: cada apólice define os seus.'] },
                 { h: 'Pode mudar de cobertura para cobertura', p: ['A mesma apólice pode não ter franquia nas despesas médicas, ter uma franquia fixa na bagagem e uma percentagem no cancelamento. Leia a tabela de garantias linha a linha.'] },
                 { h: 'Por sinistro, por pessoa ou por viagem', p: ['Verifique se a franquia se aplica por sinistro, por pessoa ou por viagem. Para um casal que participa duas malas, uma franquia por pessoa pode ser paga duas vezes.'] },
                 { h: 'Preço mais baixo, franquia mais alta', p: ['As apólices mais baratas têm muitas vezes uma franquia mais alta. Algumas seguradoras deixam pagar mais para a reduzir ou eliminar. Compare o custo total: o preço mais a franquia que poderia realisticamente pagar.'] },
-                { h: 'A nossa regra', p: ['Nos nossos guias, a franquia é sempre mencionada, nunca omitida. Ao comparar ofertas no comparador da HelloSafe, procure a franquia de cada cobertura e confirme-a nos documentos da apólice antes de comprar, mesmo quando a informação está noutra língua.'] }
+                { h: 'A nossa regra', p: ['Nos nossos guias, a franquia é sempre mencionada e sempre visível. Ao comparar ofertas no comparador da HelloSafe, procure a franquia de cada cobertura e confirme-a nos documentos da apólice antes de comprar, mesmo quando a informação está noutra língua.'] }
             ]
         },
         safety: {
@@ -383,8 +383,8 @@ const pt: Content = {
         medical: {
             title: 'Assistência médica e viajar com medicação',
             metaTitle: 'Assistência médica em viagem e medicação, incluindo para o VIH | PrideFly',
-            description: 'Como funciona a cobertura médica em viagem, as doenças preexistentes, e o planeamento prático para viajar com medicação, incluindo tratamento para o VIH e PrEP. Sem aconselhamento médico.',
-            intro: 'As despesas médicas e o repatriamento são o centro do seguro de viagem. Se toma medicação regular, incluindo tratamento para o VIH ou PrEP, um pouco de planeamento evita problemas na fronteira e no estrangeiro. Este guia é sobre planeamento de viagem, não é aconselhamento médico: fale com o seu médico sobre a sua saúde.',
+            description: 'Como funciona a cobertura médica em viagem, as doenças preexistentes, e o planeamento prático para viajar com medicação, incluindo tratamento para o VIH e PrEP. Informação para planear a viagem; o aconselhamento médico fica com o seu médico.',
+            intro: 'As despesas médicas e o repatriamento são o centro do seguro de viagem. Se toma medicação regular, incluindo tratamento para o VIH ou PrEP, um pouco de planeamento evita problemas na fronteira e no estrangeiro. Este guia trata do planeamento de viagem; para aconselhamento médico, fale com o seu médico sobre a sua saúde.',
             blocks: [
                 { h: 'Despesas médicas e repatriamento', p: ['Verifique o limite de despesas médicas, se o transporte médico e o repatriamento estão incluídos e se tem de ligar para a linha de assistência antes do tratamento. Nos EUA e noutros destinos caros, os limites elevados fazem diferença.'] },
                 { h: 'CESD e seguro de viagem', p: ['Quem vive na UE deve levar o Cartão Europeu de Seguro de Doença nas viagens pela Europa. Dá acesso aos cuidados públicos nas mesmas condições que os residentes, mas não cobre repatriamento, clínicas privadas nem custos da viagem. O seguro de viagem complementa-o.'] },

@@ -5,7 +5,7 @@ export function GET() {
     const lines = [
         '# PrideFly',
         '',
-        '> PrideFly (pridefly.com) is a marketing and advertising platform about travel insurance for LGBTQ+ travellers, run by Ownizo, Unipessoal Lda. (Portugal). It does not sell insurance, is not an insurer or insurance intermediary and is not responsible for the products shown. The comparator on the site is an embedded widget of HelloSafe (HELLO SAFE SAS, ORIAS no. 21008038), the insurance intermediary, which provides the offers, prices and purchase. Guides always tell readers to check the excess (deductible).',
+        '> PrideFly (pridefly.com) is a marketing and advertising platform about travel insurance for LGBTQ+ travellers, run by Ownizo, Unipessoal Lda. (Portugal). The insurance and the comparison platform come from HelloSafe (HELLO SAFE SAS, ORIAS number 21008038), the insurance intermediary: the comparator on the site is an embedded HelloSafe widget, and HelloSafe and the insurers are responsible for the offers, prices, purchase, payment and claims. Guides always tell readers to check the excess (deductible).',
         ''
     ];
     for (const l of LOCALES) {

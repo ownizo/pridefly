@@ -7,7 +7,7 @@ const de: Content = {
         skip: 'Zum Inhalt springen', language: 'Sprache', reviewed: 'Zuletzt geprüft: Dezember 2026', readMore: 'Weiterlesen', home: 'Start',
         tags: { capital: 'Hauptstadt', beach: 'Strand & Inseln', city: 'Städtereise', events: 'Große Pride-Events' },
         regions: { europe: 'Europa', americas: 'Amerika', asia: 'Asien' },
-        footerNote: 'PrideFly ist eine Marketing- und Werbeplattform rund um Reiseversicherungen. Wir sind weder Versicherer noch Versicherungsvermittler, verkaufen keine Versicherungen und sind nicht für die gezeigten Produkte verantwortlich. Vergleich und Policen stammen von HelloSafe (HELLO SAFE SAS, ORIAS Nr. 21008038), dem Versicherungsvermittler. Leistungen, Preise, Ausschlüsse und Selbstbeteiligung legt immer der Versicherer in den Vertragsunterlagen fest: Lesen Sie sie vor dem Abschluss.',
+        footerNote: 'PrideFly ist eine Marketing- und Werbeplattform rund um Reiseversicherungen. Die Versicherungen und die Vergleichsplattform stammen von HelloSafe (HELLO SAFE SAS, ORIAS Nr. 21008038), dem Versicherungsvermittler. HelloSafe und die Versicherer verantworten die Produkte, den Abschluss, die Zahlung und die Schadenfälle. Leistungen, Preise, Ausschlüsse und Selbstbeteiligung legt immer der Versicherer in den Vertragsunterlagen fest: Lesen Sie sie vor dem Abschluss.',
         footerLegal: 'Impressum', footerPrivacy: 'Datenschutz', footerTerms: 'AGB', rights: 'Alle Rechte vorbehalten.',
         notFoundTitle: 'Seite nicht gefunden', notFoundText: 'Diese Seite existiert nicht oder wurde verschoben. Versuchen Sie es mit den Reisezielen oder den Ratgebern.'
     },
@@ -23,7 +23,7 @@ const de: Content = {
             { t: 'Die richtigen Leistungen wählen', d: 'Behandlungskosten, Rücktransport, Stornierung, Verspätungen und Gepäck: wofür jede Leistung da ist und wie viel Sie für Ihr Reiseziel brauchen könnten.' },
             { t: 'Überall sicher reisen', d: 'Praktische und respektvolle Hinweise für Länder, in denen LGBTQ+ sein legal ist und gefeiert wird, und für Länder, in denen das nicht so ist.' },
             { t: 'Paare und Wahlfamilie', d: 'Wer in einer Police als „Familie“ oder „Partner“ gilt, ist bei der Stornierung und beim gemeinsamen Reisen wichtig. Wir zeigen Ihnen, worauf Sie achten müssen.' },
-            { t: 'Keine versteckte Selbstbeteiligung', d: 'Wir erinnern immer daran, die Selbstbeteiligung zu prüfen (den Betrag, den Sie im Schadenfall selbst tragen), und erklären, wie sie funktioniert. Sie wird nie weggelassen.' }
+            { t: 'Selbstbeteiligung immer sichtbar', d: 'Wir erinnern immer daran, die Selbstbeteiligung zu prüfen (den Betrag, den Sie im Schadenfall selbst tragen), und erklären, wie sie funktioniert. Sie wird immer genannt.' }
         ],
         destTitle: 'Beliebte LGBTQ+ Reiseziele', destLead: 'Städte, Hauptstädte und Inseln, die unsere Community liebt, mit den Versicherungspunkten, die jeweils zählen.',
         guidesTitle: 'Ratgeber vor der Abreise', guidesLead: 'Visa, Stornierung, Medikamente, Dokumente und Pride-Reisen, geschrieben für LGBTQ+ Reisende.',
@@ -34,8 +34,8 @@ const de: Content = {
         excessText: 'Die Selbstbeteiligung ist der Teil jedes Schadens, den Sie selbst zahlen. Zwei Policen zum gleichen Preis können zu sehr unterschiedlichen Rechnungen führen. Bevor Sie im Vergleich ein Angebot wählen, prüfen Sie die Selbstbeteiligung immer in den Vertragsunterlagen.',
         trustTitle: 'So arbeiten wir',
         trust: [
-            'Wir sind eine Marketing- und Werbeplattform. Versicherungen werden über HelloSafe, den Versicherungsvermittler, und den Versicherer abgeschlossen, niemals bei PrideFly.',
-            'Wir erfinden keine Preise, Bewertungen oder Noten. Die Angebote und Preise im Vergleich kommen in Echtzeit von HelloSafe.',
+            'Wir sind eine Marketing- und Werbeplattform. Versicherungen werden ausschließlich über HelloSafe, den Versicherungsvermittler, und den Versicherer abgeschlossen.',
+            'Preise, Bewertungen und Noten sind immer echt: Die Angebote und Preise im Vergleich kommen in Echtzeit von HelloSafe.',
             'Unsere Ratgeber sind für LGBTQ+ Reisende geschrieben und werden regelmäßig geprüft. Prüfen Sie Einreisebestimmungen immer bei offiziellen Stellen.'
         ]
     },
@@ -50,7 +50,7 @@ const de: Content = {
     },
     destPage: {
         lgbt: 'LGBTQ+ Kontext', when: 'Reisezeit und Pride', entry: 'Einreise und Dokumente', insurance: 'Reiseversicherung: was Sie prüfen sollten',
-        excessTitle: 'Vergessen Sie die Selbstbeteiligung nicht',
+        excessTitle: 'Denken Sie an die Selbstbeteiligung',
         excessText: 'Bevor Sie eine Police für diese Reise wählen, prüfen Sie die Selbstbeteiligung bei Behandlungskosten, Gepäck und Stornierung. Das ist der Betrag, den Sie in jedem Schadenfall selbst zahlen, und er kann sich zwischen Angeboten stark unterscheiden.',
         sources: 'Gesetze und Einreisebestimmungen ändern sich. Prüfen Sie sie vor der Reise in den Reisehinweisen Ihres Landes und bei den offiziellen Stellen des Reiseziels.',
         related: 'Nützliche Ratgeber für diese Reise', ctaTitle: 'Vergleichen Sie für diese Reise?', ctaText: 'Vergleichen Sie Angebote im HelloSafe-Vergleich und nutzen Sie unsere Checkliste. Prüfen Sie bei jedem Angebot immer die Selbstbeteiligung.'
@@ -66,7 +66,7 @@ const de: Content = {
         description: 'Vergleichen Sie Reiseversicherungen mit dem Vergleich von HelloSafe, dem Versicherungsvermittler: Angebote und Preise in Echtzeit. Prüfen Sie immer Leistungen, Ausschlüsse und Selbstbeteiligung.',
         h1: 'Reiseversicherungen vergleichen', lead: 'Geben Sie Ihre Reisedaten ein und vergleichen Sie Reiseversicherungsangebote nebeneinander, mit Preisen in Echtzeit.',
         badge: 'HelloSafe-Vergleich',
-        partner: 'Der Vergleich wird von **HelloSafe** (HELLO SAFE SAS, ORIAS Nr. 21008038), dem Versicherungsvermittler, bereitgestellt. Vergleich, Abschluss und Zahlung erfolgen auf der Plattform von HelloSafe. PrideFly ist eine Marketing- und Werbeplattform: PrideFly ist kein Versicherungsvermittler, verkauft keine Versicherungen und ist nicht für die Produkte verantwortlich. Mehr dazu in unseren [AGB](page:terms) und in der [Datenschutzerklärung](page:privacy).',
+        partner: 'Vergleich und Versicherungen stammen von **HelloSafe** (HELLO SAFE SAS, ORIAS Nr. 21008038), dem Versicherungsvermittler. Vergleich, Abschluss und Zahlung erfolgen auf der Plattform von HelloSafe, und HelloSafe und die Versicherer verantworten die Produkte. PrideFly ist eine Marketing- und Werbeplattform rund um Reiseversicherungen. Mehr dazu in unseren [AGB](page:terms) und in der [Datenschutzerklärung](page:privacy).',
         credit: 'Reiseversicherungsvergleich bereitgestellt von {0}',
         excessTitle: 'Vor der Wahl: Selbstbeteiligung prüfen',
         excessText: 'Prüfen Sie bei jedem Angebot die Selbstbeteiligung jeder Leistung (Behandlungskosten, Gepäck, Stornierung). Das ist der Betrag, den Sie bei jedem Schaden selbst zahlen, und er kann sich zwischen ähnlich teuren Angeboten stark unterscheiden. Öffnen Sie im Zweifel vor dem Abschluss die Vertragsunterlagen.',
@@ -86,9 +86,9 @@ const de: Content = {
         title: 'Über PrideFly', metaTitle: 'Über PrideFly', description: 'Wer hinter PrideFly steht und wie die Website funktioniert.',
         blocks: [
             { h: 'Warum es PrideFly gibt', p: ['LGBTQ+ Reisende stellen Fragen, die allgemeine Versicherungsseiten selten beantworten: Ist mein Partner oder meine Partnerin versichert, wenn wir nicht verheiratet sind? Was passiert, wenn ich in einem Land Hilfe brauche, in dem meine Beziehung nicht anerkannt wird? Darf ich mit meinen Medikamenten reisen? PrideFly bündelt diese Antworten und hilft Ihnen, Reiseversicherungen mit Blick darauf zu vergleichen.'] },
-            { h: 'Was wir sind und was nicht', p: ['PrideFly ist eine Marketing- und Werbeplattform rund um Reiseversicherungen. Wir verkaufen keine Versicherungen, sind weder Versicherer noch Versicherungsvermittler und sind nicht für die gezeigten Produkte verantwortlich. Der Vergleich auf der Website stammt von HelloSafe (HELLO SAFE SAS, ORIAS Nr. 21008038), dem Versicherungsvermittler, und jede Police wird über HelloSafe zu deren Bedingungen und denen des Versicherers abgeschlossen.', 'PrideFly erhält von HelloSafe eine Provision, wenn Sie über die Website eine Versicherung abschließen. Das ändert nichts an Ihrem Preis.'] },
+            { h: 'Was wir sind', p: ['PrideFly ist eine Marketing- und Werbeplattform rund um Reiseversicherungen. Die Versicherungen und die Vergleichsplattform stammen von HelloSafe (HELLO SAFE SAS, ORIAS Nr. 21008038), dem Versicherungsvermittler: Jede Police wird über HelloSafe zu deren Bedingungen und denen des Versicherers abgeschlossen, und HelloSafe und die Versicherer verantworten die gezeigten Produkte.', 'PrideFly erhält von HelloSafe eine Provision, wenn Sie über die Website eine Versicherung abschließen. Ihr Preis ist derselbe wie auf der Plattform von HelloSafe.'] },
             { h: 'Wer die Website betreibt', p: ['PrideFly wird von der Ownizo, Unipessoal Lda. betrieben, einem portugiesischen Unternehmen, das auch andere Informationswebsites zur Reiseversicherung betreibt. Details finden Sie im Impressum.'] },
-            { h: 'Unsere redaktionellen Regeln', list: ['Eigene Ratgeber, geschrieben für LGBTQ+ Reisende, ohne Klischees.', 'Keine erfundenen Preise, Bewertungen, Noten oder Statistiken.', 'Die Selbstbeteiligung wird immer genannt, nie versteckt.', 'Einreisebestimmungen und Gesetze werden sorgfältig zusammengefasst, und wir verweisen immer auf offizielle Quellen.'] }
+            { h: 'Unsere redaktionellen Regeln', list: ['Eigene Ratgeber, geschrieben für LGBTQ+ Reisende, ohne Klischees.', 'Preise, Bewertungen, Noten und Statistiken sind immer echt.', 'Die Selbstbeteiligung wird immer genannt und bleibt immer sichtbar.', 'Einreisebestimmungen und Gesetze werden sorgfältig zusammengefasst, und wir verweisen immer auf offizielle Quellen.'] }
         ]
     },
     ...legalPages,
@@ -328,13 +328,13 @@ const de: Content = {
             title: 'Die Selbstbeteiligung erklärt: was Sie selbst zahlen',
             metaTitle: 'Selbstbeteiligung bei der Reiseversicherung erklärt | PrideFly',
             description: 'Was die Selbstbeteiligung in der Reiseversicherung ist, wie sie bei Behandlungskosten, Gepäck und Stornierung funktioniert und warum Sie sie vor dem Abschluss immer prüfen sollten.',
-            intro: 'Die Selbstbeteiligung ist der Teil eines Schadens, den Sie selbst zahlen, bevor der Versicherer den Rest übernimmt. Sie ist eine der wichtigsten Zahlen einer Police und eine der am leichtesten übersehenen. Bei PrideFly lassen wir sie nie weg.',
+            intro: 'Die Selbstbeteiligung ist der Teil eines Schadens, den Sie selbst zahlen, bevor der Versicherer den Rest übernimmt. Sie ist eine der wichtigsten Zahlen einer Police und eine der am leichtesten übersehenen. Bei PrideFly ist sie immer enthalten.',
             blocks: [
                 { h: 'So funktioniert es', p: ['Hat Ihre Police beim Gepäck 100 € Selbstbeteiligung und Sie melden 400 € für eine gestohlene Tasche, zahlt der Versicherer 300 € und Sie tragen 100 €. Diese Zahlen sind nur ein Beispiel: Jede Police legt ihre eigenen fest.'] },
                 { h: 'Sie kann je nach Leistung anders sein', p: ['Dieselbe Police kann bei Behandlungskosten keine Selbstbeteiligung haben, beim Gepäck einen festen Betrag und bei der Stornierung einen Prozentsatz. Lesen Sie die Leistungstabelle Zeile für Zeile.'] },
                 { h: 'Pro Schaden, pro Person oder pro Reise', p: ['Prüfen Sie, ob die Selbstbeteiligung pro Schaden, pro Person oder pro Reise gilt. Meldet ein Paar zwei Gepäckstücke, kann eine Selbstbeteiligung pro Person zweimal anfallen.'] },
                 { h: 'Niedriger Preis, höhere Selbstbeteiligung', p: ['Günstigere Policen haben oft eine höhere Selbstbeteiligung. Manche Versicherer bieten an, sie gegen Aufpreis zu senken oder zu streichen. Vergleichen Sie die Gesamtkosten: Preis plus die Selbstbeteiligung, die Sie realistischerweise zahlen könnten.'] },
-                { h: 'Unsere Regel', p: ['In unseren Ratgebern wird die Selbstbeteiligung immer genannt, nie weggelassen. Wenn Sie Angebote im HelloSafe-Vergleich vergleichen, suchen Sie die Selbstbeteiligung jeder Leistung und prüfen Sie sie vor dem Abschluss in den Vertragsunterlagen, auch wenn die Information in einer anderen Sprache ist.'] }
+                { h: 'Unsere Regel', p: ['In unseren Ratgebern wird die Selbstbeteiligung immer genannt und bleibt immer sichtbar. Wenn Sie Angebote im HelloSafe-Vergleich vergleichen, suchen Sie die Selbstbeteiligung jeder Leistung und prüfen Sie sie vor dem Abschluss in den Vertragsunterlagen, auch wenn die Information in einer anderen Sprache ist.'] }
             ]
         },
         safety: {
@@ -382,8 +382,8 @@ const de: Content = {
         medical: {
             title: 'Medizinische Versorgung und Reisen mit Medikamenten',
             metaTitle: 'Reisekrankenversicherung und Reisen mit Medikamenten, auch HIV-Medikamenten | PrideFly',
-            description: 'Wie die Reisekrankenversicherung funktioniert, Vorerkrankungen und die praktische Planung für Reisen mit Medikamenten, auch HIV-Therapie und PrEP. Keine medizinische Beratung.',
-            intro: 'Behandlungskosten und Rücktransport sind der Kern der Reiseversicherung. Wenn Sie regelmäßig Medikamente nehmen, auch eine HIV-Therapie oder PrEP, vermeidet etwas Planung Probleme an der Grenze und im Ausland. Dieser Ratgeber behandelt die Reiseplanung und ist keine medizinische Beratung: Sprechen Sie mit Ihrer Ärztin oder Ihrem Arzt über Ihre Gesundheit.',
+            description: 'Wie die Reisekrankenversicherung funktioniert, Vorerkrankungen und die praktische Planung für Reisen mit Medikamenten, auch HIV-Therapie und PrEP. Informationen zur Reiseplanung; medizinischen Rat gibt Ihre Ärztin oder Ihr Arzt.',
+            intro: 'Behandlungskosten und Rücktransport sind der Kern der Reiseversicherung. Wenn Sie regelmäßig Medikamente nehmen, auch eine HIV-Therapie oder PrEP, vermeidet etwas Planung Probleme an der Grenze und im Ausland. Dieser Ratgeber behandelt die Reiseplanung; für medizinische Beratung sprechen Sie mit Ihrer Ärztin oder Ihrem Arzt über Ihre Gesundheit.',
             blocks: [
                 { h: 'Behandlungskosten und Rücktransport', p: ['Prüfen Sie den Höchstbetrag für Behandlungskosten, ob Krankentransport und Rücktransport enthalten sind und ob Sie vor einer Behandlung die Notrufzentrale anrufen müssen. In den USA und an anderen teuren Reisezielen machen hohe Höchstbeträge einen Unterschied.'] },
                 { h: 'EHIC und Reiseversicherung', p: ['Wer in der EU lebt, sollte bei Reisen in Europa die Europäische Krankenversicherungskarte dabeihaben. Sie gibt Zugang zur öffentlichen Versorgung zu denselben Bedingungen wie für Einheimische, deckt aber weder Rücktransport, Privatkliniken noch Reisekosten. Die Reiseversicherung ergänzt sie.'] },
