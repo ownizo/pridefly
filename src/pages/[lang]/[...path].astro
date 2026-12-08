@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import { CONTENT, rich } from '../../content';
 import type { Block } from '../../content/types';
 import { widgetSrc, widgetCreditHref } from '../../widget';
+import Photo from '../../components/Photo.astro';
+import { DEST_IMAGES, GUIDE_IMAGES, PHOTO_NOTE } from '../../images';
 import { LOCALES, DESTINATIONS, GUIDES, SECTIONS, destPath, guidePath, sectionPath, homePath, SITE, type Locale, type SectionKey } from '../../routes';
 
 export function getStaticPaths() {
@@ -67,9 +69,10 @@ const regions = ['europe', 'americas', 'asia'] as const;
         {regions.map((r) => (<>
             <h2>{c.ui.regions[r]}</h2>
             <div class="grid">{DESTINATIONS.filter((x) => x.region === r).map((x) => { const dd = c.destinations[x.key]; return (
-                <a class="card dest-card" href={destPath(lang, x.key)}><div class="meta">{dd.country}</div><h3>{dd.name}</h3><p>{dd.summary}</p>
+                <a class="card dest-card" href={destPath(lang, x.key)}><Photo img={DEST_IMAGES[x.key]} lang={lang} sizes="(max-width: 560px) calc(100vw - 44px), 360px" class="card-photo" /><div class="meta">{dd.country}</div><h3>{dd.name}</h3><p>{dd.summary}</p>
                 <div class="chips">{x.tags.map((t) => <span class="chip">{c.ui.tags[t]}</span>)}</div></a>); })}</div>
         </>))}
+        <p class="photo-note">{PHOTO_NOTE[lang]}</p>
         <div class="callout"><h3>{c.destIndex.cautionTitle}</h3><p>{c.destIndex.cautionText} <a href={guidePath(lang, 'safety')}>{c.guides.safety.title} →</a></p></div>
     </div>
 )}
@@ -79,7 +82,8 @@ const regions = ['europe', 'americas', 'asia'] as const;
         <div class="crumbs"><a href={homePath(lang)}>{c.ui.home}</a></div>
         <h1>{c.guidesIndex.h1}</h1>
         <p class="lead">{c.guidesIndex.lead}</p>
-        <div class="grid">{GUIDES.map((x) => <a class="card" href={guidePath(lang, x.key)}><h3>{c.guides[x.key].title}</h3><p>{c.guides[x.key].description}</p></a>)}</div>
+        <div class="grid">{GUIDES.map((x) => <a class="card guide-card" href={guidePath(lang, x.key)}><Photo img={GUIDE_IMAGES[x.key]} lang={lang} sizes="(max-width: 560px) calc(100vw - 44px), 360px" class="card-photo" /><h3>{c.guides[x.key].title}</h3><p>{c.guides[x.key].description}</p></a>)}</div>
+        <p class="photo-note">{PHOTO_NOTE[lang]}</p>
     </div>
 )}
 
@@ -119,6 +123,7 @@ const regions = ['europe', 'americas', 'asia'] as const;
         <div class="kicker">{d.country}</div>
         <h1>{d.name}</h1>
         <div class="chips">{dm.tags.map((t) => <span class="chip">{c.ui.tags[t]}</span>)}</div>
+        <Photo img={DEST_IMAGES[key]} lang={lang} sizes="(max-width: 800px) calc(100vw - 44px), 716px" eager credit class="page-photo" />
         <p class="lead" style="margin-top:18px">{d.intro}</p>
         <h2>{c.destPage.lgbt}</h2><p>{d.lgbt}</p>
         <h2>{c.destPage.when}</h2><p>{d.when} {review && <a href={review.url}>{review.source}</a>}</p>
@@ -138,6 +143,7 @@ const regions = ['europe', 'americas', 'asia'] as const;
     <div class="wrap narrow article">
         <div class="crumbs"><a href={homePath(lang)}>{c.ui.home}</a> / <a href={sectionPath(lang, 'guides')}>{c.ui.nav.guides}</a></div>
         <h1>{g.title}</h1>
+        <Photo img={GUIDE_IMAGES[key]} lang={lang} sizes="(max-width: 800px) calc(100vw - 44px), 716px" eager credit class="page-photo" />
         <p class="lead" set:html={rich(g.intro, lang)} />
         {g.blocks.map((b) => <><h2>{b.h}</h2>{b.p?.map((p) => <p set:html={rich(p, lang)} />)}{b.list && <ul>{b.list.map((li) => <li set:html={rich(li, lang)} />)}</ul>}</>)}
         <p><a class="btn" href={compareUrl}>{c.home.ctaCompare}</a></p>

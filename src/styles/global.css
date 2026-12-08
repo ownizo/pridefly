@@ -46,7 +46,23 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(30,20,6
 .card p { margin: .2em 0 0; color: var(--muted); font-size: .95rem; }
 .card .meta { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
 .dest-card { padding-top: 30px; }
-.dest-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--rainbow); }
+.dest-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--rainbow); z-index: 1; }
+/* Fotografias */
+.photo { margin: 0; }
+.photo img { display: block; width: 100%; height: auto; }
+.photo figcaption { font-size: .75rem; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+.photo figcaption a { color: inherit; }
+.card-photo { margin: -22px -22px 16px; }
+.dest-card .card-photo { margin-top: -30px; }
+.card-photo img { aspect-ratio: 3 / 2; object-fit: cover; background: #EDE7F3; }
+.page-photo { margin: 20px 0 6px; }
+.page-photo img { aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); background: #EDE7F3; }
+.photo-note { font-size: .8rem; color: var(--muted); margin-top: 14px; }
+.hero-photo { background: #EDE7F3; aspect-ratio: 4 / 3; display: block; }
+.hero-photo::before { inset: auto 0 0 0; height: 6px; transform: none; opacity: 1; filter: none; z-index: 1; }
+.hero-photo .photo, .hero-photo .photo img { width: 100%; height: 100%; }
+.hero-photo .photo img { object-fit: cover; filter: none; }
+.hero-photo figcaption { position: absolute; right: 10px; bottom: 14px; margin: 0; background: rgba(30,20,66,.62); color: #fff; padding: 2px 8px; border-radius: 999px; font-size: .68rem; z-index: 1; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 .chip { font-size: .72rem; font-weight: 700; background: #F4EEF9; color: var(--accent); border-radius: 999px; padding: 2px 9px; }
 .panel { background: var(--navy); color: #EDE9F7; border-radius: 26px; padding: 34px; position: relative; overflow: hidden; }
@@ -85,6 +101,11 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(30,20,6
 .lang-choice ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 @media (max-width: 860px) {
     .hero-grid { grid-template-columns: 1fr; } .hero-art { max-width: 320px; }
+    /* No telemóvel a foto do hero fica baixa (faixa larga) para o comparador continuar logo a seguir. */
+    .hero { padding: 36px 0 24px; }
+    .hero-grid { gap: 22px; }
+    .hero-photo { max-width: none; aspect-ratio: 16 / 7; max-height: 190px; border-radius: 20px; }
+    .hero-photo .photo img { object-position: 50% 62%; }
     .main-nav a:not(.btn) { display: none; }
     .form-preview { grid-template-columns: 1fr 1fr; }
 }

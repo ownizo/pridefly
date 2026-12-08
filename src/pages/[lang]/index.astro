@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import { CONTENT } from '../../content';
 import { LOCALES, DESTINATIONS, GUIDES, destPath, guidePath, sectionPath, SITE, type Locale } from '../../routes';
 import { widgetSrc, widgetCreditHref } from '../../widget';
+import Photo from '../../components/Photo.astro';
+import { HERO_IMAGE, DEST_IMAGES, GUIDE_IMAGES, PHOTO_NOTE } from '../../images';
 export const getStaticPaths = () => LOCALES.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Locale;
 const c = CONTENT[lang];
@@ -23,7 +25,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Pr
                     <a class="btn btn-ghost" href={sectionPath(lang, 'guides')}>{h.ctaGuides}</a>
                 </div>
             </div>
-            <div class="hero-art" aria-hidden="true"><img src="/brand/pridefly-mark-dark.svg" alt="" /></div>
+            <div class="hero-art hero-photo"><Photo img={HERO_IMAGE} lang={lang} sizes="(max-width: 860px) calc(100vw - 44px), 460px" eager credit /></div>
         </div>
     </section>
 
@@ -50,9 +52,10 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Pr
         <p class="section-lead">{h.destLead}</p>
         <div class="grid">
             {featuredDest.map((k) => { const d = c.destinations[k]; const m = DESTINATIONS.find((x) => x.key === k)!; return (
-                <a class="card dest-card" href={destPath(lang, k)}><div class="meta">{d.country}</div><h3>{d.name}</h3><p>{d.summary}</p>
+                <a class="card dest-card" href={destPath(lang, k)}><Photo img={DEST_IMAGES[k]} lang={lang} sizes="(max-width: 560px) calc(100vw - 44px), 360px" class="card-photo" /><div class="meta">{d.country}</div><h3>{d.name}</h3><p>{d.summary}</p>
                 <div class="chips">{m.tags.map((t) => <span class="chip">{c.ui.tags[t]}</span>)}</div></a>); })}
         </div>
+        <p class="photo-note">{PHOTO_NOTE[lang]}</p>
         <p><a href={sectionPath(lang, 'destinations')}>{c.ui.nav.destinations} →</a></p>
     </div></section>
 
@@ -60,7 +63,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Pr
     <section class="section"><div class="wrap">
         <h2>{h.guidesTitle}</h2>
         <p class="section-lead">{h.guidesLead}</p>
-        <div class="grid">{featuredGuides.map((k) => <a class="card" href={guidePath(lang, k)}><h3>{c.guides[k].title}</h3><p>{c.guides[k].description}</p></a>)}</div>
+        <div class="grid">{featuredGuides.map((k) => <a class="card guide-card" href={guidePath(lang, k)}><Photo img={GUIDE_IMAGES[k]} lang={lang} sizes="(max-width: 560px) calc(100vw - 44px), 360px" class="card-photo" /><h3>{c.guides[k].title}</h3><p>{c.guides[k].description}</p></a>)}</div>
         <p><a href={sectionPath(lang, 'guides')}>{c.ui.nav.guides} →</a></p>
     </div></section>
 

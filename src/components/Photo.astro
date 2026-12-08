@@ -1,0 +1,24 @@
+---
+// Fotografia responsiva (WebP) com texto alternativo na língua da página e crédito quando a licença o pede.
+import { srcset, src, type SiteImage } from '../images';
+import type { Locale } from '../routes';
+interface Props { img: SiteImage; lang: Locale; sizes: string; eager?: boolean; credit?: boolean; class?: string }
+const { img, lang, sizes, eager = false, credit = false, class: cls = '' } = Astro.props;
+const w = img.widths[img.widths.length - 1];
+const h = Math.round(w / img.ratio);
+const L = {
+    pt: { photo: 'Foto', ai: 'Imagem ilustrativa criada com IA', pd: 'Domínio público' },
+    en: { photo: 'Photo', ai: 'Illustrative image created with AI', pd: 'Public domain' },
+    es: { photo: 'Foto', ai: 'Imagen ilustrativa creada con IA', pd: 'Dominio público' },
+    fr: { photo: 'Photo', ai: 'Image d’illustration créée par IA', pd: 'Domaine public' },
+    de: { photo: 'Foto', ai: 'Illustrationsbild, mit KI erstellt', pd: 'Gemeinfrei' }
+}[lang];
+const lic = img.license === 'PD' ? L.pd : img.license;
+---
+<figure class={`photo ${cls}`}>
+    <img src={src(img)} srcset={srcset(img)} sizes={sizes} width={w} height={h} alt={img.alt[lang]}
+        loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'auto' : 'async'} fetchpriority={eager ? 'high' : 'auto'} />
+    {credit && (img.kind === 'ai'
+        ? <figcaption>{L.ai}</figcaption>
+        : <figcaption>{L.photo}: <a href={img.sourceUrl} target="_blank" rel="noopener">{img.author}</a>{' · '}{img.licenseUrl ? <a href={img.licenseUrl} target="_blank" rel="noopener license">{lic}</a> : lic}{' · Wikimedia Commons'}</figcaption>)}
+</figure>
