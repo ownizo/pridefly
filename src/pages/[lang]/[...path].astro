@@ -92,7 +92,7 @@ const regions = ['europe', 'americas', 'asia'] as const;
         <h2>{c.compare.meanwhileTitle}</h2>
         <p>{c.compare.meanwhile}</p>
         <div class="grid">{['compare', 'excess'].map((k) => <a class="card" href={guidePath(lang, k)}><h3>{c.guides[k].title}</h3><p>{c.guides[k].description}</p></a>)}</div>
-        {/* Script de eventos fornecido pela HelloSafe: só põe os eventos no dataLayer da página. O site não tem GTM nem GA, por isso nada é enviado. */}
+        {/* Script de eventos fornecido pela HelloSafe: só põe os eventos no dataLayer da página. O site não tem GTM nem GA; os mesmos eventos vão para o CRM pelo VisitTracker (src/components/VisitTracker.astro). */}
         <script is:inline>
             window.dataLayer = window.dataLayer || [];
             window.addEventListener('message', function (event) {

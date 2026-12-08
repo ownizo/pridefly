@@ -1,0 +1,58 @@
+---
+// Contador de visitas sem cookies → CRM da Ownizo (admin.adlerrochefort.com/api/site-track, tabelas site_visits e site_widget_events).
+// Envia a página, a origem (referrer/UTM) e a duração; o servidor acrescenta o país e o tipo de dispositivo.
+// Envia também os eventos do comparador HelloSafe (quote_viewed, offer_clicked, sale_confirmed) para o funil do CRM.
+// Não guarda IP nem user agent. Sem identificador de sessão (o site não tem cookies nem banner de consentimento).
+// Para excluir as suas próprias visitas: abrir pridefly.com/?no-count=1 uma vez em cada dispositivo (?no-count=0 desfaz).
+---
+
+<script>
+    const ENDPOINT = 'https://admin.adlerrochefort.com/api/site-track';
+    const HOST = 'pridefly.com';
+
+    function optedOut(): boolean {
+        try {
+            const p = new URLSearchParams(location.search);
+            if (p.get('no-count') === '1') localStorage.setItem('pf-no-count', '1');
+            if (p.get('no-count') === '0') localStorage.removeItem('pf-no-count');
+            return localStorage.getItem('pf-no-count') === '1';
+        } catch {
+            return false;
+        }
+    }
+
+    function send(payload: Record<string, unknown>, beacon = false) {
+        const body = JSON.stringify(payload);
+        try {
+            if (beacon && navigator.sendBeacon) {
+                navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain' }));
+                return;
+            }
+            fetch(ENDPOINT, { method: 'POST', body, keepalive: true, mode: 'cors', headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+        } catch {}
+    }
+
+    if (location.hostname.replace(/^www\./, '') === HOST && !optedOut() && !(navigator as any).webdriver) {
+        const visitId = crypto.randomUUID();
+        const started = Date.now();
+        send({ action: 'visit-start', visitId, sessionId: null, path: location.pathname, url: location.href, referrer: document.referrer });
+        let ended = false;
+        const end = () => {
+            if (ended) return;
+            ended = true;
+            send({ action: 'visit-end', visitId, url: location.href, durationSeconds: (Date.now() - started) / 1000 }, true);
+        };
+        document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && end());
+        window.addEventListener('pagehide', end);
+
+        // Eventos do comparador HelloSafe (preços mostrados, oferta clicada, venda confirmada) → funil do CRM, ligados a esta
+        // página vista. O widget não envia dados pessoais; o CRM descarta de qualquer forma campos com ar de dados pessoais.
+        window.addEventListener('message', (e) => {
+            if (e.origin !== 'https://hellosafe.com') return;
+            const msg = e.data;
+            if (!msg || msg.type !== 'hellosafe:embed:event' || !['quote_viewed', 'offer_clicked', 'sale_confirmed'].includes(msg.name)) return;
+            const tripType = msg.data?.intent || 'forTourism';
+            send({ action: 'widget-event', event: msg.name, visitId, sessionId: null, path: location.pathname, url: location.href, tripType, data: msg.data ?? {} }, msg.name === 'sale_confirmed');
+        });
+    }
+</script>

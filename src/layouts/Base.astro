@@ -3,6 +3,7 @@ import '@fontsource-variable/fraunces';
 import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import VisitTracker from '../components/VisitTracker.astro';
 import { CONTENT } from '../content';
 import { LOCALES, LOCALE_META, SITE, alternatesFor, sectionPath, homePath, type Locale } from '../routes';
 
@@ -75,5 +76,6 @@ const xDefault = pageKey === 'home' ? '/' : alts.find((a) => a.lang === 'en')!.p
             <p class="copy">© 2026 PrideFly · Ownizo, Unipessoal Lda. {t.rights}</p>
         </div>
     </footer>
+    <VisitTracker />
 </body>
 </html>

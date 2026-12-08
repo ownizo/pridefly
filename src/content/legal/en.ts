@@ -39,9 +39,10 @@ const pages: LegalPages = {
             ] },
             { h: '3. Technical data', p: ['Like any website, our hosting provider (Netlify) records technical data needed for operation and security (IP address, browser type, pages requested, date and time), kept for short periods for troubleshooting and abuse prevention.'] },
             { h: '4. Email contact', p: [`If you write to ${MAIL}, we process the data you send (name, email and message) in order to reply.`] },
-            { h: '5. Cookies and statistics', p: ['The PrideFly site does not set its own cookies, does not use audience analytics tools (such as Google Analytics or Google Tag Manager), has no forms or accounts and does not use advertising cookies. Fonts are served by the site itself. The only cookies or local storage that may be used are those of HelloSafe, inside the comparator, described in section 2.'] },
+            { h: '5. Cookies and statistics', p: ['The PrideFly site does not set cookies, does not use third-party audience analytics tools (such as Google Analytics or Google Tag Manager), has no forms or accounts and does not use advertising cookies. Fonts are served by the site itself.', 'We use our own visit counter, without cookies. For each page viewed it records the page, where the visit came from (referring site or campaign), the time spent, the country (derived by the host from the IP address, which is not stored) and the device type. On the Compare page it also records the events that the HelloSafe comparator reports to the page (prices shown, offer chosen and sale confirmed, with trip type, insurer, price and sale reference), without any personal data about travellers. We do not store the IP address or the browser identification string, and these statistics cannot identify who visits the site.', 'The only cookies or local storage that may be used are those of HelloSafe, inside the comparator, described in section 2.'] },
             { h: '6. Purposes and legal bases', list: [
                 'Showing the HelloSafe comparator at your request: legitimate interest in providing the requested service (Art. 6(1)(f) GDPR).',
+                'Measuring visits to the site and use of the comparator, through statistics without personal data, to improve the content: legitimate interest (Art. 6(1)(f) GDPR).',
                 'Receiving from HelloSafe the sales linked to our reference, to invoice our commission: legitimate interest (Art. 6(1)(f)).',
                 'Site operation, security and abuse prevention: legitimate interest (Art. 6(1)(f)).',
                 'Replying to your messages: legitimate interest and steps taken at your request.',
@@ -49,7 +50,7 @@ const pages: LegalPages = {
             ] },
             { h: '7. Who we share data with', list: [
                 `**HelloSafe** (${P.legalName}, ${P.registry}, ${P.address}, France): receives directly, through the comparator embedded on the site, the details you enter and, if you buy, the data needed for the purchase. This data is processed exclusively by HelloSafe and the insurers under their own privacy policies.`,
-                'Service providers acting on our behalf (processors): website hosting (Netlify) and our email service provider.',
+                'Service providers acting on our behalf (processors): website hosting (Netlify), the database for visit statistics (Supabase) and our email service provider.',
                 'Authorities, where required by law.',
                 'We do not sell personal data.'
             ] },
