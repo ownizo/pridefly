@@ -12,6 +12,7 @@ const { lang, pageKey, title, description, jsonLd, noindex = false } = Astro.pro
 const t = CONTENT[lang].ui;
 const alts = alternatesFor(pageKey);
 const self = alts.find((a) => a.lang === lang)!;
+const compareHref = pageKey === 'home' ? '#comparar' : sectionPath(lang, 'compare');
 const xDefault = pageKey === 'home' ? '/' : alts.find((a) => a.lang === 'en')!.path;
 ---
 <!doctype html>
@@ -49,7 +50,7 @@ const xDefault = pageKey === 'home' ? '/' : alts.find((a) => a.lang === 'en')!.p
                 <a href={sectionPath(lang, 'destinations')}>{t.nav.destinations}</a>
                 <a href={sectionPath(lang, 'guides')}>{t.nav.guides}</a>
                 <a href={sectionPath(lang, 'about')}>{t.nav.about}</a>
-                <a class="btn btn-small" href={sectionPath(lang, 'compare')}>{t.nav.compare}</a>
+                <a class="btn btn-small" href={compareHref}>{t.nav.compare}</a>
             </nav>
             <details class="lang">
                 <summary aria-label={t.language}>{lang.toUpperCase()}</summary>
@@ -67,7 +68,7 @@ const xDefault = pageKey === 'home' ? '/' : alts.find((a) => a.lang === 'en')!.p
             <nav class="foot-nav">
                 <a href={sectionPath(lang, 'destinations')}>{t.nav.destinations}</a>
                 <a href={sectionPath(lang, 'guides')}>{t.nav.guides}</a>
-                <a href={sectionPath(lang, 'compare')}>{t.nav.compare}</a>
+                <a href={compareHref}>{t.nav.compare}</a>
                 <a href={sectionPath(lang, 'about')}>{t.nav.about}</a>
                 <a href={sectionPath(lang, 'legal')}>{t.footerLegal}</a>
                 <a href={sectionPath(lang, 'terms')}>{t.footerTerms}</a>
