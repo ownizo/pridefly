@@ -39,9 +39,10 @@ const pages: LegalPages = {
             ] },
             { h: '3. Dados técnicos', p: ['Como em qualquer site, o nosso fornecedor de alojamento (Netlify) regista dados técnicos necessários ao funcionamento e à segurança (endereço IP, tipo de navegador, páginas pedidas, data e hora), conservados por períodos curtos para diagnóstico e prevenção de abusos.'] },
             { h: '4. Contacto por email', p: [`Se nos escrever para ${MAIL}, tratamos os dados que nos enviar (nome, email e mensagem) para lhe responder.`] },
-            { h: '5. Cookies e estatísticas', p: ['O site da PrideFly não define cookies próprios, não usa ferramentas de análise de audiência (como Google Analytics ou Google Tag Manager), não tem formulários nem contas e não usa cookies de publicidade. Os tipos de letra são servidos pelo próprio site. Os únicos cookies ou dados de armazenamento local que podem ser usados são os da HelloSafe, dentro do comparador, descritos no ponto 2.'] },
+            { h: '5. Cookies e estatísticas', p: ['O site da PrideFly não define cookies, não usa ferramentas de análise de audiência de terceiros (como Google Analytics ou Google Tag Manager), não tem formulários nem contas e não usa cookies de publicidade. Os tipos de letra são servidos pelo próprio site.', 'Usamos um contador de visitas próprio, sem cookies. Por cada página vista regista a página, a origem da visita (site de onde vem ou campanha), a duração, o país (deduzido pelo alojamento a partir do endereço IP, que não é guardado) e o tipo de dispositivo. Na página Comparar regista também os eventos que o comparador da HelloSafe comunica à página (preços mostrados, oferta escolhida e venda confirmada, com tipo de viagem, seguradora, preço e referência da venda), sem dados pessoais de quem viaja. Não guardamos o endereço IP nem a identificação do navegador, e estas estatísticas não permitem identificar quem visita o site.', 'Os únicos cookies ou dados de armazenamento local que podem ser usados são os da HelloSafe, dentro do comparador, descritos no ponto 2.'] },
             { h: '6. Finalidades e fundamentos jurídicos', list: [
                 'Mostrar o comparador da HelloSafe a seu pedido: interesse legítimo em prestar o serviço pedido (artigo 6.º, n.º 1, alínea f), do RGPD).',
+                'Medir as visitas ao site e o uso do comparador, com estatísticas sem dados pessoais, para melhorar o conteúdo: interesse legítimo (artigo 6.º, n.º 1, alínea f)).',
                 'Receber da HelloSafe a informação das vendas associadas à nossa referência, para faturar a nossa comissão: interesse legítimo (artigo 6.º, n.º 1, alínea f)).',
                 'Funcionamento, segurança do site e prevenção de abusos: interesse legítimo (artigo 6.º, n.º 1, alínea f)).',
                 'Responder às mensagens que nos envia: interesse legítimo e diligências a seu pedido.',
@@ -49,7 +50,7 @@ const pages: LegalPages = {
             ] },
             { h: '7. Com quem partilhamos dados', list: [
                 `**HelloSafe** (${P.legalName}, ${P.registry}, ${P.address}, França): recebe diretamente, através do comparador incorporado no site, os dados que indicar e, se contratar, os dados necessários à compra. Estes dados são tratados exclusivamente pela HelloSafe e pelas seguradoras, nos termos das suas próprias políticas de privacidade.`,
-                'Prestadores de serviços que atuam por nossa conta (subcontratantes): alojamento do site (Netlify) e o fornecedor do nosso serviço de email.',
+                'Prestadores de serviços que atuam por nossa conta (subcontratantes): alojamento do site (Netlify), a base de dados das estatísticas de visitas (Supabase) e o fornecedor do nosso serviço de email.',
                 'Autoridades, quando a lei o exigir.',
                 'Não vendemos dados pessoais.'
             ] },

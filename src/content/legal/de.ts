@@ -39,9 +39,10 @@ const pages: LegalPages = {
             ] },
             { h: '3. Technische Daten', p: ['Wie jede Website erfasst unser Hosting-Anbieter (Netlify) technische Daten, die für Betrieb und Sicherheit nötig sind (IP-Adresse, Browsertyp, aufgerufene Seiten, Datum und Uhrzeit). Sie werden für kurze Zeit zur Fehleranalyse und Missbrauchsabwehr gespeichert.'] },
             { h: '4. Kontakt per E-Mail', p: [`Wenn Sie uns an ${MAIL} schreiben, verarbeiten wir die übermittelten Daten (Name, E-Mail-Adresse und Nachricht), um Ihnen zu antworten.`] },
-            { h: '5. Cookies und Statistik', p: ['Die Website von PrideFly setzt keine eigenen Cookies, nutzt keine Reichweitenmessung (etwa Google Analytics oder Google Tag Manager), hat keine Formulare oder Konten und verwendet keine Werbe-Cookies. Die Schriften werden von der Website selbst ausgeliefert. Die einzigen Cookies oder Daten im lokalen Speicher, die verwendet werden können, sind die von HelloSafe innerhalb des Vergleichs, wie unter Punkt 2 beschrieben.'] },
+            { h: '5. Cookies und Statistik', p: ['Die Website von PrideFly setzt keine Cookies, nutzt keine Reichweitenmessung von Drittanbietern (etwa Google Analytics oder Google Tag Manager), hat keine Formulare oder Konten und verwendet keine Werbe-Cookies. Die Schriften werden von der Website selbst ausgeliefert.', 'Wir nutzen einen eigenen Besuchszähler ohne Cookies. Für jede aufgerufene Seite erfasst er die Seite, die Herkunft des Besuchs (verweisende Website oder Kampagne), die Verweildauer, das Land (vom Hoster aus der IP-Adresse abgeleitet, die nicht gespeichert wird) und den Gerätetyp. Auf der Vergleichsseite erfasst er außerdem die Ereignisse, die der HelloSafe-Vergleich an die Seite meldet (angezeigte Preise, gewähltes Angebot und bestätigter Abschluss, mit Reiseart, Versicherer, Preis und Abschlussreferenz), ohne personenbezogene Daten der Reisenden. Wir speichern weder die IP-Adresse noch die Browserkennung, und diese Statistiken lassen keine Identifizierung der Besucher zu.', 'Die einzigen Cookies oder Daten im lokalen Speicher, die verwendet werden können, sind die von HelloSafe innerhalb des Vergleichs, wie unter Punkt 2 beschrieben.'] },
             { h: '6. Zwecke und Rechtsgrundlagen', list: [
                 'Anzeige des HelloSafe-Vergleichs auf Ihren Wunsch: berechtigtes Interesse an der Erbringung des gewünschten Dienstes (Art. 6 Abs. 1 lit. f DSGVO).',
+                'Messung der Besuche der Website und der Nutzung des Vergleichs mit Statistiken ohne personenbezogene Daten, um die Inhalte zu verbessern: berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).',
                 'Erhalt der unserer Kennung zugeordneten Abschlüsse von HelloSafe zur Abrechnung unserer Provision: berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).',
                 'Betrieb und Sicherheit der Website, Missbrauchsabwehr: berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).',
                 'Beantwortung Ihrer Nachrichten: berechtigtes Interesse und vorvertragliche Maßnahmen auf Ihre Anfrage.',
@@ -49,7 +50,7 @@ const pages: LegalPages = {
             ] },
             { h: '7. Empfänger der Daten', list: [
                 `**HelloSafe** (${P.legalName}, ${P.registry}, ${P.address}, Frankreich): erhält über den auf der Website eingebetteten Vergleich direkt Ihre Angaben und bei einem Abschluss die dafür nötigen Daten. Diese Daten verarbeiten ausschließlich HelloSafe und die Versicherer nach ihren eigenen Datenschutzerklärungen.`,
-                'Dienstleister, die in unserem Auftrag tätig sind (Auftragsverarbeiter): Hosting der Website (Netlify) und unser E-Mail-Anbieter.',
+                'Dienstleister, die in unserem Auftrag tätig sind (Auftragsverarbeiter): Hosting der Website (Netlify), die Datenbank der Besuchsstatistiken (Supabase) und unser E-Mail-Anbieter.',
                 'Behörden, soweit gesetzlich vorgeschrieben.',
                 'Wir verkaufen keine personenbezogenen Daten.'
             ] },

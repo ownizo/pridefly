@@ -3,6 +3,7 @@ import '@fontsource-variable/fraunces';
 import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import VisitTracker from '../components/VisitTracker.astro';
 import { LOCALES, LOCALE_META, SITE } from '../routes';
 // Página de escolha de língua (x-default). Sem redirecionamento automático; sugere a língua do navegador.
 ---
@@ -30,5 +31,6 @@ import { LOCALES, LOCALE_META, SITE } from '../routes';
         // Destaca a língua do navegador (sem redirecionar, para não confundir motores de busca)
         var l = (navigator.language || 'en').slice(0, 2); var a = document.querySelector('[data-l="' + l + '"]'); if (a) a.className = 'btn';
     </script>
+    <VisitTracker />
 </body>
 </html>
