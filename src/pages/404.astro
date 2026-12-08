@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTENT } from '../content';
+const c = CONTENT.en;
+---
+<Base lang="en" pageKey="home" title={c.ui.notFoundTitle + ' | PrideFly'} description={c.ui.notFoundText} noindex>
+    <div class="wrap narrow article"><h1>{c.ui.notFoundTitle}</h1><p>{c.ui.notFoundText}</p>
+    <p><a href="/pt">Português</a> · <a href="/en">English</a> · <a href="/es">Español</a> · <a href="/fr">Français</a> · <a href="/de">Deutsch</a></p></div>
+</Base>

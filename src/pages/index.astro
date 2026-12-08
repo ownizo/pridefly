@@ -1,0 +1,34 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/plus-jakarta-sans';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { LOCALES, LOCALE_META, SITE } from '../routes';
+// Página de escolha de língua (x-default). Sem redirecionamento automático; sugere a língua do navegador.
+---
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PrideFly — LGBTQ+ travel insurance comparison</title>
+    <meta name="description" content="PrideFly: travel insurance comparison and guides for LGBTQ+ travellers, in Português, English, Español, Français and Deutsch." />
+    <link rel="canonical" href={SITE + '/'} />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={LOCALE_META[l].htmlLang} href={`${SITE}/${l}`} />)}
+    <link rel="alternate" hreflang="x-default" href={SITE + '/'} />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+    <div class="pride-bar"></div>
+    <div class="lang-choice">
+        <div>
+            <Logo size={64} />
+            <p class="lead" style="margin:18px auto">Travel insurance comparison and guides for LGBTQ+ travellers.</p>
+            <ul>{LOCALES.map((l) => <li><a class="btn btn-ghost" data-l={l} href={`/${l}`} hreflang={LOCALE_META[l].htmlLang} lang={LOCALE_META[l].htmlLang}>{LOCALE_META[l].label}</a></li>)}</ul>
+        </div>
+    </div>
+    <script is:inline>
+        // Destaca a língua do navegador (sem redirecionar, para não confundir motores de busca)
+        var l = (navigator.language || 'en').slice(0, 2); var a = document.querySelector('[data-l="' + l + '"]'); if (a) a.className = 'btn';
+    </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+import { CONTENT, plain } from '../content';
+import { LOCALES, LOCALE_META, DESTINATIONS, GUIDES, SITE, destPath, guidePath, sectionPath } from '../routes';
+
+export function GET() {
+    const lines = [
+        '# PrideFly',
+        '',
+        '> PrideFly (pridefly.com) is an information and comparison website about travel insurance for LGBTQ+ travellers, run by Ownizo, Unipessoal Lda. (Portugal). It does not sell insurance and is not an insurer or insurance intermediary. The comparator is not live yet: the site shows no prices. Guides always tell readers to check the excess (deductible).',
+        ''
+    ];
+    for (const l of LOCALES) {
+        const c = CONTENT[l];
+        lines.push(`## ${LOCALE_META[l].label}`, '', `- [${c.home.h1}](${SITE}/${l}): ${c.home.description}`);
+        for (const g of GUIDES) lines.push(`- [${c.guides[g.key].title}](${SITE}${guidePath(l, g.key)}): ${plain(c.guides[g.key].description)}`);
+        for (const d of DESTINATIONS) lines.push(`- [${c.destinations[d.key].name}](${SITE}${destPath(l, d.key)}): ${c.destinations[d.key].summary}`);
+        lines.push(`- [${c.legal.title}](${SITE}${sectionPath(l, 'legal')})`, '');
+    }
+    return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+}

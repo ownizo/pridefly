@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CONTENT } from '../../content';
+import { LOCALES, DESTINATIONS, GUIDES, destPath, guidePath, sectionPath, SITE, type Locale } from '../../routes';
+export const getStaticPaths = () => LOCALES.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Locale;
+const c = CONTENT[lang];
+const h = c.home;
+const featuredDest = ['lisbon', 'madrid', 'berlin', 'amsterdam', 'new-york', 'gran-canaria', 'mykonos', 'rio'];
+const featuredGuides = ['compare', 'excess', 'safety', 'couples', 'medical', 'pride'];
+const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'PrideFly', url: SITE + '/' + lang, inLanguage: lang, publisher: { '@type': 'Organization', name: 'Ownizo, Unipessoal Lda.', logo: SITE + '/brand/pridefly-logo.svg' } };
+---
+<Base lang={lang} pageKey="home" title={h.metaTitle} description={h.description} jsonLd={jsonLd}>
+    <section class="hero">
+        <div class="wrap hero-grid">
+            <div>
+                <div class="kicker">{h.kicker}</div>
+                <h1>{h.h1}</h1>
+                <p class="lead">{h.lead}</p>
+                <div class="actions">
+                    <a class="btn" href={sectionPath(lang, 'compare')}>{h.ctaCompare}</a>
+                    <a class="btn btn-ghost" href={sectionPath(lang, 'guides')}>{h.ctaGuides}</a>
+                </div>
+            </div>
+            <div class="hero-art" aria-hidden="true"><img src="/brand/pridefly-mark-dark.svg" alt="" /></div>
+        </div>
+    </section>
+
+    <section class="section"><div class="wrap">
+        <h2>{h.helpTitle}</h2>
+        <div class="grid">{h.help.map((x) => <div class="card"><h3>{x.t}</h3><p>{x.d}</p></div>)}</div>
+    </div></section>
+
+    <section class="section"><div class="wrap">
+        <div class="panel">
+            <span class="badge">{c.compare.badge}</span>
+            <h2 style="margin-top:.5em">{h.compareTitle}</h2>
+            <p>{h.compareText}</p>
+            <a class="btn" style="background:#fff;color:var(--navy)!important" href={sectionPath(lang, 'compare')}>{h.compareCta}</a>
+        </div>
+    </div></section>
+
+    <section class="section"><div class="wrap">
+        <h2>{h.destTitle}</h2>
+        <p class="section-lead">{h.destLead}</p>
+        <div class="grid">
+            {featuredDest.map((k) => { const d = c.destinations[k]; const m = DESTINATIONS.find((x) => x.key === k)!; return (
+                <a class="card dest-card" href={destPath(lang, k)}><div class="meta">{d.country}</div><h3>{d.name}</h3><p>{d.summary}</p>
+                <div class="chips">{m.tags.map((t) => <span class="chip">{c.ui.tags[t]}</span>)}</div></a>); })}
+        </div>
+        <p><a href={sectionPath(lang, 'destinations')}>{c.ui.nav.destinations} →</a></p>
+    </div></section>
+
+    <section class="section"><div class="wrap">
+        <div class="callout"><h3>{h.excessTitle}</h3><p>{h.excessText} <a href={guidePath(lang, 'excess')}>{c.guides.excess.title} →</a></p></div>
+    </div></section>
+
+    <section class="section"><div class="wrap">
+        <h2>{h.guidesTitle}</h2>
+        <p class="section-lead">{h.guidesLead}</p>
+        <div class="grid">{featuredGuides.map((k) => <a class="card" href={guidePath(lang, k)}><h3>{c.guides[k].title}</h3><p>{c.guides[k].description}</p></a>)}</div>
+        <p><a href={sectionPath(lang, 'guides')}>{c.ui.nav.guides} →</a></p>
+    </div></section>
+
+    <section class="section"><div class="wrap narrow">
+        <h2>{h.trustTitle}</h2>
+        <ul class="trust">{h.trust.map((x) => <li>{x}</li>)}</ul>
+    </div></section>
+</Base>

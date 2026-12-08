@@ -1,0 +1,134 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CONTENT, rich } from '../../content';
+import type { Block } from '../../content/types';
+import { LOCALES, DESTINATIONS, GUIDES, SECTIONS, destPath, guidePath, sectionPath, homePath, SITE, type Locale, type SectionKey } from '../../routes';
+
+export function getStaticPaths() {
+    const out: { params: { lang: string; path: string }; props: { kind: string; key: string } }[] = [];
+    for (const lang of LOCALES) {
+        for (const s of Object.keys(SECTIONS) as SectionKey[]) out.push({ params: { lang, path: SECTIONS[s][lang] }, props: { kind: 'section', key: s } });
+        for (const d of DESTINATIONS) out.push({ params: { lang, path: `${SECTIONS.destinations[lang]}/${d.slug[lang]}` }, props: { kind: 'dest', key: d.key } });
+        for (const g of GUIDES) out.push({ params: { lang, path: `${SECTIONS.guides[lang]}/${g.slug[lang]}` }, props: { kind: 'guide', key: g.key } });
+    }
+    return out;
+}
+const lang = Astro.params.lang as Locale;
+const { kind, key } = Astro.props;
+const c = CONTENT[lang];
+const pageKey = kind === 'section' ? key : `${kind}:${key}`;
+
+let title = '', description = '';
+const relatedFor: Record<string, string[]> = { default: ['compare', 'excess', 'cancellation'] };
+let simple: { title: string; blocks: Block[] } | undefined;
+if (kind === 'section' && ['about', 'legal', 'privacy'].includes(key)) {
+    const p = c[key as 'about' | 'legal' | 'privacy']; title = p.metaTitle; description = p.description; simple = p;
+} else if (kind === 'section' && key === 'destinations') { title = c.destIndex.metaTitle; description = c.destIndex.description; }
+else if (kind === 'section' && key === 'guides') { title = c.guidesIndex.metaTitle; description = c.guidesIndex.description; }
+else if (kind === 'section' && key === 'compare') { title = c.compare.metaTitle; description = c.compare.description; }
+else if (kind === 'dest') { title = c.destinations[key].metaTitle; description = c.destinations[key].summary; }
+else if (kind === 'guide') { title = c.guides[key].metaTitle; description = c.guides[key].description; }
+
+const d = kind === 'dest' ? c.destinations[key] : undefined;
+const dm = kind === 'dest' ? DESTINATIONS.find((x) => x.key === key)! : undefined;
+const g = kind === 'guide' ? c.guides[key] : undefined;
+const destRelated = dm ? (dm.region === 'europe' ? ['excess', 'medical', 'cancellation'] : ['visas', 'medical', 'excess']) : [];
+const self = SITE + (kind === 'dest' ? destPath(lang, key) : kind === 'guide' ? guidePath(lang, key) : sectionPath(lang, key as SectionKey));
+const jsonLd = g ? { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description, inLanguage: lang, dateModified: '2026-12-08', url: self, publisher: { '@type': 'Organization', name: 'Ownizo, Unipessoal Lda.' } }
+    : d ? { '@context': 'https://schema.org', '@type': 'TouristDestination', name: d.name, description: d.summary, url: self, inLanguage: lang } : undefined;
+const capitals = DESTINATIONS.filter((x) => x.tags.includes('capital'));
+const regions = ['europe', 'americas', 'asia'] as const;
+---
+<Base lang={lang} pageKey={pageKey} title={title} description={description} jsonLd={jsonLd}>
+{simple && (
+    <div class="wrap narrow article">
+        <div class="crumbs"><a href={homePath(lang)}>{c.ui.home}</a></div>
+        <h1>{simple.title}</h1>
+        {simple.blocks.map((b) => <><h2>{b.h}</h2>{b.p?.map((p) => <p set:html={rich(p, lang)} />)}{b.list && <ul>{b.list.map((li) => <li set:html={rich(li, lang)} />)}</ul>}</>)}
+    </div>
+)}
+
+{kind === 'section' && key === 'destinations' && (
+    <div class="wrap article">
+        <div class="crumbs"><a href={homePath(lang)}>{c.ui.home}</a></div>
+        <h1>{c.destIndex.h1}</h1>
+        <p class="lead">{c.destIndex.lead}</p>
+        <h2>{c.destIndex.capitalsTitle}</h2>
+        <div class="chips">{capitals.map((x) => <a class="chip" style="font-size:.9rem;padding:5px 14px;text-decoration:none" href={destPath(lang, x.key)}>{c.destinations[x.key].name}</a>)}</div>
+        {regions.map((r) => (<>
+            <h2>{c.ui.regions[r]}</h2>
+            <div class="grid">{DESTINATIONS.filter((x) => x.region === r).map((x) => { const dd = c.destinations[x.key]; return (
+                <a class="card dest-card" href={destPath(lang, x.key)}><div class="meta">{dd.country}</div><h3>{dd.name}</h3><p>{dd.summary}</p>
+                <div class="chips">{x.tags.map((t) => <span class="chip">{c.ui.tags[t]}</span>)}</div></a>); })}</div>
+        </>))}
+        <div class="callout"><h3>{c.destIndex.cautionTitle}</h3><p>{c.destIndex.cautionText} <a href={guidePath(lang, 'safety')}>{c.guides.safety.title} →</a></p></div>
+    </div>
+)}
+
+{kind === 'section' && key === 'guides' && (
+    <div class="wrap article">
+        <div class="crumbs"><a href={homePath(lang)}>{c.ui.home}</a></div>
+        <h1>{c.guidesIndex.h1}</h1>
+        <p class="lead">{c.guidesIndex.lead}</p>
+        <div class="grid">{GUIDES.map((x) => <a class="card" href={guidePath(lang, x.key)}><h3>{c.guides[x.key].title}</h3><p>{c.guides[x.key].description}</p></a>)}</div>
+    </div>
+)}
+
+{kind === 'section' && key === 'compare' && (
+    <div class="wrap article">
+        <div class="crumbs"><a href={homePath(lang)}>{c.ui.home}</a></div>
+        <h1>{c.compare.h1}</h1>
+        <p class="lead">{c.compare.lead}</p>
+        <div class="panel">
+            <span class="badge">{c.compare.badge}</span>
+            <div class="form-preview" aria-disabled="true">
+                <label>{c.compare.fields.destination}<input disabled placeholder="—" /></label>
+                <label>{c.compare.fields.departure}<input disabled placeholder="—" /></label>
+                <label>{c.compare.fields.ret}<input disabled placeholder="—" /></label>
+                <label>{c.compare.fields.travellers}<input disabled placeholder="—" /></label>
+                <label>{c.compare.fields.ages}<input disabled placeholder="—" /></label>
+                <button class="btn" disabled>{c.compare.fields.submit}</button>
+            </div>
+            <p class="notice">{c.compare.notice}</p>
+        </div>
+        <h2>{c.compare.willTitle}</h2>
+        <ul>{c.compare.will.map((x) => <li>{x}</li>)}</ul>
+        <h2>{c.compare.meanwhileTitle}</h2>
+        <p>{c.compare.meanwhile}</p>
+        <div class="grid">{['compare', 'excess'].map((k) => <a class="card" href={guidePath(lang, k)}><h3>{c.guides[k].title}</h3><p>{c.guides[k].description}</p></a>)}</div>
+    </div>
+)}
+
+{d && dm && (
+    <div class="wrap narrow article">
+        <div class="crumbs"><a href={homePath(lang)}>{c.ui.home}</a> / <a href={sectionPath(lang, 'destinations')}>{c.ui.nav.destinations}</a></div>
+        <div class="kicker">{d.country}</div>
+        <h1>{d.name}</h1>
+        <div class="chips">{dm.tags.map((t) => <span class="chip">{c.ui.tags[t]}</span>)}</div>
+        <p class="lead" style="margin-top:18px">{d.intro}</p>
+        <h2>{c.destPage.lgbt}</h2><p>{d.lgbt}</p>
+        <h2>{c.destPage.when}</h2><p>{d.when}</p>
+        <h2>{c.destPage.entry}</h2><p>{d.entry} <a href={guidePath(lang, 'visas')}>{c.guides.visas.title} →</a></p>
+        <h2>{c.destPage.insurance}</h2>
+        <ul>{d.insurance.map((x) => <li>{x}</li>)}</ul>
+        <div class="callout"><h3>{c.destPage.excessTitle}</h3><p>{c.destPage.excessText} <a href={guidePath(lang, 'excess')}>{c.guides.excess.title} →</a></p></div>
+        <p class="sources">{c.destPage.sources}</p>
+        <p class="reviewed">{c.ui.reviewed}</p>
+        <h2>{c.destPage.related}</h2>
+        <div class="grid">{destRelated.map((k) => <a class="card" href={guidePath(lang, k)}><h3>{c.guides[k].title}</h3></a>)}</div>
+        <div class="panel" style="margin-top:30px"><h3>{c.destPage.ctaTitle}</h3><p>{c.destPage.ctaText}</p><a class="btn" style="background:#fff;color:var(--navy)!important" href={guidePath(lang, 'compare')}>{c.guides.compare.title}</a></div>
+    </div>
+)}
+
+{g && (
+    <div class="wrap narrow article">
+        <div class="crumbs"><a href={homePath(lang)}>{c.ui.home}</a> / <a href={sectionPath(lang, 'guides')}>{c.ui.nav.guides}</a></div>
+        <h1>{g.title}</h1>
+        <p class="lead" set:html={rich(g.intro, lang)} />
+        {g.blocks.map((b) => <><h2>{b.h}</h2>{b.p?.map((p) => <p set:html={rich(p, lang)} />)}{b.list && <ul>{b.list.map((li) => <li set:html={rich(li, lang)} />)}</ul>}</>)}
+        {key !== 'excess' && <div class="callout"><h3>{c.destPage.excessTitle}</h3><p>{c.home.excessText} <a href={guidePath(lang, 'excess')}>{c.guides.excess.title} →</a></p></div>}
+        <p class="reviewed">{c.ui.reviewed}</p>
+        <div class="grid">{GUIDES.filter((x) => x.key !== key).slice(0, 3).map((x) => <a class="card" href={guidePath(lang, x.key)}><h3>{c.guides[x.key].title}</h3></a>)}</div>
+    </div>
+)}
+</Base>

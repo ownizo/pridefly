@@ -1,0 +1,78 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/plus-jakarta-sans';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { CONTENT } from '../content';
+import { LOCALES, LOCALE_META, SITE, alternatesFor, sectionPath, homePath, type Locale } from '../routes';
+
+interface Props { lang: Locale; pageKey: string; title: string; description: string; jsonLd?: object; noindex?: boolean }
+const { lang, pageKey, title, description, jsonLd, noindex = false } = Astro.props;
+const t = CONTENT[lang].ui;
+const alts = alternatesFor(pageKey);
+const self = alts.find((a) => a.lang === lang)!;
+const xDefault = pageKey === 'home' ? '/' : alts.find((a) => a.lang === 'en')!.path;
+---
+<!doctype html>
+<html lang={LOCALE_META[lang].htmlLang}>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={SITE + self.path} />
+    {alts.map((a) => <link rel="alternate" hreflang={a.htmlLang} href={SITE + a.path} />)}
+    <link rel="alternate" hreflang="x-default" href={SITE + xDefault} />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E1442" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PrideFly" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={SITE + self.path} />
+    <meta property="og:locale" content={LOCALE_META[lang].ogLocale} />
+    <meta property="og:image" content={SITE + '/brand/pridefly-og.png'} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+</head>
+<body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <div class="pride-bar" aria-hidden="true"></div>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a href={homePath(lang)} aria-label="PrideFly"><Logo size={38} /></a>
+            <nav class="main-nav">
+                <a href={sectionPath(lang, 'destinations')}>{t.nav.destinations}</a>
+                <a href={sectionPath(lang, 'guides')}>{t.nav.guides}</a>
+                <a href={sectionPath(lang, 'about')}>{t.nav.about}</a>
+                <a class="btn btn-small" href={sectionPath(lang, 'compare')}>{t.nav.compare}</a>
+            </nav>
+            <details class="lang">
+                <summary aria-label={t.language}>{lang.toUpperCase()}</summary>
+                <ul>
+                    {LOCALES.map((l) => { const a = alts.find((x) => x.lang === l)!; return <li><a href={a.path} hreflang={a.htmlLang} lang={a.htmlLang} aria-current={l === lang ? 'true' : undefined}>{LOCALE_META[l].label}</a></li>; })}
+                </ul>
+            </details>
+        </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+        <div class="wrap">
+            <Logo size={34} white />
+            <p class="note">{t.footerNote}</p>
+            <nav class="foot-nav">
+                <a href={sectionPath(lang, 'destinations')}>{t.nav.destinations}</a>
+                <a href={sectionPath(lang, 'guides')}>{t.nav.guides}</a>
+                <a href={sectionPath(lang, 'compare')}>{t.nav.compare}</a>
+                <a href={sectionPath(lang, 'about')}>{t.nav.about}</a>
+                <a href={sectionPath(lang, 'legal')}>{t.footerLegal}</a>
+                <a href={sectionPath(lang, 'privacy')}>{t.footerPrivacy}</a>
+            </nav>
+            <p class="copy">© 2026 PrideFly · Ownizo, Unipessoal Lda. {t.rights}</p>
+        </div>
+    </footer>
+</body>
+</html>
