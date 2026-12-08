@@ -28,14 +28,16 @@ function serverForRequest() {
     });
     server.registerTool('compare_travel_insurance', {
         description: 'Get HelloSafe offers with prices, cover, excesses and policy documents. Use the actual country of residence and traveller ages. Keep the session ID and trip for a selected offer.',
-        inputSchema: { trip: tripSchema, language }
+        inputSchema: { trip: tripSchema, language },
+        annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true }
     }, async ({ trip, language }) => {
         const quote = await createQuote({ trip, language });
         return result({ mode: quote.mode, sessionId: quote.sessionId, trip: quote.trip, expiresAt: quote.quote?.expiresAt, offers: quote.offers });
     });
     server.registerTool('get_purchase_link', {
         description: 'After the user chooses an offer, create its HelloSafe checkout link using the same trip, language and session ID. The traveller completes the purchase on HelloSafe.',
-        inputSchema: { sessionId: z.string().min(1).max(512), offerId: z.number().int().positive(), trip: tripSchema, language }
+        inputSchema: { sessionId: z.string().min(1).max(512), offerId: z.number().int().positive(), trip: tripSchema, language },
+        annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true }
     }, async args => {
         const link = await createLink({ ...args, clickRef: 'pridefly-mcp' });
         return result({ mode: link.mode, url: link.url, offerId: link.offerId, expiresAt: link.expiresAt });
@@ -43,7 +45,7 @@ function serverForRequest() {
     server.registerTool('read_travel_guide', {
         description: 'List PrideFly topics and destinations, or read one by its exact key, in the chosen language.',
         inputSchema: { language, key: z.string().max(80).optional() },
-        annotations: { readOnlyHint: true }
+        annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false }
     }, async ({ language, key }) => {
         const c = CONTENT[language];
         const topics = GUIDES.map(g => ({ key: g.key, title: c.guides[g.key].title, url: SITE + guidePath(language, g.key) }));
