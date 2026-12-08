@@ -44,14 +44,6 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Pr
         <div class="grid">{h.help.map((x) => <div class="card"><h3>{x.t}</h3><p>{x.d}</p></div>)}</div>
     </div></section>
 
-    <section class="section"><div class="wrap">
-        <div class="panel">
-            <span class="badge">{c.compare.badge}</span>
-            <h2 style="margin-top:.5em">{h.compareTitle}</h2>
-            <p>{h.compareText}</p>
-            <a class="btn" style="background:#fff;color:var(--navy)!important" href="#comparar">{h.compareCta}</a>
-        </div>
-    </div></section>
 
     <section class="section"><div class="wrap">
         <h2>{h.destTitle}</h2>
@@ -64,9 +56,6 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Pr
         <p><a href={sectionPath(lang, 'destinations')}>{c.ui.nav.destinations} →</a></p>
     </div></section>
 
-    <section class="section"><div class="wrap">
-        <div class="callout"><h3>{h.excessTitle}</h3><p>{h.excessText} <a href={guidePath(lang, 'excess')}>{c.guides.excess.title} →</a></p></div>
-    </div></section>
 
     <section class="section"><div class="wrap">
         <h2>{h.guidesTitle}</h2>

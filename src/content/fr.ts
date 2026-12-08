@@ -15,7 +15,7 @@ const fr: Content = {
         metaTitle: 'PrideFly — comparateur d’assurance voyage pour les voyageurs LGBTQ+',
         description: 'Comparez les assurances voyage en pensant aux voyageurs LGBTQ+ : guides des destinations, visas, annulations, frais médicaux, couples et famille choisie, et la franchise expliquée clairement.',
         kicker: 'L’assurance voyage, pensée pour notre façon de voyager',
-        h1: 'Voyagez fièrement. Voyagez couvert.',
+        h1: "Comparez les assurances voyage pour votre prochain séjour LGBTQ+",
         lead: 'PrideFly aide les voyageurs LGBTQ+ à comprendre et à comparer les assurances voyage : quelles garanties comptent pour chaque destination, ce qu’il faut vérifier pour votre partenaire et votre famille choisie, et combien vous resterait à payer en cas de sinistre. Des informations claires, sans mauvaise surprise dans les petites lignes.',
         ctaCompare: 'Comparer les assurances', ctaGuides: 'Lire les guides',
         helpTitle: 'Ce que PrideFly vous apporte',
@@ -28,7 +28,7 @@ const fr: Content = {
         destTitle: 'Destinations LGBTQ+ les plus prisées', destLead: 'Villes, capitales et îles que notre communauté adore, avec les points d’assurance qui comptent pour chacune.',
         guidesTitle: 'Les guides avant de partir', guidesLead: 'Visas, annulations, médicaments, documents et voyages Pride, écrits pour les voyageurs LGBTQ+.',
         compareTitle: 'Comparez les assurances voyage avec HelloSafe',
-        compareText: 'Le comparateur de HelloSafe, l’intermédiaire d’assurance, affiche de vraies offres pour votre voyage, avec des prix en temps réel. La comparaison et la souscription se font directement auprès de HelloSafe. Avant de choisir, vérifiez toujours les garanties, les exclusions et la franchise de chaque offre.',
+        compareText: "La comparaison et la souscription se font auprès de HelloSafe. PrideFly peut percevoir une commission si vous souscrivez via ce comparateur.",
         compareCta: 'Ouvrir le comparateur',
         excessTitle: 'Vérifiez toujours la franchise',
         excessText: 'La franchise est la part de chaque sinistre qui reste à votre charge. Deux contrats au même prix peuvent vous laisser des factures très différentes. Avant de choisir une offre dans le comparateur, vérifiez toujours la franchise dans les documents du contrat.',
@@ -101,6 +101,7 @@ const fr: Content = {
             when: 'Juin est le mois le plus animé : la marche des fiertés et la fête Arraial Lisboa Pride coïncident avec les fêtes populaires de la ville. Le printemps et le début de l’automne sont doux et moins fréquentés.',
             entry: 'Le Portugal fait partie de l’espace Schengen. Les citoyens de l’UE voyagent avec leur carte d’identité ; beaucoup d’autres nationalités entrent sans visa pour un court séjour, mais doivent passer par les nouveaux systèmes d’enregistrement de l’UE. Les demandeurs de visa doivent présenter une assurance voyage couvrant les frais médicaux.',
             insurance: [
+                "Pour l’Arraial, vérifiez le plafond par objet pour votre téléphone et la franchise en cas de vol.",
                 'Les voyageurs de l’UE doivent emporter la carte européenne d’assurance maladie (CEAM) : elle donne accès aux soins publics, mais ne couvre ni le rapatriement ni les cliniques privées.',
                 'Juin est la haute saison : vérifiez la garantie annulation si vous réservez tôt vols et hébergement pour la Pride.',
                 'Les pickpockets sont fréquents dans les tramways et aux belvédères : vérifiez les plafonds bagages et effets personnels et la franchise par objet.',
@@ -115,6 +116,7 @@ const fr: Content = {
             when: 'La Pride de Madrid (MADO) a lieu fin juin et début juillet, avec un grand défilé le samedi. Les étés sont très chauds ; le printemps et l’automne sont plus agréables pour visiter.',
             entry: 'L’Espagne fait partie de l’espace Schengen. À la frontière, les visiteurs non européens peuvent devoir justifier d’un hébergement, d’un billet retour et de ressources suffisantes. Les demandeurs de visa doivent présenter une assurance voyage couvrant les frais médicaux.',
             insurance: [
+                "Pour le MADO, additionnez les nuits d’hôtel non remboursables et comparez ce montant au plafond d’annulation par personne.",
                 'Pendant le MADO, vols et hôtels affichent complet : vérifiez ce que verse le contrat si vous devez annuler pour un motif couvert, et la franchise annulation.',
                 'Coups de chaleur et déshydratation sont de vrais risques en juillet : les frais médicaux doivent couvrir les urgences.',
                 'Les foules attirent les pickpockets : vérifiez si téléphones et espèces sont couverts et le plafond par objet.',
@@ -143,6 +145,7 @@ const fr: Content = {
             when: 'Le Carnaval (février ou mars selon les années) et la Sitges Pride (généralement en juin) sont les temps forts. L’été est la saison des plages ; l’hiver est calme.',
             entry: 'Les règles Schengen s’appliquent. La plupart des visiteurs arrivent à l’aéroport de Barcelone puis prennent le train ou un transfert.',
             insurance: [
+                "Si vous combinez Pride et plage, vérifiez les exclusions pour les objets laissés sans surveillance et la franchise bagages.",
                 'Les petits hôtels ont souvent des conditions d’annulation strictes : comparez le plafond annulation à ce que vous perdriez.',
                 'Les vols sur la plage sont fréquents : vérifiez si les objets laissés sans surveillance sont exclus.',
                 'Si vous louez un scooter ou un vélo, vérifiez si les accidents sont couverts et si un permis est exigé.',
@@ -409,6 +412,7 @@ const fr: Content = {
             description: 'Comment l’assurance voyage définit le partenaire, la famille et les compagnons de voyage, les contrats couple et famille, et voyager avec des documents conformes à votre nom et à votre genre.',
             intro: 'Beaucoup de personnes LGBTQ+ voyagent avec un ou une partenaire sans être mariées, ou avec leur famille choisie : les amis qui sont une famille. Les contrats ont leurs propres définitions, et elles comptent lorsqu’il faut annuler ou déclarer un sinistre.',
             blocks: [
+                { h: "Avant de réserver", p: ["Si un ami qui partage votre chambre tombe malade avant le départ, vérifiez la définition de compagnon de voyage et si vous devez figurer sur la même réservation. En couple, vérifiez quel justificatif de domicile commun est demandé."] },
                 { h: 'Qui est « partenaire » pour l’assureur ?', p: ['Certains contrats ne couvrent que le conjoint marié ; d’autres incluent le partenaire de PACS ou le concubin vivant à la même adresse, parfois depuis une durée minimale. Si vous n’êtes pas mariés, vérifiez la définition avant de souscrire un contrat couple.'] },
                 { h: 'Annuler à cause d’un être cher', p: ['L’annulation couvre généralement la maladie grave ou le décès d’un « proche ». Il s’agit souvent du conjoint, des parents, des enfants et des frères et sœurs. La famille choisie peut ne pas compter. Si une personne importante pour vous n’entre pas dans la définition, envisagez de l’assurer comme compagnon de voyage ou interrogez l’assureur.'] },
                 { h: 'Contrats couple, groupe et famille', p: ['Les contrats couple et famille peuvent coûter moins cher que des contrats séparés. Vérifiez si un contrat « famille » exige des liens juridiques ou une adresse commune, et si chaque personne bénéficie des plafonds complets ou d’un plafond partagé.'] },
@@ -422,6 +426,7 @@ const fr: Content = {
             description: 'Quand ont généralement lieu les grands événements Pride, comment organiser un voyage Pride et ce qu’il faut vérifier dans votre assurance voyage pour les événements très fréquentés.',
             intro: 'Les voyages Pride comptent parmi les plus spéciaux de l’année, et parmi les plus courus : vols et hôtels affichent complet et les prix grimpent. Organisez-vous tôt et choisissez une assurance adaptée à ce que vous payez d’avance.',
             blocks: [
+                { h: "Avant de réserver", p: ["Imaginez que le défilé soit annulé mais que votre vol soit maintenu. Cherchez ce motif dans la garantie annulation. Additionnez les frais admissibles non remboursables et vérifiez si la franchise s’applique par personne ou par sinistre."] },
                 { h: 'Quand ont lieu les grands événements', list: ['Février/mars : Carnaval de Sitges et Carnaval de Rio de Janeiro.', 'Mai : Maspalomas Pride, à Gran Canaria.', 'Juin : Lisbonne, Paris, New York, São Paulo, Bangkok et bien d’autres villes.', 'Fin juin/juillet : Madrid (MADO), Londres, Barcelone.', 'Juillet : Christopher Street Day de Berlin.', 'Fin juillet/août : Pride Amsterdam et la Canal Parade.'] },
                 { h: 'Vérifiez les dates', p: ['Les dates changent chaque année : vérifiez-les toujours auprès des organisateurs officiels avant de réserver.'] },
                 { h: 'Conseils d’organisation', list: ['Réservez vols et hébergement tôt et vérifiez les conditions d’annulation.', 'Choisissez un hébergement proche des événements ou bien desservi la nuit.', 'Buvez de l’eau, mettez de la crème solaire et faites des pauses : les événements d’été sont longs et chauds.', 'Convenez d’un point de rendez-vous avec votre groupe au cas où les téléphones ne fonctionneraient plus.'] },

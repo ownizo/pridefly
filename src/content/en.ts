@@ -15,7 +15,7 @@ const en: Content = {
         metaTitle: 'PrideFly — travel insurance comparison for LGBTQ+ travellers',
         description: 'Compare travel insurance with LGBTQ+ travellers in mind: destination guides, visas, cancellations, medical cover, couples and chosen family, and the excess explained clearly.',
         kicker: 'Travel insurance, made for how we travel',
-        h1: 'Travel with pride. Travel covered.',
+        h1: "Compare travel insurance for your next LGBTQ+ trip",
         lead: 'PrideFly helps LGBTQ+ travellers understand and compare travel insurance: which cover matters for each destination, what to check about partners and chosen family, and how much you would pay out of pocket in a claim. Clear information, no small print surprises.',
         ctaCompare: 'Compare insurance', ctaGuides: 'Read the guides',
         helpTitle: 'What PrideFly helps you with',
@@ -28,7 +28,7 @@ const en: Content = {
         destTitle: 'Popular LGBTQ+ destinations', destLead: 'Cities, capitals and islands loved by our community, with the insurance points that matter for each one.',
         guidesTitle: 'Guides before you go', guidesLead: 'Visas, cancellations, medication, documents and Pride trips, written for LGBTQ+ travellers.',
         compareTitle: 'Compare travel insurance with HelloSafe',
-        compareText: 'The comparator of HelloSafe, the insurance intermediary, shows real offers for your trip, with prices in real time. Comparison and purchase happen directly with HelloSafe. Before you choose, always check the cover, the exclusions and the excess of each offer.',
+        compareText: "You compare and buy through HelloSafe. PrideFly may earn a commission if you buy through this comparison tool.",
         compareCta: 'Open the comparator',
         excessTitle: 'Always check the excess',
         excessText: 'The excess (also called deductible) is the part of each claim you pay yourself. Two policies at the same price can leave you with very different bills. Before you choose an offer in the comparator, always check the excess in the policy documents.',
@@ -101,6 +101,7 @@ const en: Content = {
             when: 'June is the busiest month: the Pride march and the Arraial Lisboa Pride street party coincide with the city’s popular saints’ festivities. Spring and early autumn are mild and less crowded.',
             entry: 'Portugal is in the Schengen area. EU citizens travel with an ID card; many other nationalities enter visa-free for short stays but will need to register under the EU’s new entry systems. Visa applicants must show travel medical insurance.',
             insurance: [
+                "For the Arraial, check the single-item limit for your phone and the excess for theft.",
                 'EU travellers should carry the European Health Insurance Card (EHIC): it gives access to public healthcare, but does not cover repatriation or private clinics.',
                 'June is peak season: check cancellation cover if you book flights and stays early for Pride.',
                 'Pickpocketing is common on trams and in viewpoints: check the baggage and personal items limits and the excess per item.',
@@ -115,6 +116,7 @@ const en: Content = {
             when: 'Madrid Pride (MADO) takes place in late June and early July, with a large parade on the Saturday. Summers are very hot; spring and autumn are more comfortable for sightseeing.',
             entry: 'Spain is in the Schengen area. Non-EU visitors may be asked at the border for proof of accommodation, return travel and sufficient funds. Visa applicants must show travel medical insurance.',
             insurance: [
+                "For MADO, add up non-refundable hotel nights and compare the total with the cancellation limit per person.",
                 'During MADO, flights and hotels sell out: check what the policy pays if you have to cancel for a covered reason, and the excess on cancellation.',
                 'Heat stroke and dehydration are real risks in July: medical expenses should include emergency care.',
                 'Crowded events attract pickpockets: check whether phones and cash are covered and the per-item limit.',
@@ -143,6 +145,7 @@ const en: Content = {
             when: 'Carnival (February or March, depending on the year) and Sitges Pride (usually in June) are the busiest moments. Summer is beach season; winter is quiet.',
             entry: 'Schengen rules apply. Most visitors fly into Barcelona and take the train or a transfer.',
             insurance: [
+                "If you combine Pride with a beach day, check the exclusions for unattended belongings and the baggage excess.",
                 'Small-town hotels often have strict cancellation terms: compare the cancellation limit with what you would lose.',
                 'Beach theft is common: check whether items left unattended are excluded.',
                 'If you rent a scooter or bike, check whether accidents are covered and whether a licence is required.',
@@ -409,6 +412,7 @@ const en: Content = {
             description: 'How travel insurance defines partners, family and travel companions, couple and family policies, and travelling with documents that match your name and gender.',
             intro: 'Many LGBTQ+ people travel with a partner they are not married to, or with chosen family: the friends who are family. Insurance policies have their own definitions, and they matter when you need to cancel or claim.',
             blocks: [
+                { h: "Before you book", p: ["If a friend sharing your hotel falls ill before departure, check how the policy defines a travelling companion and whether you must share a booking. Couples should check what proof of a shared address is required."] },
                 { h: 'Who is a "partner" for the insurer?', p: ['Some policies cover a spouse only; others include a civil partner or a partner living at the same address, sometimes for a minimum time. If you are not married, check the definition before buying a couple policy.'] },
                 { h: 'Cancellation because of someone you love', p: ['Cancellation usually covers serious illness or death of a "close relative". This often means spouses, parents, children and siblings. Chosen family may not count. If someone important to you is not covered by the definition, consider insuring them as a travel companion or ask the insurer.'] },
                 { h: 'Couple, group and family policies', p: ['Couple and family policies can be cheaper than separate policies. Check whether a "family" policy requires legal ties or a shared address, and whether each person has the full limits or a shared limit.'] },
@@ -422,6 +426,7 @@ const en: Content = {
             description: 'When the major Pride events usually take place, how to plan a Pride trip and what to check in your travel insurance for crowded events.',
             intro: 'Pride trips are among the most special trips of the year, and also some of the busiest: flights and hotels sell out and prices go up. Plan early and choose insurance that matches what you prepay.',
             blocks: [
+                { h: "Before you book", p: ["Suppose the parade is called off but your flight operates. Look for that reason in the cancellation wording. Add up eligible non-refundable costs and check whether the excess applies per person or per claim."] },
                 { h: 'When the big events usually happen', list: ['February/March: Sitges Carnival, and Carnival in Rio de Janeiro.', 'May: Maspalomas Pride, Gran Canaria.', 'June: Lisbon, Paris, New York, São Paulo, Bangkok and many other cities.', 'Late June/July: Madrid (MADO), London, Barcelona.', 'July: Berlin’s Christopher Street Day.', 'Late July/August: Pride Amsterdam and the Canal Parade.'] },
                 { p: ['Dates change every year: always confirm with the official organisers before booking.'], h: 'Confirm the dates' },
                 { h: 'Planning tips', list: ['Book flights and accommodation early and check cancellation conditions.', 'Choose accommodation close to the events or with good night transport.', 'Drink water, use sunscreen and plan breaks: summer events are long and hot.', 'Agree on a meeting point with your group in case phones stop working.'] },

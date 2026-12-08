@@ -16,7 +16,7 @@ const pt: Content = {
         metaTitle: 'PrideFly — comparador de seguros de viagem para viajantes LGBTQ+',
         description: 'Compare seguros de viagem a pensar em viajantes LGBTQ+: guias de destinos, vistos, cancelamentos, assistência médica, casais e família escolhida, e a franquia explicada com clareza.',
         kicker: 'Seguro de viagem à medida de como viajamos',
-        h1: 'Viaje com orgulho. Viaje protegido.',
+        h1: "Compare seguros de viagem para a sua próxima viagem LGBTQ+",
         lead: 'A PrideFly ajuda viajantes LGBTQ+ a perceber e comparar seguros de viagem: que coberturas importam em cada destino, o que verificar sobre parceiros e família escolhida, e quanto pagaria do seu bolso num sinistro. Informação clara, sem surpresas nas letras pequenas.',
         ctaCompare: 'Comparar seguros', ctaGuides: 'Ler os guias',
         helpTitle: 'Em que a PrideFly o ajuda',
@@ -29,7 +29,7 @@ const pt: Content = {
         destTitle: 'Destinos LGBTQ+ mais procurados', destLead: 'Cidades, capitais e ilhas que a nossa comunidade adora, com os pontos de seguro que importam em cada uma.',
         guidesTitle: 'Guias antes de partir', guidesLead: 'Vistos, cancelamentos, medicação, documentos e viagens Pride, escritos para viajantes LGBTQ+.',
         compareTitle: 'Compare seguros de viagem com a HelloSafe',
-        compareText: 'O comparador da HelloSafe, o mediador de seguros, mostra ofertas reais para a sua viagem, com preços em tempo real. A comparação e a contratação são feitas diretamente na HelloSafe. Antes de escolher, veja sempre as coberturas, as exclusões e a franquia de cada oferta.',
+        compareText: "A comparação e a contratação são feitas na HelloSafe. A PrideFly pode receber uma comissão se contratar através deste comparador.",
         compareCta: 'Abrir o comparador',
         excessTitle: 'Verifique sempre a franquia',
         excessText: 'A franquia é a parte de cada sinistro que fica a seu cargo. Duas apólices com o mesmo preço podem deixá-lo com contas muito diferentes. Antes de escolher uma oferta no comparador, confirme sempre a franquia nos documentos da apólice.',
@@ -102,6 +102,7 @@ const pt: Content = {
             when: 'Junho é o mês mais movimentado: a Marcha do Orgulho e o Arraial Lisboa Pride coincidem com os Santos Populares. A primavera e o início do outono são amenos e menos concorridos.',
             entry: 'Portugal faz parte do espaço Schengen. Os cidadãos da UE viajam com o cartão de cidadão; muitas outras nacionalidades entram sem visto em estadias curtas, mas têm de passar pelos novos sistemas de registo de entrada da UE. Quem pede visto tem de apresentar um seguro de viagem com assistência médica.',
             insurance: [
+                "Para o Arraial, confirme o limite por objeto se levar o telemóvel e a franquia aplicável em caso de furto.",
                 'Quem vem da UE deve trazer o Cartão Europeu de Seguro de Doença (CESD): dá acesso aos cuidados públicos, mas não cobre repatriamento nem clínicas privadas.',
                 'Junho é época alta: verifique a cobertura de cancelamento se reservar voos e alojamento com antecedência para o Pride.',
                 'Os carteiristas são frequentes nos elétricos e nos miradouros: verifique os limites de bagagem e objetos pessoais e a franquia por objeto.',
@@ -116,6 +117,7 @@ const pt: Content = {
             when: 'O Orgulho de Madrid (MADO) decorre entre o fim de junho e o início de julho, com um grande desfile no sábado. Os verões são muito quentes; a primavera e o outono são mais agradáveis para passear.',
             entry: 'Espanha faz parte do espaço Schengen. Na fronteira, os visitantes de fora da UE podem ter de mostrar comprovativo de alojamento, viagem de regresso e meios de subsistência. Quem pede visto tem de apresentar um seguro de viagem com assistência médica.',
             insurance: [
+                "Para o MADO, some as noites de hotel não reembolsáveis e compare o total com o limite de cancelamento por pessoa.",
                 'Durante o MADO, voos e hotéis esgotam: verifique quanto paga a apólice se tiver de cancelar por um motivo coberto, e a franquia do cancelamento.',
                 'Golpes de calor e desidratação são riscos reais em julho: as despesas médicas devem incluir cuidados urgentes.',
                 'Os eventos com muita gente atraem carteiristas: verifique se telemóveis e dinheiro estão cobertos e qual o limite por objeto.',
@@ -144,6 +146,7 @@ const pt: Content = {
             when: 'O Carnaval (fevereiro ou março, conforme o ano) e o Sitges Pride (normalmente em junho) são os momentos mais movimentados. O verão é época de praia; o inverno é calmo.',
             entry: 'Aplicam-se as regras Schengen. A maioria dos visitantes chega pelo aeroporto de Barcelona e segue de comboio ou transfer.',
             insurance: [
+                "Se combinar o Pride com praia, confirme as exclusões para bens deixados sem vigilância e a franquia da bagagem.",
                 'Os hotéis pequenos têm muitas vezes condições de cancelamento rígidas: compare o limite de cancelamento com o que perderia.',
                 'Os furtos na praia são comuns: verifique se os objetos deixados sem vigilância estão excluídos.',
                 'Se alugar uma scooter ou bicicleta, verifique se os acidentes estão cobertos e se é exigida carta de condução.',
@@ -410,6 +413,7 @@ const pt: Content = {
             description: 'Como o seguro de viagem define parceiros, família e acompanhantes, as apólices para casais e famílias, e viajar com documentos que correspondem ao seu nome e género.',
             intro: 'Muitas pessoas LGBTQ+ viajam com um parceiro com quem não são casadas, ou com a família escolhida: os amigos que são família. As apólices têm as suas próprias definições, e estas contam quando é preciso cancelar ou participar um sinistro.',
             blocks: [
+                { h: "Antes de reservar", p: ["Se um amigo com quem partilha o hotel adoecer antes da partida, procure a definição de acompanhante e confirme se ambos têm de constar da reserva. Se viajarem em casal, verifique que comprovativos de morada a apólice pede."] },
                 { h: 'Quem é "parceiro" para a seguradora?', p: ['Algumas apólices só cobrem o cônjuge; outras incluem o unido de facto ou um parceiro que viva na mesma morada, por vezes durante um tempo mínimo. Se não forem casados, verifique a definição antes de comprar uma apólice para casais.'] },
                 { h: 'Cancelar por causa de alguém de quem gosta', p: ['O cancelamento cobre normalmente doença grave ou morte de um "familiar próximo". Muitas vezes isto significa cônjuges, pais, filhos e irmãos. A família escolhida pode não contar. Se alguém importante para si não estiver incluído na definição, pondere segurá-lo como acompanhante de viagem ou pergunte à seguradora.'] },
                 { h: 'Apólices para casais, grupos e famílias', p: ['As apólices para casais e famílias podem sair mais baratas do que apólices separadas. Verifique se uma apólice "família" exige laços legais ou morada comum, e se cada pessoa tem os limites completos ou um limite partilhado.'] },
@@ -423,6 +427,7 @@ const pt: Content = {
             description: 'Quando costumam decorrer os grandes eventos Pride, como planear uma viagem Pride e o que verificar no seguro de viagem para eventos com muita gente.',
             intro: 'As viagens Pride estão entre as mais especiais do ano, e também entre as mais concorridas: voos e hotéis esgotam e os preços sobem. Planeie cedo e escolha um seguro à medida do que paga antecipadamente.',
             blocks: [
+                { h: "Antes de reservar", p: ["Imagine que o desfile é cancelado e o voo se mantém. Procure esse motivo na cláusula de cancelamento. Some as despesas não reembolsáveis elegíveis e confirme se a franquia se aplica por pessoa ou por sinistro."] },
                 { h: 'Quando costumam ser os grandes eventos', list: ['Fevereiro/março: Carnaval de Sitges e Carnaval do Rio de Janeiro.', 'Maio: Maspalomas Pride, em Gran Canaria.', 'Junho: Lisboa, Paris, Nova Iorque, São Paulo, Banguecoque e muitas outras cidades.', 'Fim de junho/julho: Madrid (MADO), Londres, Barcelona.', 'Julho: Christopher Street Day de Berlim.', 'Fim de julho/agosto: Pride Amsterdam e o Canal Parade.'] },
                 { h: 'Confirme as datas', p: ['As datas mudam todos os anos: confirme sempre junto da organização oficial antes de reservar.'] },
                 { h: 'Dicas de planeamento', list: ['Reserve voos e alojamento cedo e veja as condições de cancelamento.', 'Escolha alojamento perto dos eventos ou com bons transportes noturnos.', 'Beba água, use protetor solar e faça pausas: os eventos de verão são longos e quentes.', 'Combine um ponto de encontro com o grupo caso os telemóveis deixem de funcionar.'] },
