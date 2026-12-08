@@ -1,4 +1,5 @@
 import type { Content } from './types';
+import legalPages from './legal/en';
 
 const en: Content = {
     ui: {
@@ -6,8 +7,8 @@ const en: Content = {
         skip: 'Skip to content', language: 'Language', reviewed: 'Last reviewed: December 2026', readMore: 'Read more', home: 'Home',
         tags: { capital: 'Capital', beach: 'Beach & islands', city: 'City break', events: 'Big Pride events' },
         regions: { europe: 'Europe', americas: 'Americas', asia: 'Asia' },
-        footerNote: 'PrideFly is an information and comparison website. We do not sell insurance and we are not an insurer or an insurance intermediary. Cover, prices, exclusions and the excess are always set by the insurer in the policy documents: read them before you buy.',
-        footerLegal: 'Legal notice', footerPrivacy: 'Privacy', rights: 'All rights reserved.',
+        footerNote: 'PrideFly is a marketing and advertising platform about travel insurance. We are not an insurer or an insurance intermediary, we do not sell insurance and we are not responsible for the products shown. The comparator and the policies are provided by HelloSafe (HELLO SAFE SAS, ORIAS no. 21008038), the insurance intermediary. Cover, prices, exclusions and the excess are always set by the insurer in the policy documents: read them before you buy.',
+        footerLegal: 'Legal notice', footerPrivacy: 'Privacy', footerTerms: 'Terms and conditions', rights: 'All rights reserved.',
         notFoundTitle: 'Page not found', notFoundText: 'This page does not exist or has moved. Try the destinations or the guides.'
     },
     home: {
@@ -16,7 +17,7 @@ const en: Content = {
         kicker: 'Travel insurance, made for how we travel',
         h1: 'Travel with pride. Travel covered.',
         lead: 'PrideFly helps LGBTQ+ travellers understand and compare travel insurance: which cover matters for each destination, what to check about partners and chosen family, and how much you would pay out of pocket in a claim. Clear information, no small print surprises.',
-        ctaCompare: 'Comparator (coming soon)', ctaGuides: 'Read the guides',
+        ctaCompare: 'Compare insurance', ctaGuides: 'Read the guides',
         helpTitle: 'What PrideFly helps you with',
         help: [
             { t: 'Choose the right cover', d: 'Medical expenses, repatriation, cancellation, delays and baggage: what each one does and how much you may need for your destination.' },
@@ -26,15 +27,15 @@ const en: Content = {
         ],
         destTitle: 'Popular LGBTQ+ destinations', destLead: 'Cities, capitals and islands loved by our community, with the insurance points that matter for each one.',
         guidesTitle: 'Guides before you go', guidesLead: 'Visas, cancellations, medication, documents and Pride trips, written for LGBTQ+ travellers.',
-        compareTitle: 'The comparator is on its way',
-        compareText: 'We are connecting insurance partners. Until then, PrideFly shows no prices and takes no payments or personal data. When it launches, you will see real offers with their cover, exclusions and excess side by side.',
-        compareCta: 'See what you will be able to compare',
+        compareTitle: 'Compare travel insurance with HelloSafe',
+        compareText: 'The comparator of HelloSafe, the insurance intermediary, shows real offers for your trip, with prices in real time. Comparison and purchase happen directly with HelloSafe. Before you choose, always check the cover, the exclusions and the excess of each offer.',
+        compareCta: 'Open the comparator',
         excessTitle: 'Always check the excess',
-        excessText: 'The excess (also called deductible) is the part of each claim you pay yourself. Two policies at the same price can leave you with very different bills. Every offer we show will display it.',
+        excessText: 'The excess (also called deductible) is the part of each claim you pay yourself. Two policies at the same price can leave you with very different bills. Before you choose an offer in the comparator, always check the excess in the policy documents.',
         trustTitle: 'How we work',
         trust: [
-            'We are a comparison and information site. Insurance is sold by the insurer or its authorised distributor, never by PrideFly.',
-            'We do not invent prices, reviews or ratings. Offers will come from insurers in real time.',
+            'We are a marketing and advertising platform. Insurance is sold through HelloSafe, the insurance intermediary, and the insurer, never by PrideFly.',
+            'We do not invent prices, reviews or ratings. The offers and prices in the comparator come from HelloSafe in real time.',
             'Our guides are written for LGBTQ+ travellers and reviewed regularly. Always confirm entry rules with official sources.'
         ]
     },
@@ -52,7 +53,7 @@ const en: Content = {
         excessTitle: 'Do not forget the excess',
         excessText: 'Before you choose a policy for this trip, check the excess on medical expenses, baggage and cancellation. It is the amount you pay yourself in each claim, and it can differ a lot between offers.',
         sources: 'Laws and entry rules change. Confirm them with your government’s travel advice and the destination’s official sources before you travel.',
-        related: 'Useful guides for this trip', ctaTitle: 'Comparing for this trip?', ctaText: 'The PrideFly comparator is coming soon. Meanwhile, use our checklist to compare policies yourself.'
+        related: 'Useful guides for this trip', ctaTitle: 'Comparing for this trip?', ctaText: 'Compare offers in the HelloSafe comparator and use our checklist. In every offer, always check the excess.'
     },
     guidesIndex: {
         metaTitle: 'LGBTQ+ travel insurance guides | PrideFly',
@@ -61,50 +62,36 @@ const en: Content = {
         lead: 'Everything worth knowing before you buy travel insurance and before you fly, in plain language.'
     },
     compare: {
-        metaTitle: 'Compare travel insurance (coming soon) | PrideFly',
-        description: 'The PrideFly travel insurance comparator is coming soon. See what you will be able to compare and how to compare policies yourself in the meantime.',
-        h1: 'Compare travel insurance', lead: 'Soon you will be able to compare travel insurance offers for your trip, side by side.',
-        badge: 'Coming soon',
-        notice: 'This is a preview. The comparator is not connected to any insurer yet: it does not show prices, does not collect your data and does not take payments.',
-        fields: { destination: 'Destination', departure: 'Departure', ret: 'Return', travellers: 'Travellers', ages: 'Ages', submit: 'See offers' },
-        willTitle: 'What you will be able to compare',
+        metaTitle: 'Compare travel insurance | PrideFly',
+        description: 'Compare travel insurance with the comparator of HelloSafe, the insurance intermediary: offers and prices in real time. Always check the cover, the exclusions and the excess.',
+        h1: 'Compare travel insurance', lead: 'Enter your trip details and compare travel insurance offers side by side, with prices in real time.',
+        badge: 'HelloSafe comparator',
+        partner: 'The comparator is provided by **HelloSafe** (HELLO SAFE SAS, ORIAS no. 21008038), the insurance intermediary. Comparison, purchase and payment take place on the HelloSafe platform. PrideFly is a marketing and advertising platform: it is not an insurance intermediary, does not sell insurance and is not responsible for the products. Find out more in our [terms and conditions](page:terms) and [privacy policy](page:privacy).',
+        credit: 'Travel insurance comparison provided by {0}',
+        excessTitle: 'Before you choose, check the excess',
+        excessText: 'In every offer, check the excess for each cover (medical expenses, baggage, cancellation). It is the amount you pay yourself on each claim, and it can vary a lot between offers at similar prices. If in doubt, open the policy documents before you buy.',
+        willTitle: 'What to compare in each offer',
         will: [
             'Medical expenses and repatriation limits',
-            'The excess on each type of claim, always visible',
+            'The excess for each type of claim: always check it',
             'Cancellation and trip interruption: covered reasons and limits',
             'Delays, missed connections and baggage',
             'Who is covered: partners, chosen family and travel companions',
             'Main exclusions, in plain language'
         ],
-        meanwhileTitle: 'In the meantime',
+        meanwhileTitle: 'Before you compare',
         meanwhile: 'Read our step-by-step guide to comparing travel insurance and our explanation of the excess. They work with any insurer.'
     },
     about: {
         title: 'About PrideFly', metaTitle: 'About PrideFly', description: 'Who is behind PrideFly and how the site works.',
         blocks: [
             { h: 'Why PrideFly exists', p: ['LGBTQ+ travellers ask questions that generic insurance sites rarely answer: will my partner be covered if we are not married? What happens if I need help in a country where my relationship is not recognised? Can I travel with my medication? PrideFly brings those answers together and helps you compare travel insurance with them in mind.'] },
-            { h: 'What we are, and what we are not', p: ['PrideFly is an information and comparison website. We do not sell insurance, we are not an insurer and we are not an insurance intermediary. When the comparator launches, any policy will be bought from the insurer or its authorised distributor, under their terms.', 'We may receive a commission from partners when you buy through PrideFly. That never changes the price you pay, and it will be stated clearly next to the offers.'] },
+            { h: 'What we are, and what we are not', p: ['PrideFly is a marketing and advertising platform about travel insurance. We do not sell insurance, we are not an insurer or an insurance intermediary, and we are not responsible for the products shown. The comparator on the site is provided by HelloSafe (HELLO SAFE SAS, ORIAS no. 21008038), the insurance intermediary, and any policy is bought through HelloSafe, under its terms and those of the insurer.', 'PrideFly is paid a commission by HelloSafe when you buy insurance from the site. This does not change the price you pay.'] },
             { h: 'Who runs it', p: ['PrideFly is run by Ownizo, Unipessoal Lda., a Portuguese company that also runs other travel insurance information sites. See the legal notice for details.'] },
             { h: 'Our editorial rules', list: ['Original guides written for LGBTQ+ travellers, without stereotypes.', 'No invented prices, reviews, ratings or statistics.', 'The excess is always mentioned, never hidden.', 'Entry rules and laws are summarised with care, and we always point to official sources.'] }
         ]
     },
-    legal: {
-        title: 'Legal notice', metaTitle: 'Legal notice | PrideFly', description: 'Legal notice for pridefly.com.',
-        blocks: [
-            { h: 'Site operator', p: ['The website pridefly.com is run by Ownizo, Unipessoal Lda., Av. do Atlântico 16, Esc. 5.07, 1990-019 Lisboa, Portugal. Tax number (NIPC): 517169029.'] },
-            { h: 'Activity', p: ['PrideFly is an information and comparison website about travel insurance. Ownizo, Unipessoal Lda. does not sell insurance, is not an insurer and is not registered as an insurance intermediary. Insurance products shown on the site will be sold by the respective insurers or their authorised distributors, under their own terms and conditions.'] },
-            { h: 'Information on this site', p: ['Guides are for general information only and are not legal, medical or insurance advice. Laws, entry rules and policy terms change: always check official sources and the policy documents before travelling or buying.'] },
-            { h: 'Intellectual property', p: ['Texts, brand, logo and design of PrideFly belong to Ownizo, Unipessoal Lda. Other brands mentioned belong to their owners.'] }
-        ]
-    },
-    privacy: {
-        title: 'Privacy', metaTitle: 'Privacy | PrideFly', description: 'How pridefly.com handles personal data.',
-        blocks: [
-            { h: 'Controller', p: ['Ownizo, Unipessoal Lda., Av. do Atlântico 16, Esc. 5.07, 1990-019 Lisboa, Portugal.'] },
-            { h: 'What we collect today', p: ['This version of PrideFly does not have forms, accounts or analytics, and does not set advertising cookies. The comparator is not active and collects no data.'] },
-            { h: 'When the comparator launches', p: ['This policy will be updated before any data is collected, explaining what is collected, why, with whom it is shared (for example the insurer that provides a quote) and your rights under the GDPR.'] }
-        ]
-    },
+    ...legalPages,
     destinations: {
         lisbon: {
             name: 'Lisbon', country: 'Portugal', metaTitle: 'Lisbon LGBTQ+ travel guide and travel insurance tips | PrideFly',
@@ -338,13 +325,13 @@ const en: Content = {
             title: 'The excess explained: what you pay yourself',
             metaTitle: 'Travel insurance excess explained | PrideFly',
             description: 'What the excess (deductible) is in travel insurance, how it works for medical expenses, baggage and cancellation, and why you should always check it before buying.',
-            intro: 'The excess, also called deductible, is the part of a claim you pay yourself before the insurer pays the rest. It is one of the most important numbers in a policy, and one of the easiest to miss. At PrideFly we will always show it.',
+            intro: 'The excess, also called deductible, is the part of a claim you pay yourself before the insurer pays the rest. It is one of the most important numbers in a policy, and one of the easiest to miss. At PrideFly we never leave it out.',
             blocks: [
                 { h: 'How it works', p: ['If your policy has a €100 excess on baggage and you claim €400 for a stolen bag, the insurer pays €300 and you pay €100. These numbers are only an example: each policy sets its own.'] },
                 { h: 'It can change from cover to cover', p: ['The same policy can have no excess on medical expenses, a fixed excess on baggage and a percentage on cancellation. Read the table of benefits line by line.'] },
                 { h: 'Per claim, per person or per trip', p: ['Check whether the excess applies per claim, per person or per trip. For a couple claiming for two bags, a per-person excess may be paid twice.'] },
                 { h: 'Lower price, higher excess', p: ['Cheaper policies often have a higher excess. Some insurers let you pay more to reduce or remove it. Compare the total cost: price plus the excess you could realistically pay.'] },
-                { h: 'Our rule', p: ['When the PrideFly comparator launches, every offer will show its excess clearly. We will never leave it out, even when the information comes from the insurer in another language.'] }
+                { h: 'Our rule', p: ['In our guides the excess is always mentioned, never left out. When you compare offers in the HelloSafe comparator, look for the excess on each cover and check it in the policy documents before you buy, even when the information is in another language.'] }
             ]
         },
         safety: {

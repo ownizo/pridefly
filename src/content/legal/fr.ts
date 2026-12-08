@@ -1,0 +1,99 @@
+import type { LegalPages } from '../types';
+import { OPERATOR as O, PARTNER as P, HOSTING, MAIL } from './data';
+
+const updated = 'Dernière mise à jour : 8 décembre 2026.';
+const hs = `**${P.legalName}** (« ${P.name} »), ${P.registry}, dont le siège est situé ${P.address}, France, intermédiaire d’assurance (courtier) immatriculé à l’ORIAS sous le n° ${P.orias} (vérifiable sur [orias.fr](${P.oriasUrl})) et soumis au contrôle de l’Autorité de contrôle prudentiel et de résolution (ACPR)`;
+
+const pages: LegalPages = {
+    legal: {
+        title: 'Mentions légales', metaTitle: 'Mentions légales | PrideFly', updated,
+        description: 'Mentions légales de pridefly.com : éditeur, rôle de PrideFly comme plateforme de marketing et de publicité et coordonnées de HelloSafe, l’intermédiaire d’assurance.',
+        blocks: [
+            { h: 'Éditeur du site', p: [`Le site pridefly.com (« PrideFly ») est édité par **${O.legalName}**, dont le siège est situé ${O.address}, Portugal, numéro d’identification fiscale portugais (NIPC) ${O.nipc}. Contact : ${MAIL}.`] },
+            { h: 'Ce qu’est PrideFly', p: [
+                'PrideFly est une marque et une **plateforme de marketing et de publicité** sur l’assurance voyage pour les voyageurs LGBTQ+. Nous publions des guides et affichons sur le site le comparateur d’assurance voyage de notre partenaire HelloSafe.',
+                `**${O.legalName} et PrideFly ne sont ni assureur ni intermédiaire d’assurance, ne vendent pas d’assurance, ne concluent pas de contrats d’assurance et ne sont pas responsables des produits d’assurance présentés sur le site.**`
+            ] },
+            { h: 'Intermédiaire d’assurance : HelloSafe', p: [
+                `Les contrats présentés sur le site sont commercialisés par ${hs}.`,
+                'La comparaison, la souscription et le paiement se font sur la plateforme HelloSafe. Le contrat d’assurance est conclu entre le client et l’assureur indiqué dans l’offre, par l’intermédiaire de HelloSafe. Les questions sur un achat, un contrat ou un sinistre doivent être adressées à HelloSafe ou à l’assureur.'
+            ] },
+            { h: 'Hébergement', p: [`Le site est hébergé par ${HOSTING}, États-Unis ([netlify.com](https://www.netlify.com)).`] },
+            { h: 'Informations sur ce site', p: ['Nos guides sont fournis à titre d’information générale et ne constituent pas un conseil juridique, médical ou en assurance. Les lois, les conditions d’entrée et les conditions des contrats évoluent : vérifiez toujours auprès des sources officielles et dans les documents du contrat avant de voyager ou de souscrire. Nous ne sommes pas responsables du contenu des sites tiers vers lesquels nous renvoyons.'] },
+            { h: 'Propriété intellectuelle', p: [`Les textes, la marque, le logo et le design de PrideFly appartiennent à ${O.legalName}. Les marques HelloSafe et des assureurs appartiennent à leurs titulaires respectifs.`] },
+            { h: 'Règlement des litiges', p: ['Les consommateurs peuvent recourir à un organisme de règlement extrajudiciaire des litiges, comme le Centre d’arbitrage des litiges de consommation de Lisbonne ([centroarbitragemlisboa.pt](https://www.centroarbitragemlisboa.pt)) ou le CNIACC ([cniacc.pt](https://www.cniacc.pt)). Plus d’informations dans nos [conditions générales](page:terms).'] }
+        ]
+    },
+    privacy: {
+        title: 'Politique de confidentialité', metaTitle: 'Politique de confidentialité | PrideFly', updated,
+        description: 'Comment pridefly.com traite les données personnelles, ce que fait le comparateur HelloSafe intégré au site et quels sont vos droits.',
+        blocks: [
+            { h: '1. Responsable du traitement', p: [
+                `Le responsable du traitement des données collectées sur pridefly.com est **${O.legalName}**, ${O.address}, Portugal, NIPC ${O.nipc}. Contact pour la confidentialité : ${MAIL}.`,
+                `PrideFly est une plateforme de marketing et de publicité sur l’assurance voyage. **Nous ne vendons pas d’assurance et ne concluons pas de contrats d’assurance.** La comparaison, la souscription, le paiement et la gestion des contrats sont assurés par ${P.legalName} (« ${P.name} »), l’intermédiaire d’assurance, qui traite les données que vous lui communiquez en tant que responsable de traitement indépendant, selon sa propre politique de confidentialité.`
+            ] },
+            { h: '2. Le comparateur HelloSafe', p: [
+                'La page [Comparer](page:compare) affiche le comparateur HelloSafe dans un cadre (iframe) chargé directement depuis hellosafe.com. Les informations que vous saisissez dans le comparateur (pays de résidence, destination, dates, âges et options et, si vous souscrivez, identité, coordonnées, données de paiement et éventuelles données de santé) sont envoyées directement à HelloSafe, et non à PrideFly. **PrideFly ne reçoit ni ne conserve ces données.**',
+                'Lorsque le cadre se charge, votre navigateur se connecte aux serveurs de HelloSafe, qui reçoivent votre adresse IP et des données techniques du navigateur et peuvent utiliser les cookies ou le stockage local nécessaires à la comparaison et à la souscription, selon la politique de confidentialité et la politique cookies de HelloSafe.',
+                'L’adresse du cadre comprend notre référence de partenaire, afin que HelloSafe puisse attribuer à PrideFly les ventes réalisées depuis le site. HelloSafe peut nous informer de ces ventes et annulations (identifiant de la vente, assureur, montants et statut) pour le paiement de notre commission, sans les données personnelles des voyageurs.'
+            ] },
+            { h: '3. Données techniques', p: ['Comme tout site web, notre hébergeur (Netlify) enregistre des données techniques nécessaires au fonctionnement et à la sécurité (adresse IP, type de navigateur, pages demandées, date et heure), conservées pendant de courtes durées à des fins de diagnostic et de prévention des abus.'] },
+            { h: '4. Contact par email', p: [`Si vous nous écrivez à ${MAIL}, nous traitons les données que vous nous envoyez (nom, email et message) pour vous répondre.`] },
+            { h: '5. Cookies et statistiques', p: ['Le site PrideFly ne dépose pas de cookies propres, n’utilise pas d’outil de mesure d’audience (comme Google Analytics ou Google Tag Manager), n’a ni formulaire ni compte et n’utilise pas de cookies publicitaires. Les polices de caractères sont servies par le site lui-même. Les seuls cookies ou données de stockage local susceptibles d’être utilisés sont ceux de HelloSafe, à l’intérieur du comparateur, décrits au point 2.'] },
+            { h: '6. Finalités et bases légales', list: [
+                'Afficher le comparateur HelloSafe à votre demande : intérêt légitime à fournir le service demandé (art. 6, par. 1, point f, du RGPD).',
+                'Recevoir de HelloSafe les ventes liées à notre référence, pour facturer notre commission : intérêt légitime (art. 6, par. 1, point f).',
+                'Fonctionnement, sécurité du site et prévention des abus : intérêt légitime (art. 6, par. 1, point f).',
+                'Répondre à vos messages : intérêt légitime et mesures prises à votre demande.',
+                'Obligations légales, fiscales et comptables : obligation légale (art. 6, par. 1, point c).'
+            ] },
+            { h: '7. Avec qui nous partageons des données', list: [
+                `**HelloSafe** (${P.legalName}, ${P.registry}, ${P.address}, France) : reçoit directement, via le comparateur intégré au site, les informations que vous saisissez et, si vous souscrivez, les données nécessaires à l’achat. Ces données sont traitées exclusivement par HelloSafe et les assureurs, selon leurs propres politiques de confidentialité.`,
+                'Prestataires agissant pour notre compte (sous-traitants) : hébergement du site (Netlify) et notre fournisseur de messagerie.',
+                'Autorités, lorsque la loi l’exige.',
+                'Nous ne vendons pas de données personnelles.'
+            ] },
+            { h: '8. Transferts hors de l’Espace économique européen', p: ['Certains prestataires, comme Netlify, peuvent traiter des données hors de l’EEE, notamment aux États-Unis. Dans ce cas, les transferts reposent sur une décision d’adéquation de la Commission européenne (y compris le cadre de protection des données UE-États-Unis, lorsque le prestataire est certifié) ou sur des clauses contractuelles types approuvées par la Commission.'] },
+            { h: '9. Durées de conservation', list: [
+                'Enregistrements des ventes et annulations communiqués par HelloSafe : pendant la durée légale de conservation des pièces comptables (10 ans).',
+                'Emails : le temps nécessaire pour traiter la demande, puis jusqu’à 3 ans.',
+                'Journaux techniques de l’hébergement : selon les durées du prestataire, en général courtes.'
+            ] },
+            { h: '10. Vos droits', p: [`Vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou la portabilité de vos données et vous opposer au traitement fondé sur l’intérêt légitime en écrivant à ${MAIL}. Pour les données traitées sur la plateforme HelloSafe, contactez HelloSafe. Vous pouvez aussi introduire une réclamation auprès de l’autorité portugaise de protection des données, la CNPD ([cnpd.pt](https://www.cnpd.pt)), ou de l’autorité de contrôle du pays où vous résidez (en France, la CNIL).`] },
+            { h: '11. Modifications', p: ['Nous pouvons mettre à jour cette politique, par exemple si nous ajoutons des outils de mesure au site. La version en vigueur est toujours celle publiée sur cette page, avec la date de la dernière mise à jour.'] }
+        ]
+    },
+    terms: {
+        title: 'Conditions générales d’utilisation', metaTitle: 'Conditions générales d’utilisation | PrideFly', updated,
+        description: 'Conditions d’utilisation de PrideFly, plateforme de marketing et de publicité sur l’assurance voyage. L’intermédiaire d’assurance est HelloSafe.',
+        blocks: [
+            { h: '1. Qui sommes-nous', p: [`Le site pridefly.com (« PrideFly » ou le « site ») est édité par **${O.legalName}**, dont le siège est situé ${O.address}, Portugal, NIPC ${O.nipc} (« nous »). Contact : ${MAIL}. En utilisant le site, vous acceptez ces conditions.`] },
+            { h: '2. Ce qu’est PrideFly', p: [
+                'PrideFly est une **plateforme de marketing et de publicité** sur l’assurance voyage. Nous publions des guides pour les voyageurs LGBTQ+ et affichons sur le site le comparateur d’assurance voyage de notre partenaire HelloSafe.',
+                '**PrideFly n’est ni assureur ni intermédiaire d’assurance, ne vend pas d’assurance, ne conclut pas de contrats d’assurance et n’est pas responsable des produits d’assurance présentés sur le site.** Nous ne percevons pas de primes, n’émettons pas de contrats et ne gérons pas de sinistres.',
+                'Nos guides et autres contenus sont des informations générales. Ils ne constituent ni un conseil ni une recommandation personnalisée sur une assurance. Avant de souscrire, lisez le document d’information sur le produit d’assurance (IPID) et les conditions générales et particulières du contrat choisi.'
+            ] },
+            { h: '3. Qui est l’intermédiaire d’assurance', p: [
+                `L’intermédiaire d’assurance est ${hs}.`,
+                'La comparaison et la souscription ont lieu dans le comparateur HelloSafe intégré au site, qui fonctionne sur la plateforme HelloSafe. C’est là que vous recevez l’information précontractuelle, que vous souscrivez et payez le contrat, et que la relation contractuelle est régie par les conditions et la politique de confidentialité de HelloSafe. Le contrat d’assurance est conclu entre vous et l’assureur indiqué dans l’offre, par l’intermédiaire de HelloSafe. Les questions sur la souscription, le contrat, les modifications, les résiliations ou les sinistres doivent être adressées à HelloSafe ou à l’assureur.'
+            ] },
+            { h: '4. Offres, prix et franchise', list: [
+                'Les offres et les prix sont obtenus en temps réel par HelloSafe, à partir des informations de voyage que vous saisissez. Le prix et les conditions définitifs sont ceux confirmés sur la plateforme HelloSafe au moment de l’achat.',
+                'Le comparateur ne comprend que les offres mises à disposition par HelloSafe pour le voyage que vous décrivez. **Il ne couvre pas toutes les assurances voyage du marché.**',
+                '**Vérifiez toujours la franchise** (la part de chaque sinistre qui reste à votre charge), les garanties et les exclusions de chaque offre. En cas de différence entre un résumé et les documents du contrat (IPID, conditions générales et particulières), les documents du contrat prévalent.',
+                'L’ordre des offres est défini par HelloSafe. PrideFly ne le définit pas et ne l’influence pas.'
+            ] },
+            { h: '5. Notre rémunération', p: ['PrideFly est rémunérée par HelloSafe par une commission sur chaque contrat souscrit depuis le site. Cela ne change pas le prix que vous payez, qui est le même que sur la plateforme HelloSafe. Nous ne facturons jamais rien directement aux utilisateurs.'] },
+            { h: '6. Responsabilité', p: ['Nous nous efforçons de maintenir les informations du site exactes et à jour, mais nous ne garantissons pas qu’elles soient exemptes d’erreurs ni que le site fonctionne sans interruption. PrideFly n’est pas partie aux contrats d’assurance et n’est pas responsable des produits d’assurance, de leur exécution, de la souscription, du paiement ou de la gestion des sinistres, qui relèvent de HelloSafe et des assureurs. Nous ne sommes pas responsables du contenu des sites tiers vers lesquels nous renvoyons. Rien dans ces conditions n’exclut ni ne limite une responsabilité que la loi ne permet pas d’exclure ou de limiter, notamment envers les consommateurs.'] },
+            { h: '7. Utilisation du site', p: ['Vous vous engagez à utiliser le site de manière licite et à saisir des informations de voyage exactes. Vous ne pouvez pas extraire, copier en masse, revendre ou redistribuer les prix et offres affichés, ni utiliser des moyens automatisés qui nuisent au fonctionnement du site.'] },
+            { h: '8. Propriété intellectuelle', p: [`Les contenus du site (textes, guides, marque, logo et design) appartiennent à ${O.legalName} ou sont utilisés avec autorisation. Les noms et logos de HelloSafe et des assureurs appartiennent à leurs titulaires respectifs.`] },
+            { h: '9. Réclamations et litiges', list: [
+                `Au sujet du site : écrivez à ${MAIL} ou utilisez le [livre de réclamations électronique portugais](https://www.livroreclamacoes.pt).`,
+                'Au sujet d’un achat ou d’un contrat d’assurance : contactez HelloSafe ou l’assureur, selon les procédures de réclamation indiquées dans leurs documents.',
+                'Pour les litiges de consommation relatifs au site, vous pouvez recourir à un organisme de règlement extrajudiciaire des litiges, comme le Centre d’arbitrage des litiges de consommation de Lisbonne ([centroarbitragemlisboa.pt](https://www.centroarbitragemlisboa.pt)) ou le CNIACC ([cniacc.pt](https://www.cniacc.pt)). Si vous résidez dans un autre pays de l’UE, le réseau des Centres européens des consommateurs peut vous aider à trouver l’organisme compétent.'
+            ] },
+            { h: '10. Droit applicable et modifications', p: ['Ces conditions sont régies par le droit portugais, sans préjudice des règles impératives de protection des consommateurs du pays où vous résidez. Nous pouvons modifier ces conditions ; la version en vigueur est celle publiée sur cette page.'] }
+        ]
+    }
+};
+export default pages;

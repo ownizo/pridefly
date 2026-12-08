@@ -20,7 +20,8 @@ export const SECTIONS = {
     compare: { pt: 'comparar', en: 'compare', es: 'comparar', fr: 'comparer', de: 'vergleich' },
     about: { pt: 'sobre', en: 'about', es: 'sobre-nosotros', fr: 'a-propos', de: 'ueber-uns' },
     legal: { pt: 'aviso-legal', en: 'legal-notice', es: 'aviso-legal', fr: 'mentions-legales', de: 'impressum' },
-    privacy: { pt: 'privacidade', en: 'privacy', es: 'privacidad', fr: 'confidentialite', de: 'datenschutz' }
+    privacy: { pt: 'privacidade', en: 'privacy', es: 'privacidad', fr: 'confidentialite', de: 'datenschutz' },
+    terms: { pt: 'termos-e-condicoes', en: 'terms-and-conditions', es: 'terminos-y-condiciones', fr: 'conditions-generales', de: 'agb' }
 } satisfies Record<string, Slugs>;
 export type SectionKey = keyof typeof SECTIONS;
 

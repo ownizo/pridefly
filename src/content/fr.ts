@@ -1,4 +1,5 @@
 import type { Content } from './types';
+import legalPages from './legal/fr';
 
 const fr: Content = {
     ui: {
@@ -6,8 +7,8 @@ const fr: Content = {
         skip: 'Aller au contenu', language: 'Langue', reviewed: 'Dernière mise à jour : décembre 2026', readMore: 'Lire la suite', home: 'Accueil',
         tags: { capital: 'Capitale', beach: 'Plages et îles', city: 'City break', events: 'Grands événements Pride' },
         regions: { europe: 'Europe', americas: 'Amériques', asia: 'Asie' },
-        footerNote: 'PrideFly est un site d’information et de comparaison. Nous ne vendons pas d’assurance et nous ne sommes ni assureur ni intermédiaire d’assurance. Les garanties, les prix, les exclusions et la franchise sont toujours fixés par l’assureur dans les documents du contrat : lisez-les avant de souscrire.',
-        footerLegal: 'Mentions légales', footerPrivacy: 'Confidentialité', rights: 'Tous droits réservés.',
+        footerNote: 'PrideFly est une plateforme de marketing et de publicité sur l’assurance voyage. Nous ne sommes ni assureur ni intermédiaire d’assurance, nous ne vendons pas d’assurance et nous ne sommes pas responsables des produits présentés. Le comparateur et les contrats sont fournis par HelloSafe (HELLO SAFE SAS, ORIAS n° 21008038), l’intermédiaire d’assurance. Les garanties, les prix, les exclusions et la franchise sont toujours fixés par l’assureur dans les documents du contrat : lisez-les avant de souscrire.',
+        footerLegal: 'Mentions légales', footerPrivacy: 'Confidentialité', footerTerms: 'Conditions générales', rights: 'Tous droits réservés.',
         notFoundTitle: 'Page introuvable', notFoundText: 'Cette page n’existe pas ou a été déplacée. Essayez les destinations ou les guides.'
     },
     home: {
@@ -16,7 +17,7 @@ const fr: Content = {
         kicker: 'L’assurance voyage, pensée pour notre façon de voyager',
         h1: 'Voyagez fièrement. Voyagez couvert.',
         lead: 'PrideFly aide les voyageurs LGBTQ+ à comprendre et à comparer les assurances voyage : quelles garanties comptent pour chaque destination, ce qu’il faut vérifier pour votre partenaire et votre famille choisie, et combien vous resterait à payer en cas de sinistre. Des informations claires, sans mauvaise surprise dans les petites lignes.',
-        ctaCompare: 'Comparateur (bientôt)', ctaGuides: 'Lire les guides',
+        ctaCompare: 'Comparer les assurances', ctaGuides: 'Lire les guides',
         helpTitle: 'Ce que PrideFly vous apporte',
         help: [
             { t: 'Choisir les bonnes garanties', d: 'Frais médicaux, rapatriement, annulation, retards et bagages : à quoi sert chaque garantie et de combien vous pourriez avoir besoin selon votre destination.' },
@@ -26,15 +27,15 @@ const fr: Content = {
         ],
         destTitle: 'Destinations LGBTQ+ les plus prisées', destLead: 'Villes, capitales et îles que notre communauté adore, avec les points d’assurance qui comptent pour chacune.',
         guidesTitle: 'Les guides avant de partir', guidesLead: 'Visas, annulations, médicaments, documents et voyages Pride, écrits pour les voyageurs LGBTQ+.',
-        compareTitle: 'Le comparateur arrive bientôt',
-        compareText: 'Nous connectons des assureurs partenaires. D’ici là, PrideFly n’affiche aucun prix et n’accepte ni paiement ni données personnelles. Au lancement, vous verrez de vraies offres côte à côte, avec leurs garanties, leurs exclusions et leur franchise.',
-        compareCta: 'Voir ce que vous pourrez comparer',
+        compareTitle: 'Comparez les assurances voyage avec HelloSafe',
+        compareText: 'Le comparateur de HelloSafe, l’intermédiaire d’assurance, affiche de vraies offres pour votre voyage, avec des prix en temps réel. La comparaison et la souscription se font directement auprès de HelloSafe. Avant de choisir, vérifiez toujours les garanties, les exclusions et la franchise de chaque offre.',
+        compareCta: 'Ouvrir le comparateur',
         excessTitle: 'Vérifiez toujours la franchise',
-        excessText: 'La franchise est la part de chaque sinistre qui reste à votre charge. Deux contrats au même prix peuvent vous laisser des factures très différentes. Chaque offre que nous afficherons l’indiquera.',
+        excessText: 'La franchise est la part de chaque sinistre qui reste à votre charge. Deux contrats au même prix peuvent vous laisser des factures très différentes. Avant de choisir une offre dans le comparateur, vérifiez toujours la franchise dans les documents du contrat.',
         trustTitle: 'Notre façon de travailler',
         trust: [
-            'Nous sommes un site de comparaison et d’information. L’assurance est vendue par l’assureur ou son distributeur agréé, jamais par PrideFly.',
-            'Nous n’inventons ni prix, ni avis, ni notes. Les offres viendront des assureurs en temps réel.',
+            'Nous sommes une plateforme de marketing et de publicité. L’assurance est souscrite via HelloSafe, l’intermédiaire d’assurance, et l’assureur, jamais auprès de PrideFly.',
+            'Nous n’inventons ni prix, ni avis, ni notes. Les offres et les prix du comparateur viennent de HelloSafe en temps réel.',
             'Nos guides sont écrits pour les voyageurs LGBTQ+ et mis à jour régulièrement. Vérifiez toujours les conditions d’entrée auprès des sources officielles.'
         ]
     },
@@ -52,7 +53,7 @@ const fr: Content = {
         excessTitle: 'N’oubliez pas la franchise',
         excessText: 'Avant de choisir un contrat pour ce voyage, vérifiez la franchise sur les frais médicaux, les bagages et l’annulation. C’est le montant qui reste à votre charge à chaque sinistre, et il peut beaucoup varier d’une offre à l’autre.',
         sources: 'Les lois et les conditions d’entrée évoluent. Vérifiez-les dans les conseils aux voyageurs de votre pays et auprès des sources officielles de la destination avant de partir.',
-        related: 'Guides utiles pour ce voyage', ctaTitle: 'Vous comparez pour ce voyage ?', ctaText: 'Le comparateur PrideFly arrive bientôt. En attendant, utilisez notre liste de contrôle pour comparer les contrats vous-même.'
+        related: 'Guides utiles pour ce voyage', ctaTitle: 'Vous comparez pour ce voyage ?', ctaText: 'Comparez les offres dans le comparateur HelloSafe et utilisez notre liste de contrôle. Pour chaque offre, vérifiez toujours la franchise.'
     },
     guidesIndex: {
         metaTitle: 'Guides d’assurance voyage pour les voyageurs LGBTQ+ | PrideFly',
@@ -61,50 +62,36 @@ const fr: Content = {
         lead: 'Tout ce qu’il faut savoir avant de souscrire une assurance voyage et avant de prendre l’avion, en termes simples.'
     },
     compare: {
-        metaTitle: 'Comparer les assurances voyage (bientôt) | PrideFly',
-        description: 'Le comparateur d’assurance voyage PrideFly arrive bientôt. Découvrez ce que vous pourrez comparer et comment comparer les contrats vous-même en attendant.',
-        h1: 'Comparer les assurances voyage', lead: 'Bientôt, vous pourrez comparer côte à côte des offres d’assurance voyage pour votre séjour.',
-        badge: 'Bientôt',
-        notice: 'Ceci est un aperçu. Le comparateur n’est encore connecté à aucun assureur : il n’affiche aucun prix, ne collecte pas vos données et n’accepte aucun paiement.',
-        fields: { destination: 'Destination', departure: 'Départ', ret: 'Retour', travellers: 'Voyageurs', ages: 'Âges', submit: 'Voir les offres' },
-        willTitle: 'Ce que vous pourrez comparer',
+        metaTitle: 'Comparer les assurances voyage | PrideFly',
+        description: 'Comparez les assurances voyage avec le comparateur de HelloSafe, l’intermédiaire d’assurance : offres et prix en temps réel. Vérifiez toujours les garanties, les exclusions et la franchise.',
+        h1: 'Comparer les assurances voyage', lead: 'Indiquez les détails de votre voyage et comparez les offres d’assurance voyage côte à côte, avec des prix en temps réel.',
+        badge: 'Comparateur HelloSafe',
+        partner: 'Le comparateur est fourni par **HelloSafe** (HELLO SAFE SAS, ORIAS n° 21008038), l’intermédiaire d’assurance. La comparaison, la souscription et le paiement se font sur la plateforme HelloSafe. PrideFly est une plateforme de marketing et de publicité : elle n’est pas intermédiaire d’assurance, ne vend pas d’assurance et n’est pas responsable des produits. En savoir plus dans nos [conditions générales](page:terms) et notre [politique de confidentialité](page:privacy).',
+        credit: 'Comparateur d’assurance voyage fourni par {0}',
+        excessTitle: 'Avant de choisir, regardez la franchise',
+        excessText: 'Pour chaque offre, vérifiez la franchise de chaque garantie (frais médicaux, bagages, annulation). C’est le montant qui reste à votre charge à chaque sinistre, et il peut beaucoup varier entre des offres au prix proche. En cas de doute, ouvrez les documents du contrat avant de souscrire.',
+        willTitle: 'Ce qu’il faut comparer dans chaque offre',
         will: [
             'Les plafonds de frais médicaux et de rapatriement',
-            'La franchise de chaque type de sinistre, toujours visible',
+            'La franchise de chaque type de sinistre : vérifiez-la toujours',
             'L’annulation et l’interruption de voyage : motifs couverts et plafonds',
             'Les retards, les correspondances manquées et les bagages',
             'Qui est couvert : partenaire, famille choisie et compagnons de voyage',
             'Les principales exclusions, en termes simples'
         ],
-        meanwhileTitle: 'En attendant',
+        meanwhileTitle: 'Avant de comparer',
         meanwhile: 'Lisez notre guide pas à pas pour comparer les assurances voyage et notre explication de la franchise. Ils valent pour n’importe quel assureur.'
     },
     about: {
         title: 'À propos de PrideFly', metaTitle: 'À propos de PrideFly', description: 'Qui est derrière PrideFly et comment fonctionne le site.',
         blocks: [
             { h: 'Pourquoi PrideFly existe', p: ['Les voyageurs LGBTQ+ se posent des questions auxquelles les sites d’assurance généralistes répondent rarement : mon ou ma partenaire sera-t-il couvert si nous ne sommes pas mariés ? Que se passe-t-il si j’ai besoin d’aide dans un pays où ma relation n’est pas reconnue ? Puis-je voyager avec mes médicaments ? PrideFly rassemble ces réponses et vous aide à comparer les assurances voyage en les gardant à l’esprit.'] },
-            { h: 'Ce que nous sommes, et ce que nous ne sommes pas', p: ['PrideFly est un site d’information et de comparaison. Nous ne vendons pas d’assurance, nous ne sommes pas assureur et nous ne sommes pas intermédiaire d’assurance. Au lancement du comparateur, tout contrat sera souscrit auprès de l’assureur ou de son distributeur agréé, selon leurs conditions.', 'Nous pouvons percevoir une commission de nos partenaires lorsque vous souscrivez via PrideFly. Cela ne change jamais le prix que vous payez et sera indiqué clairement à côté des offres.'] },
+            { h: 'Ce que nous sommes, et ce que nous ne sommes pas', p: ['PrideFly est une plateforme de marketing et de publicité sur l’assurance voyage. Nous ne vendons pas d’assurance, nous ne sommes ni assureur ni intermédiaire d’assurance, et nous ne sommes pas responsables des produits présentés. Le comparateur du site est celui de HelloSafe (HELLO SAFE SAS, ORIAS n° 21008038), l’intermédiaire d’assurance, et tout contrat est souscrit via HelloSafe, selon ses conditions et celles de l’assureur.', 'PrideFly est rémunérée par HelloSafe par une commission lorsque vous souscrivez une assurance depuis le site. Cela ne change pas le prix que vous payez.'] },
             { h: 'Qui gère le site', p: ['PrideFly est géré par Ownizo, Unipessoal Lda., une société portugaise qui gère aussi d’autres sites d’information sur l’assurance voyage. Les détails figurent dans les mentions légales.'] },
             { h: 'Nos règles éditoriales', list: ['Des guides originaux écrits pour les voyageurs LGBTQ+, sans stéréotypes.', 'Aucun prix, avis, note ou statistique inventé.', 'La franchise est toujours mentionnée, jamais cachée.', 'Les conditions d’entrée et les lois sont résumées avec soin, et nous renvoyons toujours aux sources officielles.'] }
         ]
     },
-    legal: {
-        title: 'Mentions légales', metaTitle: 'Mentions légales | PrideFly', description: 'Mentions légales du site pridefly.com.',
-        blocks: [
-            { h: 'Éditeur du site', p: ['Le site pridefly.com est édité par Ownizo, Unipessoal Lda., Av. do Atlântico 16, Esc. 5.07, 1990-019 Lisbonne, Portugal. Numéro d’identification fiscale (NIPC) : 517169029.'] },
-            { h: 'Activité', p: ['PrideFly est un site d’information et de comparaison sur l’assurance voyage. Ownizo, Unipessoal Lda. ne vend pas d’assurance, n’est pas assureur et n’est pas immatriculée comme intermédiaire d’assurance. Les produits d’assurance présentés sur le site seront vendus par les assureurs concernés ou leurs distributeurs agréés, selon leurs propres conditions.'] },
-            { h: 'Informations publiées', p: ['Les guides sont fournis à titre informatif et ne constituent pas un conseil juridique, médical ou en assurance. Les lois, les conditions d’entrée et les conditions des contrats évoluent : vérifiez toujours auprès des sources officielles et dans les documents du contrat avant de voyager ou de souscrire.'] },
-            { h: 'Propriété intellectuelle', p: ['Les textes, la marque, le logo et le design de PrideFly appartiennent à Ownizo, Unipessoal Lda. Les autres marques citées appartiennent à leurs titulaires.'] }
-        ]
-    },
-    privacy: {
-        title: 'Confidentialité', metaTitle: 'Confidentialité | PrideFly', description: 'Comment pridefly.com traite les données personnelles.',
-        blocks: [
-            { h: 'Responsable du traitement', p: ['Ownizo, Unipessoal Lda., Av. do Atlântico 16, Esc. 5.07, 1990-019 Lisbonne, Portugal.'] },
-            { h: 'Ce que nous collectons aujourd’hui', p: ['Cette version de PrideFly n’a ni formulaire, ni compte, ni outil de mesure d’audience, et n’utilise pas de cookies publicitaires. Le comparateur n’est pas actif et ne collecte aucune donnée.'] },
-            { h: 'Au lancement du comparateur', p: ['Cette politique sera mise à jour avant toute collecte de données, en précisant ce qui est collecté, pourquoi, avec qui c’est partagé (par exemple l’assureur qui fournit un devis) et vos droits au titre du RGPD.'] }
-        ]
-    },
+    ...legalPages,
     destinations: {
         lisbon: {
             name: 'Lisbonne', country: 'Portugal', metaTitle: 'Lisbonne LGBTQ+ : guide de voyage et conseils d’assurance | PrideFly',
@@ -338,13 +325,13 @@ const fr: Content = {
             title: 'La franchise expliquée : ce qui reste à votre charge',
             metaTitle: 'La franchise en assurance voyage expliquée | PrideFly',
             description: 'Ce qu’est la franchise en assurance voyage, comment elle s’applique aux frais médicaux, aux bagages et à l’annulation, et pourquoi il faut toujours la vérifier avant de souscrire.',
-            intro: 'La franchise est la part d’un sinistre qui reste à votre charge avant que l’assureur ne paie le reste. C’est l’un des chiffres les plus importants d’un contrat, et l’un des plus faciles à manquer. Chez PrideFly, nous l’afficherons toujours.',
+            intro: 'La franchise est la part d’un sinistre qui reste à votre charge avant que l’assureur ne paie le reste. C’est l’un des chiffres les plus importants d’un contrat, et l’un des plus faciles à manquer. Chez PrideFly, nous ne l’omettons jamais.',
             blocks: [
                 { h: 'Comment ça marche', p: ['Si votre contrat prévoit une franchise de 100 € sur les bagages et que vous déclarez 400 € pour un sac volé, l’assureur verse 300 € et 100 € restent à votre charge. Ces chiffres ne sont qu’un exemple : chaque contrat fixe les siens.'] },
                 { h: 'Elle peut varier selon la garantie', p: ['Un même contrat peut n’avoir aucune franchise sur les frais médicaux, une franchise fixe sur les bagages et un pourcentage sur l’annulation. Lisez le tableau des garanties ligne par ligne.'] },
                 { h: 'Par sinistre, par personne ou par voyage', p: ['Vérifiez si la franchise s’applique par sinistre, par personne ou par voyage. Pour un couple qui déclare deux bagages, une franchise par personne peut être payée deux fois.'] },
                 { h: 'Prix plus bas, franchise plus haute', p: ['Les contrats les moins chers ont souvent une franchise plus élevée. Certains assureurs permettent de payer plus pour la réduire ou la supprimer. Comparez le coût total : le prix plus la franchise que vous pourriez réellement payer.'] },
-                { h: 'Notre règle', p: ['Au lancement du comparateur PrideFly, chaque offre affichera clairement sa franchise. Nous ne l’omettrons jamais, même lorsque l’information nous parvient de l’assureur dans une autre langue.'] }
+                { h: 'Notre règle', p: ['Dans nos guides, la franchise est toujours mentionnée, jamais omise. Lorsque vous comparez des offres dans le comparateur HelloSafe, cherchez la franchise de chaque garantie et vérifiez-la dans les documents du contrat avant de souscrire, même lorsque l’information est dans une autre langue.'] }
             ]
         },
         safety: {

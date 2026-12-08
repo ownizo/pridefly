@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { CONTENT, rich } from '../../content';
 import type { Block } from '../../content/types';
+import { widgetSrc, widgetCreditHref } from '../../widget';
 import { LOCALES, DESTINATIONS, GUIDES, SECTIONS, destPath, guidePath, sectionPath, homePath, SITE, type Locale, type SectionKey } from '../../routes';
 
 export function getStaticPaths() {
@@ -20,9 +21,9 @@ const pageKey = kind === 'section' ? key : `${kind}:${key}`;
 
 let title = '', description = '';
 const relatedFor: Record<string, string[]> = { default: ['compare', 'excess', 'cancellation'] };
-let simple: { title: string; blocks: Block[] } | undefined;
-if (kind === 'section' && ['about', 'legal', 'privacy'].includes(key)) {
-    const p = c[key as 'about' | 'legal' | 'privacy']; title = p.metaTitle; description = p.description; simple = p;
+let simple: { title: string; updated?: string; blocks: Block[] } | undefined;
+if (kind === 'section' && ['about', 'legal', 'privacy', 'terms'].includes(key)) {
+    const p = c[key as 'about' | 'legal' | 'privacy' | 'terms']; title = p.metaTitle; description = p.description; simple = p;
 } else if (kind === 'section' && key === 'destinations') { title = c.destIndex.metaTitle; description = c.destIndex.description; }
 else if (kind === 'section' && key === 'guides') { title = c.guidesIndex.metaTitle; description = c.guidesIndex.description; }
 else if (kind === 'section' && key === 'compare') { title = c.compare.metaTitle; description = c.compare.description; }
@@ -44,6 +45,7 @@ const regions = ['europe', 'americas', 'asia'] as const;
     <div class="wrap narrow article">
         <div class="crumbs"><a href={homePath(lang)}>{c.ui.home}</a></div>
         <h1>{simple.title}</h1>
+        {simple.updated && <p class="reviewed">{simple.updated}</p>}
         {simple.blocks.map((b) => <><h2>{b.h}</h2>{b.p?.map((p) => <p set:html={rich(p, lang)} />)}{b.list && <ul>{b.list.map((li) => <li set:html={rich(li, lang)} />)}</ul>}</>)}
     </div>
 )}
@@ -79,23 +81,27 @@ const regions = ['europe', 'americas', 'asia'] as const;
         <div class="crumbs"><a href={homePath(lang)}>{c.ui.home}</a></div>
         <h1>{c.compare.h1}</h1>
         <p class="lead">{c.compare.lead}</p>
-        <div class="panel">
-            <span class="badge">{c.compare.badge}</span>
-            <div class="form-preview" aria-disabled="true">
-                <label>{c.compare.fields.destination}<input disabled placeholder="—" /></label>
-                <label>{c.compare.fields.departure}<input disabled placeholder="—" /></label>
-                <label>{c.compare.fields.ret}<input disabled placeholder="—" /></label>
-                <label>{c.compare.fields.travellers}<input disabled placeholder="—" /></label>
-                <label>{c.compare.fields.ages}<input disabled placeholder="—" /></label>
-                <button class="btn" disabled>{c.compare.fields.submit}</button>
-            </div>
-            <p class="notice">{c.compare.notice}</p>
+        <p class="partner-note" set:html={rich(c.compare.partner, lang)} />
+        <div class="widget-box">
+            <iframe src={widgetSrc(lang)} title="HelloSafe" width="100%" height="780" style="border:0;border-radius:16px;max-width:100%" loading="lazy" allow="payment; clipboard-write"></iframe>
         </div>
+        <p class="widget-credit">{c.compare.credit.split('{0}')[0]}<a href={widgetCreditHref(lang)} target="_blank" rel="noopener">HelloSafe</a>{c.compare.credit.split('{0}')[1] ?? ''}</p>
+        <div class="callout"><h3>{c.compare.excessTitle}</h3><p>{c.compare.excessText} <a href={guidePath(lang, 'excess')}>{c.guides.excess.title} →</a></p></div>
         <h2>{c.compare.willTitle}</h2>
         <ul>{c.compare.will.map((x) => <li>{x}</li>)}</ul>
         <h2>{c.compare.meanwhileTitle}</h2>
         <p>{c.compare.meanwhile}</p>
         <div class="grid">{['compare', 'excess'].map((k) => <a class="card" href={guidePath(lang, k)}><h3>{c.guides[k].title}</h3><p>{c.guides[k].description}</p></a>)}</div>
+        {/* Script de eventos fornecido pela HelloSafe: só põe os eventos no dataLayer da página. O site não tem GTM nem GA, por isso nada é enviado. */}
+        <script is:inline>
+            window.dataLayer = window.dataLayer || [];
+            window.addEventListener('message', function (event) {
+                if (event.origin !== 'https://hellosafe.com') return;
+                var msg = event.data;
+                if (!msg || msg.type !== 'hellosafe:embed:event') return;
+                window.dataLayer.push({ event: 'hellosafe_' + msg.name, ...msg.data });
+            });
+        </script>
     </div>
 )}
 
@@ -116,7 +122,7 @@ const regions = ['europe', 'americas', 'asia'] as const;
         <p class="reviewed">{c.ui.reviewed}</p>
         <h2>{c.destPage.related}</h2>
         <div class="grid">{destRelated.map((k) => <a class="card" href={guidePath(lang, k)}><h3>{c.guides[k].title}</h3></a>)}</div>
-        <div class="panel" style="margin-top:30px"><h3>{c.destPage.ctaTitle}</h3><p>{c.destPage.ctaText}</p><a class="btn" style="background:#fff;color:var(--navy)!important" href={guidePath(lang, 'compare')}>{c.guides.compare.title}</a></div>
+        <div class="panel" style="margin-top:30px"><h3>{c.destPage.ctaTitle}</h3><p>{c.destPage.ctaText}</p><a class="btn" style="background:#fff;color:var(--navy)!important" href={sectionPath(lang, 'compare')}>{c.home.compareCta}</a> <a class="btn btn-ghost" style="color:#fff!important;border-color:#fff" href={guidePath(lang, 'compare')}>{c.guides.compare.title}</a></div>
     </div>
 )}
 

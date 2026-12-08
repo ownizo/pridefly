@@ -63,6 +63,10 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(30,20,6
 .article li { margin: .3em 0; }
 .reviewed { font-size: .85rem; color: var(--muted); }
 .sources { font-size: .9rem; color: var(--muted); background: #F6F1EA; border-radius: 12px; padding: 12px 16px; }
+.partner-note { font-size: .95rem; background: #fff; border: 1px solid #E4DFF2; border-radius: 14px; padding: 14px 18px; }
+.widget-box { background: #fff; border: 1px solid #E4DFF2; border-radius: 22px; padding: 8px; margin-top: 18px; }
+.widget-box iframe { display: block; }
+.widget-credit { text-align: center; font-size: 13px; opacity: .8; margin: 8px 0 0; }
 .form-preview { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) auto; gap: 10px; margin-top: 18px; align-items: end; }
 .form-preview label { font-size: .8rem; font-weight: 700; color: #CFC7E6; display: grid; gap: 4px; }
 .form-preview input { padding: 11px; border-radius: 10px; border: 0; background: rgba(255,255,255,.12); color: #fff; font: inherit; }
