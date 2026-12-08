@@ -1,0 +1,288 @@
+---
+// Página de teste interna da HelloSafe Travel Insurance API (Atlas). Não listada no menu, noindex e fora do sitemap.
+// Tudo o que é assinado acontece no servidor (/api/teste-api/*); o browser só envia o token de teste ao nosso servidor.
+// Estilos próprios e autónomos: não importa o CSS global para não alterar os ficheiros gerados das páginas públicas.
+
+const today = new Date();
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const start = iso(new Date(today.getTime() + 30 * 864e5));
+const end = iso(new Date(today.getTime() + 37 * 864e5));
+const intents = [
+    ['forTourism', 'Turismo'],
+    ['schengenArea', 'Espaço Schengen (visto)'],
+    ['annual', 'Anual (multiviagem)'],
+    ['studyInternship', 'Estudos / estágio'],
+    ['whv', 'Working holiday (WHV)'],
+    ['cruise', 'Cruzeiro'],
+    ['digitalNomad', 'Nómada digital'],
+    ['expat', 'Expatriado'],
+    ['groupTravel', 'Viagem de grupo'],
+    ['humanitarian', 'Humanitária'],
+    ['auPair', 'Au pair'],
+    ['cancellation', 'Só cancelamento']
+];
+const languages = ['pt', 'en', 'es', 'fr', 'de', 'it', 'nl'];
+const currencies = ['EUR', 'USD', 'GBP', 'CHF', 'BRL'];
+---
+<!doctype html>
+<html lang="pt-PT">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Teste da API HelloSafe · PrideFly (interno)</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <style is:inline>
+        :root { --navy: #1E1442; --ink: #2B2540; --muted: #5E5873; --paper: #FFF9F2; --line: #EAE2D8; --accent: #7A1FA2; --pink: #E0457B; --radius: 18px;
+            --rainbow: linear-gradient(90deg, #E40303, #FF8C00, #FFED00, #008026, #004DFF, #750787); }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+        h1, h2 { font-family: Georgia, serif; color: var(--navy); line-height: 1.15; }
+        a { color: var(--accent); }
+        .pride-bar { height: 6px; background: var(--rainbow); }
+        .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 800; color: var(--accent); margin: 0; }
+        .btn { display: inline-block; background: var(--navy); color: #fff; text-decoration: none; padding: 13px 22px; border-radius: 999px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+        .btn-ghost { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
+        .btn-small { padding: 5px 12px; font-size: .85rem; }
+        .t-wrap { max-width: 1120px; margin: 0 auto; padding: 24px 22px 60px; }
+        .t-banner { background: #FFF4D6; border: 1.5px solid #E8B93A; border-radius: 14px; padding: 14px 18px; margin: 12px 0 20px; font-size: .95rem; }
+        .t-banner strong { color: #6B4A00; }
+        .t-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin: 0 0 18px; }
+        .t-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px 16px; }
+        .t-grid label { display: flex; flex-direction: column; font-size: .85rem; font-weight: 700; color: var(--navy); gap: 4px; }
+        .t-grid input, .t-grid select { font: inherit; font-weight: 400; font-size: .95rem; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; }
+        .t-check { flex-direction: row !important; align-items: center; gap: 8px !important; }
+        .t-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+        .t-actions .btn { padding: 10px 18px; font-size: .95rem; }
+        .t-actions .btn:disabled { opacity: .45; cursor: not-allowed; }
+        .t-pill { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: .8rem; font-weight: 800; }
+        .t-sandbox { background: #E6F4EA; color: #17602F; } .t-live { background: #FDE2E2; color: #8A1C1C; } .t-off { background: #EEE; color: #555; }
+        .t-status { font-size: .9rem; color: var(--muted); }
+        .t-out { white-space: pre-wrap; word-break: break-word; background: #1E1442; color: #F4EEF9; border-radius: 12px; padding: 12px 14px; font: 12.5px/1.5 ui-monospace, Menlo, monospace; max-height: 340px; overflow: auto; }
+        .t-offer { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 12px 0; }
+        .t-offer.sel { border-color: var(--accent); box-shadow: 0 0 0 3px #EBD9F5; }
+        .t-offer-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+        .t-offer-head img { height: 30px; max-width: 110px; object-fit: contain; }
+        .t-price { margin-left: auto; font-size: 1.35rem; font-weight: 800; color: var(--navy); }
+        .t-excess { background: #FFF0F5; border-left: 4px solid var(--pink); border-radius: 8px; padding: 8px 12px; margin: 10px 0; font-size: .92rem; }
+        table.t-g { width: 100%; border-collapse: collapse; font-size: .86rem; margin-top: 8px; }
+        table.t-g th, table.t-g td { text-align: left; border-top: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
+        table.t-g th { color: var(--navy); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+        .t-err { color: #8A1C1C; font-weight: 700; }
+        .t-muted { color: var(--muted); font-size: .85rem; }
+    </style>
+</head>
+<body>
+    <div class="pride-bar" aria-hidden="true"></div>
+    <main class="t-wrap">
+        <p class="kicker">PrideFly · interno</p>
+        <h1 style="font-size:2.1rem">Teste da API HelloSafe (Travel Insurance API)</h1>
+        <div class="t-banner">
+            <p style="margin:0 0 6px"><strong>Página de teste.</strong> Não está no menu nem nos motores de busca. O comparador público da PrideFly continua a ser o widget da HelloSafe; esta página serve só para validar a API antes do MCP.</p>
+            <p style="margin:0 0 6px"><strong>Chave sandbox:</strong> os preços são fictícios (dados de amostra) e há uma quota diária de cotações e links. O link de subscrição criado em sandbox pode abrir o funil real da HelloSafe: <strong>não pague nada nesse link</strong>.</p>
+            <p style="margin:0">A franquia é sempre mostrada tal como a seguradora a declara, mesmo que o texto venha noutra língua.</p>
+        </div>
+
+        <section class="t-card">
+            <h2 style="margin-top:0;font-size:1.3rem">Ligação</h2>
+            <p class="t-status" id="status">A verificar a configuração do servidor…</p>
+            <div class="t-grid">
+                <label>Token de teste
+                    <input id="token" type="password" autocomplete="off" placeholder="ATLAS_TEST_PAGE_TOKEN" />
+                </label>
+            </div>
+            <p class="t-muted">O token só é enviado ao servidor da PrideFly (cabeçalho x-test-token) e fica guardado apenas neste separador. As chamadas à HelloSafe são assinadas no servidor; o segredo de assinatura nunca chega ao browser.</p>
+        </section>
+
+        <section class="t-card">
+            <h2 style="margin-top:0;font-size:1.3rem">Viagem</h2>
+            <form id="trip" class="t-grid" onsubmit="return false">
+                <label>Tipo de viagem
+                    <select name="intent">{intents.map(([v, l]) => <option value={v}>{l} ({v})</option>)}</select>
+                </label>
+                <label>País de residência (ISO)
+                    <input name="countryResidence" value="PT" maxlength="2" required />
+                </label>
+                <label>Destinos (ISO, separados por vírgula)
+                    <input name="arrivalCountries" value="ES" required />
+                </label>
+                <label>Início
+                    <input name="startDate" type="date" value={start} required />
+                </label>
+                <label>Fim
+                    <input name="endDate" type="date" value={end} required />
+                </label>
+                <label>Idades (separadas por vírgula)
+                    <input name="ages" value="30, 32" required />
+                </label>
+                <label>Língua do funil
+                    <select name="language">{languages.map((l) => <option value={l}>{l}</option>)}</select>
+                </label>
+                <label>Moeda
+                    <select name="currency">{currencies.map((c) => <option value={c}>{c}</option>)}</select>
+                </label>
+                <label class="t-check"><input name="shouldCoverCancellation" type="checkbox" /> Cobrir cancelamento</label>
+                <label>Preço total da viagem (com cancelamento)
+                    <input name="tripPrice" type="number" min="0" step="1" placeholder="ex.: 1200" />
+                </label>
+                <label>Data de compra da viagem (opcional)
+                    <input name="tripBoughtDate" type="date" />
+                </label>
+            </form>
+            <div class="t-actions">
+                <button class="btn btn-ghost" id="bMeta" type="button">1 · Meta (chave e coberturas)</button>
+                <button class="btn" id="bQuote" type="button">2 · Pedir cotação</button>
+                <button class="btn" id="bLink" type="button" disabled>3 · Link de subscrição da oferta escolhida</button>
+                <button class="btn btn-ghost" id="bSales" type="button">4 · Vendas</button>
+                <button class="btn btn-ghost" id="bHooks" type="button">Webhooks recebidos</button>
+            </div>
+        </section>
+
+        <section class="t-card" id="linkBox" hidden>
+            <h2 style="margin-top:0;font-size:1.3rem">Link de subscrição</h2>
+            <div id="linkOut"></div>
+        </section>
+
+        <section class="t-card">
+            <h2 style="margin-top:0;font-size:1.3rem">Ofertas</h2>
+            <p class="t-muted" id="quoteInfo">Ainda sem cotação.</p>
+            <div id="offers"></div>
+        </section>
+
+        <section class="t-card">
+            <h2 style="margin-top:0;font-size:1.3rem">Resposta em bruto</h2>
+            <pre class="t-out" id="raw">—</pre>
+        </section>
+    </main>
+
+    <script>
+        type Any = any;
+        const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+        const tokenEl = $<HTMLInputElement>('token');
+        tokenEl.value = sessionStorage.getItem('pf-test-token') ?? '';
+        tokenEl.addEventListener('input', () => sessionStorage.setItem('pf-test-token', tokenEl.value.trim()));
+
+        const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+        const labels: Record<string, string> = {};
+        let lastQuote: Any = null;
+        let lastTrip: Any = null;
+        let selectedOffer: number | null = null;
+
+        async function call(path: string, init: RequestInit = {}) {
+            const res = await fetch(path, { ...init, headers: { 'content-type': 'application/json', 'x-test-token': tokenEl.value.trim(), ...(init.headers ?? {}) } });
+            let data: Any;
+            try { data = await res.json(); } catch { data = { ok: false, error: `HTTP_${res.status}` }; }
+            $('raw').textContent = JSON.stringify(data, null, 2);
+            if (!res.ok || data?.ok === false) throw new Error(`${res.status} ${data?.error ?? ''}${data?.detail ? ' · ' + (typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail)) : ''}${data?.message ? ' · ' + data.message : ''}`);
+            return data;
+        }
+
+        function tripFromForm() {
+            const f = new FormData($<HTMLFormElement>('trip'));
+            const g = (k: string) => String(f.get(k) ?? '').trim();
+            const trip: Any = {
+                intent: g('intent'),
+                countryResidence: g('countryResidence').toUpperCase(),
+                arrivalCountries: g('arrivalCountries').split(/[\s,;]+/).filter(Boolean).map((c) => c.toUpperCase()),
+                startDate: g('startDate'),
+                endDate: g('endDate'),
+                travellers: g('ages').split(/[\s,;]+/).filter(Boolean).map((a) => ({ age: Number(a) })),
+                currency: g('currency')
+            };
+            if (f.get('shouldCoverCancellation')) trip.shouldCoverCancellation = true;
+            if (g('tripPrice')) trip.tripPrice = Number(g('tripPrice'));
+            if (g('tripBoughtDate')) trip.tripBoughtDate = g('tripBoughtDate');
+            return { trip, language: g('language') };
+        }
+
+        const money = (n: unknown, cur: string) => (typeof n === 'number' ? new Intl.NumberFormat('pt-PT', { style: 'currency', currency: cur || 'EUR', maximumFractionDigits: 2 }).format(n) : '—');
+        const stateText: Record<string, string> = {
+            value: 'até', included: 'incluído', actual_costs: 'custos reais', per_day: 'por dia', return_ticket: 'bilhete de regresso', trip_price: 'preço da viagem',
+            studies_amount: 'valor dos estudos', unlimited: 'ilimitado', number: 'número', percentage: '%', many_reasons: 'vários motivos',
+            any_justified_reason: 'qualquer motivo justificado', see_conditions: 'ver condições', not_available: 'não disponível'
+        };
+        function coverText(g: Any, cur: string) {
+            const st = stateText[g.state] ?? `desconhecido (${g.state})`;
+            if (g.value == null) return st;
+            if (g.state === 'number') return `${g.value}`;
+            if (g.state === 'percentage') return `${g.value}%`;
+            return `${g.state === 'value' ? '' : st + ' · '}${money(g.value, cur)}`;
+        }
+
+        function renderOffers() {
+            const box = $('offers');
+            const offers: Any[] = lastQuote?.offers ?? [];
+            if (!offers.length) { box.innerHTML = '<p class="t-muted">Sem ofertas para esta viagem.</p>'; return; }
+            box.innerHTML = offers.map((o) => {
+                const cur = o.guaranteeCurrency || o.price?.currency;
+                const gs = Object.entries(o.guarantees ?? {}) as [string, Any][];
+                const withExcess = gs.filter(([, g]) => typeof g.franchise === 'number' || g.franchiseDetails);
+                const excessSummary = withExcess.length
+                    ? withExcess.map(([slug, g]) => `<div><strong>${esc(labels[slug] ?? slug)}:</strong> ${typeof g.franchise === 'number' ? esc(money(g.franchise, cur)) : 'valor não indicado'}${g.franchiseDetails ? ' — ' + esc(g.franchiseDetails) : ''}</div>`).join('')
+                    : '<div>A seguradora não declara franquia nas coberturas desta oferta (confirmar nas condições gerais).</div>';
+                const rows = gs.map(([slug, g]) => `<tr><td>${esc(labels[slug] ?? slug)}</td><td>${esc(coverText(g, cur))}</td><td>${typeof g.franchise === 'number' ? esc(money(g.franchise, cur)) : '—'}</td><td>${esc(g.franchiseDetails ?? '—')}</td></tr>`).join('');
+                return `<article class="t-offer${selectedOffer === o.id ? ' sel' : ''}" data-id="${o.id}">
+                    <div class="t-offer-head">
+                        ${o.insurer?.logoUrl ? `<img src="${esc(o.insurer.logoUrl)}" alt="">` : ''}
+                        <div><strong>${esc(o.insurer?.name ?? '—')}</strong> · ${esc(o.name ?? '')}${o.plan ? ' · ' + esc(o.plan) : ''}<div class="t-muted">offerId ${esc(o.id)}${o.price?.period ? ' · ' + esc(o.price.period) : ''}${o.price?.isStartingPrice ? ' · preço a partir de' : ''}</div></div>
+                        <div class="t-price">${esc(money(o.price?.amount, o.price?.currency))} <span class="t-muted">${esc(o.price?.currency ?? '')}</span></div>
+                    </div>
+                    <div class="t-excess"><strong>Franquia</strong>${excessSummary}</div>
+                    ${(o.highlights?.included?.length || o.highlights?.excluded?.length) ? `<div class="t-muted">${(o.highlights.included ?? []).map((h: unknown) => '✓ ' + esc(h)).join(' · ')}${o.highlights.excluded?.length ? ' · ' + o.highlights.excluded.map((h: unknown) => '✗ ' + esc(h)).join(' · ') : ''}</div>` : ''}
+                    <details open><summary>Coberturas (${gs.length})</summary>
+                        <table class="t-g"><thead><tr><th>Cobertura</th><th>Limite</th><th>Franquia</th><th>Condições (franchiseDetails)</th></tr></thead><tbody>${rows}</tbody></table>
+                    </details>
+                    <div class="t-muted" style="margin-top:6px">${o.documents?.ipidUrl ? `<a href="${esc(o.documents.ipidUrl)}" target="_blank" rel="noopener">IPID</a> · ` : ''}${o.documents?.cgvUrl ? `<a href="${esc(o.documents.cgvUrl)}" target="_blank" rel="noopener">Condições gerais</a> · ` : ''}<button type="button" class="btn btn-small btn-ghost" data-pick="${o.id}">Escolher esta oferta</button></div>
+                </article>`;
+            }).join('');
+            box.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => b.addEventListener('click', () => {
+                selectedOffer = Number(b.dataset.pick);
+                ($('bLink') as HTMLButtonElement).disabled = false;
+                renderOffers();
+            }));
+        }
+
+        function busy(btn: HTMLButtonElement, on: boolean) { btn.disabled = on; btn.dataset.label ??= btn.textContent ?? ''; btn.textContent = on ? 'A aguardar…' : btn.dataset.label; }
+
+        async function run(btn: HTMLButtonElement, fn: () => Promise<void>) {
+            busy(btn, true);
+            try { await fn(); } catch (e) { $('raw').insertAdjacentHTML('afterbegin', `<span class="t-err">Erro: ${esc((e as Error).message)}</span>\n`); }
+            finally { busy(btn, false); if (btn.id === 'bLink' && selectedOffer == null) btn.disabled = true; }
+        }
+
+        fetch('/api/teste-api/status').then((r) => r.json()).then((s) => {
+            const mode = s.keyMode === 'sandbox' ? '<span class="t-pill t-sandbox">SANDBOX</span>' : s.keyMode === 'live' ? '<span class="t-pill t-live">LIVE (produção)</span>' : '<span class="t-pill t-off">sem chave</span>';
+            $('status').innerHTML = `Chave: ${mode} · API ${s.atlasConfigured ? 'configurada' : '<span class="t-err">não configurada (ATLAS_KEY_ID / ATLAS_SIGNING_SECRET)</span>'} · token de teste ${s.testTokenConfigured ? 'definido no servidor' : '<span class="t-err">não definido (ATLAS_TEST_PAGE_TOKEN): as chamadas são recusadas</span>'} · webhook ${s.webhookConfigured ? 'configurado' : 'sem ATLAS_WEBHOOK_SECRET (responde 503)'}`;
+        }).catch(() => { $('status').innerHTML = '<span class="t-err">As rotas de servidor não responderam.</span>'; });
+
+        $<HTMLButtonElement>('bMeta').addEventListener('click', (ev) => run(ev.currentTarget as HTMLButtonElement, async () => {
+            const m = await call('/api/teste-api/meta');
+            for (const g of m.guarantees ?? []) labels[g.slug] = g.label;
+            if (lastQuote) renderOffers();
+        }));
+
+        $<HTMLButtonElement>('bQuote').addEventListener('click', (ev) => run(ev.currentTarget as HTMLButtonElement, async () => {
+            const { trip, language } = tripFromForm();
+            if (!Object.keys(labels).length) { try { const m = await call('/api/teste-api/meta'); for (const g of m.guarantees ?? []) labels[g.slug] = g.label; } catch { /* sem rótulos: mostra os slugs */ } }
+            const q = await call('/api/teste-api/quotes', { method: 'POST', body: JSON.stringify({ trip, language }) });
+            lastQuote = q; lastTrip = q.trip ?? trip; selectedOffer = null;
+            ($('bLink') as HTMLButtonElement).disabled = true;
+            $('quoteInfo').innerHTML = `Modo <strong>${esc(q.mode)}</strong> · ${q.offers?.length ?? 0} ofertas · ${esc(q.quote?.days ?? '?')} dias · ${esc(q.quote?.travellers ?? '?')} viajantes${q.unpricedCount ? ` · ${q.unpricedCount} sem preço` : ''}${q.quote?.expiresAt ? ` · válida até ${esc(new Date(q.quote.expiresAt).toLocaleString('pt-PT'))}` : ''}${q.meta?.notice ? `<br>${esc(q.meta.notice)}` : ''}`;
+            renderOffers();
+        }));
+
+        $<HTMLButtonElement>('bLink').addEventListener('click', (ev) => run(ev.currentTarget as HTMLButtonElement, async () => {
+            if (!lastQuote || selectedOffer == null) throw new Error('Peça uma cotação e escolha uma oferta.');
+            const { language } = tripFromForm();
+            const l = await call('/api/teste-api/links', { method: 'POST', body: JSON.stringify({ sessionId: lastQuote.sessionId, trip: lastTrip, language, offerId: selectedOffer }) });
+            $('linkBox').hidden = false;
+            $('linkOut').innerHTML = `<p>Modo <strong>${esc(l.mode)}</strong> · subscrição ${esc(l.subscriptionId)}${l.replayed ? ' (repetida)' : ''}${l.updated ? ' (atualizada)' : ''}${l.expiresAt ? ` · expira ${esc(new Date(l.expiresAt).toLocaleString('pt-PT'))}` : ''}</p>
+                <p><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.url)}</a></p>
+                <p class="t-err">Atenção: mesmo em sandbox, este link pode abrir o funil real da HelloSafe. Não introduza dados de pagamento.</p>`;
+        }));
+
+        $<HTMLButtonElement>('bSales').addEventListener('click', (ev) => run(ev.currentTarget as HTMLButtonElement, async () => { await call('/api/teste-api/sales?limit=20'); }));
+        $<HTMLButtonElement>('bHooks').addEventListener('click', (ev) => run(ev.currentTarget as HTMLButtonElement, async () => { await call('/api/teste-api/webhooks'); }));
+    </script>
+</body>
+</html>

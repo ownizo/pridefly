@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import netlify from '@astrojs/netlify';
 import sitemap from '@astrojs/sitemap';
 import { allPages, SITE } from './src/routes.ts';
 
@@ -15,12 +16,15 @@ export default defineConfig({
     build: { format: 'file' },
     integrations: [
         sitemap({
-            filter: (page) => !page.includes('/404'),
+            // A página de teste da API (/teste-api) fica fora do sitemap.
+            filter: (page) => !page.includes('/404') && !page.includes('/teste-api'),
             serialize(item) {
                 const url = item.url.replace(/\/$/, '') || item.url;
                 const links = alternates.get(url);
                 return { ...item, url, ...(links ? { links } : {}) };
             }
         })
-    ]
+    ],
+    // As páginas continuam estáticas; só as rotas com `prerender = false` (API de teste e webhook) correm como funções Netlify.
+    adapter: netlify()
 });
