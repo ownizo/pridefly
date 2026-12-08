@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { verifyAtlasWebhook } from '../../../lib/atlas/client';
 import { env } from '../../../lib/atlas/env';
 import { recordWebhook } from '../../../lib/atlas/webhook-log';
+import { sendInternalEmail } from '../../../lib/notify';
 
 export const prerender = false;
 
@@ -9,7 +10,8 @@ export const prerender = false;
  * Webhook de vendas HelloSafe Atlas (sale.confirmed / sale.cancelled).
  * Configurar no painel HelloSafe → Técnico → Webhooks com o URL https://pridefly.com/api/webhooks/hellosafe
  * e guardar o segredo em ATLAS_WEBHOOK_SECRET. Responder 2xx em menos de 10 s; entregas repetidas são ignoradas pelo id.
- * Sem base de dados nem emails: regista só um resumo da venda (sem dados pessoais) no log e em memória.
+ * Sem base de dados: regista um resumo da venda (sem dados pessoais) no log e em memória e envia um email interno
+ * via Resend (RESEND_API_KEY, NOTIFY_FROM, NOTIFY_TO), como no Voyelis.
  */
 export const POST: APIRoute = async ({ request }) => {
     const secret = env('ATLAS_WEBHOOK_SECRET');
@@ -44,5 +46,21 @@ export const POST: APIRoute = async ({ request }) => {
         commission: d.commission ?? null
     });
     console.log(`[hellosafe-webhook] ${event.type} ${id} order=${d.orderId ?? '-'} status=${d.status ?? '-'} live=${event.livemode ?? event.liveMode}${isNew ? '' : ' (repetido)'}`);
+    if (isNew) {
+        const money = (m: any) => (m && typeof m === 'object' ? `${m.amount ?? '—'} ${m.currency ?? ''}`.trim() : m != null ? String(m) : '—');
+        const live = event.livemode ?? event.liveMode;
+        await sendInternalEmail(`PrideFly · HelloSafe: ${event.type}${live === false ? ' (teste)' : ''}`, [
+            ['Evento', `${event.type} · ${id}`],
+            ['Encomenda', String(d.orderId ?? '—')],
+            ['Referência da cotação', String(d.clickRef ?? '—')],
+            ['Seguradora', String(d.insurer ?? '—')],
+            ['Prémio', money(d.premium)],
+            ['Pago pelo cliente', money(d.paid)],
+            ['Comissão', money(d.commission)],
+            ['Estado', `${d.status ?? '—'}${d.reason ? ` (${d.reason})` : ''}`],
+            ['Data', String(d.occurredAt ?? event.createdAt ?? '—')],
+            ['Modo', live === false ? 'Teste' : live === true ? 'Produção' : '—']
+        ]);
+    }
     return new Response('ok', { status: 200 });
 };
