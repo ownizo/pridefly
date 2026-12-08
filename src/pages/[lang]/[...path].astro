@@ -33,6 +33,13 @@ else if (kind === 'guide') { title = c.guides[key].metaTitle; description = c.gu
 const d = kind === 'dest' ? c.destinations[key] : undefined;
 const dm = kind === 'dest' ? DESTINATIONS.find((x) => x.key === key)! : undefined;
 const g = kind === 'guide' ? c.guides[key] : undefined;
+const reviewedDestinations: Record<string, { date: string; source: string; url: string }> = {
+    lisbon: { date: '2026-12-08', source: 'Visit Lisboa · Arraial Lisboa Pride', url: 'https://www.visitlisboa.com/en/events/arraial-lisboa-pride' },
+    madrid: { date: '2026-12-08', source: 'Madrid Destino · MADO', url: 'https://www.esmadrid.com/informacion-turistica/espacios-fiestas-orgullo-lgtbi' },
+    sitges: { date: '2026-12-08', source: 'Sitges Anytime · Sitges Pride', url: 'https://www.sitgesanytime.com/en/lgbtq/annual-festivals-and-events/sitges-pride/' }
+};
+const review = d && reviewedDestinations[key];
+const compareUrl = sectionPath(lang, 'compare') + '?utm_content=' + encodeURIComponent(pageKey);
 const destRelated = dm ? (dm.region === 'europe' ? ['excess', 'medical', 'cancellation'] : ['visas', 'medical', 'excess']) : [];
 const self = SITE + (kind === 'dest' ? destPath(lang, key) : kind === 'guide' ? guidePath(lang, key) : sectionPath(lang, key as SectionKey));
 const jsonLd = g ? { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description, inLanguage: lang, dateModified: '2026-12-08', url: self, publisher: { '@type': 'Organization', name: 'Ownizo, Unipessoal Lda.' } }
@@ -81,6 +88,7 @@ const regions = ['europe', 'americas', 'asia'] as const;
         <div class="crumbs"><a href={homePath(lang)}>{c.ui.home}</a></div>
         <h1>{c.compare.h1}</h1>
         <p class="lead">{c.compare.lead}</p>
+        <p>{c.home.compareText}</p>
         <p class="partner-note" set:html={rich(c.compare.partner, lang)} />
         <div class="widget-box">
             <iframe src={widgetSrc(lang)} title="HelloSafe" width="100%" height="780" style="border:0;border-radius:16px;max-width:100%" loading="lazy" allow="payment; clipboard-write"></iframe>
@@ -113,16 +121,16 @@ const regions = ['europe', 'americas', 'asia'] as const;
         <div class="chips">{dm.tags.map((t) => <span class="chip">{c.ui.tags[t]}</span>)}</div>
         <p class="lead" style="margin-top:18px">{d.intro}</p>
         <h2>{c.destPage.lgbt}</h2><p>{d.lgbt}</p>
-        <h2>{c.destPage.when}</h2><p>{d.when}</p>
+        <h2>{c.destPage.when}</h2><p>{d.when} {review && <a href={review.url}>{review.source}</a>}</p>
         <h2>{c.destPage.entry}</h2><p>{d.entry} <a href={guidePath(lang, 'visas')}>{c.guides.visas.title} →</a></p>
         <h2>{c.destPage.insurance}</h2>
         <ul>{d.insurance.map((x) => <li>{x}</li>)}</ul>
         <div class="callout"><h3>{c.destPage.excessTitle}</h3><p>{c.destPage.excessText} <a href={guidePath(lang, 'excess')}>{c.guides.excess.title} →</a></p></div>
+        <div class="panel" style="margin-top:30px"><h3>{c.destPage.ctaTitle}</h3><p>{c.destPage.ctaText}</p><a class="btn" style="background:#fff;color:var(--navy)!important" href={compareUrl}>{c.home.compareCta}</a> <a class="btn btn-ghost" style="color:#fff!important;border-color:#fff" href={guidePath(lang, 'compare')}>{c.guides.compare.title}</a></div>
         <p class="sources">{c.destPage.sources}</p>
-        <p class="reviewed">{c.ui.reviewed}</p>
+        <p class="reviewed">{review ? <time datetime={review.date}>{c.ui.reviewed.split(':')[0]} · {new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(review.date))}</time> : c.ui.reviewed}</p>
         <h2>{c.destPage.related}</h2>
         <div class="grid">{destRelated.map((k) => <a class="card" href={guidePath(lang, k)}><h3>{c.guides[k].title}</h3></a>)}</div>
-        <div class="panel" style="margin-top:30px"><h3>{c.destPage.ctaTitle}</h3><p>{c.destPage.ctaText}</p><a class="btn" style="background:#fff;color:var(--navy)!important" href={sectionPath(lang, 'compare')}>{c.home.compareCta}</a> <a class="btn btn-ghost" style="color:#fff!important;border-color:#fff" href={guidePath(lang, 'compare')}>{c.guides.compare.title}</a></div>
     </div>
 )}
 
@@ -132,6 +140,7 @@ const regions = ['europe', 'americas', 'asia'] as const;
         <h1>{g.title}</h1>
         <p class="lead" set:html={rich(g.intro, lang)} />
         {g.blocks.map((b) => <><h2>{b.h}</h2>{b.p?.map((p) => <p set:html={rich(p, lang)} />)}{b.list && <ul>{b.list.map((li) => <li set:html={rich(li, lang)} />)}</ul>}</>)}
+        <p><a class="btn" href={compareUrl}>{c.home.ctaCompare}</a></p>
         {key !== 'excess' && <div class="callout"><h3>{c.destPage.excessTitle}</h3><p>{c.home.excessText} <a href={guidePath(lang, 'excess')}>{c.guides.excess.title} →</a></p></div>}
         <p class="reviewed">{c.ui.reviewed}</p>
         <div class="grid">{GUIDES.filter((x) => x.key !== key).slice(0, 3).map((x) => <a class="card" href={guidePath(lang, x.key)}><h3>{c.guides[x.key].title}</h3></a>)}</div>

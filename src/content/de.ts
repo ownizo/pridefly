@@ -15,7 +15,7 @@ const de: Content = {
         metaTitle: 'PrideFly — Reiseversicherungsvergleich für LGBTQ+ Reisende',
         description: 'Reiseversicherungen vergleichen mit Blick auf LGBTQ+ Reisende: Reiseziel-Ratgeber, Visa, Stornierung, medizinische Versorgung, Paare und Wahlfamilie und die Selbstbeteiligung verständlich erklärt.',
         kicker: 'Reiseversicherung, passend zu unserer Art zu reisen',
-        h1: 'Mit Stolz reisen. Gut abgesichert reisen.',
+        h1: "Reiseversicherungen für die nächste LGBTQ+-Reise vergleichen",
         lead: 'PrideFly hilft LGBTQ+ Reisenden, Reiseversicherungen zu verstehen und zu vergleichen: welche Leistungen für jedes Reiseziel zählen, was Sie zu Partnerinnen, Partnern und Wahlfamilie prüfen sollten und wie viel Sie im Schadenfall selbst zahlen würden. Klare Informationen, ohne Überraschungen im Kleingedruckten.',
         ctaCompare: 'Versicherungen vergleichen', ctaGuides: 'Ratgeber lesen',
         helpTitle: 'Wobei PrideFly Ihnen hilft',
@@ -28,7 +28,7 @@ const de: Content = {
         destTitle: 'Beliebte LGBTQ+ Reiseziele', destLead: 'Städte, Hauptstädte und Inseln, die unsere Community liebt, mit den Versicherungspunkten, die jeweils zählen.',
         guidesTitle: 'Ratgeber vor der Abreise', guidesLead: 'Visa, Stornierung, Medikamente, Dokumente und Pride-Reisen, geschrieben für LGBTQ+ Reisende.',
         compareTitle: 'Reiseversicherungen mit HelloSafe vergleichen',
-        compareText: 'Der Vergleich von HelloSafe, dem Versicherungsvermittler, zeigt echte Angebote für Ihre Reise mit Preisen in Echtzeit. Vergleich und Abschluss erfolgen direkt bei HelloSafe. Prüfen Sie vor der Wahl immer Leistungen, Ausschlüsse und Selbstbeteiligung jedes Angebots.',
+        compareText: "Vergleich und Abschluss erfolgen über HelloSafe. PrideFly kann eine Provision erhalten, wenn über diesen Vergleich eine Versicherung abgeschlossen wird.",
         compareCta: 'Zum Vergleich',
         excessTitle: 'Prüfen Sie immer die Selbstbeteiligung',
         excessText: 'Die Selbstbeteiligung ist der Teil jedes Schadens, den Sie selbst zahlen. Zwei Policen zum gleichen Preis können zu sehr unterschiedlichen Rechnungen führen. Bevor Sie im Vergleich ein Angebot wählen, prüfen Sie die Selbstbeteiligung immer in den Vertragsunterlagen.',
@@ -101,6 +101,7 @@ const de: Content = {
             when: 'Der Juni ist der lebhafteste Monat: Der Pride-Marsch und das Straßenfest Arraial Lisboa Pride fallen mit den Volksfesten der Stadt zusammen. Frühling und Frühherbst sind mild und weniger voll.',
             entry: 'Portugal gehört zum Schengen-Raum. EU-Bürgerinnen und -Bürger reisen mit dem Personalausweis; viele andere Nationalitäten reisen für kurze Aufenthalte visumfrei ein, müssen sich aber in den neuen Einreisesystemen der EU registrieren. Wer ein Visum beantragt, muss eine Reisekrankenversicherung nachweisen.',
             insurance: [
+                "Prüfen Sie für das Arraial die Entschädigungsgrenze für Ihr Handy und den Selbstbehalt bei Diebstahl.",
                 'Reisende aus der EU sollten die Europäische Krankenversicherungskarte (EHIC) dabeihaben: Sie gibt Zugang zur öffentlichen Versorgung, deckt aber weder Rücktransport noch Privatkliniken.',
                 'Der Juni ist Hochsaison: Prüfen Sie die Stornoleistung, wenn Sie Flüge und Unterkunft für die Pride früh buchen.',
                 'Taschendiebe sind in Straßenbahnen und an Aussichtspunkten häufig: Prüfen Sie die Höchstbeträge für Gepäck und persönliche Gegenstände sowie die Selbstbeteiligung pro Gegenstand.',
@@ -115,6 +116,7 @@ const de: Content = {
             when: 'Die Madrid Pride (MADO) findet Ende Juni und Anfang Juli statt, mit einer großen Parade am Samstag. Die Sommer sind sehr heiß; Frühling und Herbst sind angenehmer für Besichtigungen.',
             entry: 'Spanien gehört zum Schengen-Raum. An der Grenze können Reisende von außerhalb der EU nach Unterkunft, Rückreise und ausreichenden Mitteln gefragt werden. Wer ein Visum beantragt, muss eine Reisekrankenversicherung nachweisen.',
             insurance: [
+                "Addieren Sie für den MADO die nicht erstattbaren Hotelkosten und vergleichen Sie den Betrag mit der Rücktrittsdeckung pro Person.",
                 'Während der MADO sind Flüge und Hotels ausgebucht: Prüfen Sie, was die Police zahlt, wenn Sie aus einem versicherten Grund stornieren müssen, und die Selbstbeteiligung bei der Stornierung.',
                 'Hitzschlag und Dehydrierung sind im Juli echte Risiken: Die Behandlungskosten sollten Notfallversorgung umfassen.',
                 'Große Menschenmengen ziehen Taschendiebe an: Prüfen Sie, ob Handys und Bargeld versichert sind, und den Höchstbetrag pro Gegenstand.',
@@ -143,6 +145,7 @@ const de: Content = {
             when: 'Karneval (je nach Jahr im Februar oder März) und die Sitges Pride (meist im Juni) sind die Höhepunkte. Der Sommer ist Badesaison; der Winter ist ruhig.',
             entry: 'Es gelten die Schengen-Regeln. Die meisten Gäste fliegen nach Barcelona und fahren mit dem Zug oder Transfer weiter.',
             insurance: [
+                "Wenn Sie Pride und Strand verbinden, prüfen Sie die Ausschlüsse für unbeaufsichtigte Gegenstände und den Selbstbehalt der Gepäckversicherung.",
                 'Kleine Hotels haben oft strenge Stornobedingungen: Vergleichen Sie den Storno-Höchstbetrag mit dem, was Sie verlieren würden.',
                 'Diebstahl am Strand ist häufig: Prüfen Sie, ob unbeaufsichtigte Gegenstände ausgeschlossen sind.',
                 'Wenn Sie einen Roller oder ein Fahrrad mieten, prüfen Sie, ob Unfälle versichert sind und ob ein Führerschein verlangt wird.',
@@ -409,6 +412,7 @@ const de: Content = {
             description: 'Wie Reiseversicherungen Partner, Familie und Mitreisende definieren, Paar- und Familienpolicen und Reisen mit Dokumenten, die zu Ihrem Namen und Geschlecht passen.',
             intro: 'Viele LGBTQ+ Menschen reisen mit einer Partnerin oder einem Partner, mit der oder dem sie nicht verheiratet sind, oder mit ihrer Wahlfamilie: den Freundinnen und Freunden, die Familie sind. Policen haben ihre eigenen Definitionen, und die zählen, wenn Sie stornieren oder einen Schaden melden müssen.',
             blocks: [
+                { h: "Vor der Buchung", p: ["Erkrankt vor der Abreise ein Freund, mit dem Sie ein Hotelzimmer teilen, prüfen Sie, wer als mitreisende Person gilt und ob eine gemeinsame Buchung erforderlich ist. Paare sollten nachlesen, welcher Nachweis für einen gemeinsamen Wohnsitz verlangt wird."] },
                 { h: 'Wer gilt für den Versicherer als „Partner“?', p: ['Manche Policen decken nur Ehepartner ab; andere schließen eingetragene Lebenspartner oder Partner mit gemeinsamer Adresse ein, manchmal erst nach einer Mindestdauer. Wenn Sie nicht verheiratet sind, prüfen Sie die Definition, bevor Sie eine Paarpolice abschließen.'] },
                 { h: 'Stornieren wegen eines geliebten Menschen', p: ['Die Stornierung deckt meist schwere Erkrankung oder Tod eines „nahen Angehörigen“ ab. Oft sind damit Ehepartner, Eltern, Kinder und Geschwister gemeint. Die Wahlfamilie zählt möglicherweise nicht. Wenn ein wichtiger Mensch nicht unter die Definition fällt, überlegen Sie, ihn als Mitreisenden zu versichern, oder fragen Sie den Versicherer.'] },
                 { h: 'Paar-, Gruppen- und Familienpolicen', p: ['Paar- und Familienpolicen können günstiger sein als getrennte Policen. Prüfen Sie, ob eine „Familien“-Police rechtliche Bindungen oder eine gemeinsame Adresse verlangt und ob jede Person die vollen Höchstbeträge oder einen geteilten Höchstbetrag hat.'] },
@@ -422,6 +426,7 @@ const de: Content = {
             description: 'Wann die großen Pride-Events meist stattfinden, wie Sie eine Pride-Reise planen und was Sie bei der Reiseversicherung für große Events prüfen sollten.',
             intro: 'Pride-Reisen gehören zu den besonderen Reisen des Jahres und zu den gefragtesten: Flüge und Hotels sind ausgebucht, die Preise steigen. Planen Sie früh und wählen Sie eine Versicherung, die zu Ihren Vorauszahlungen passt.',
             blocks: [
+                { h: "Vor der Buchung", p: ["Angenommen, die Parade fällt aus, der Flug findet aber statt. Prüfen Sie, ob dieser Rücktrittsgrund versichert ist. Addieren Sie die erstattungsfähigen Stornokosten und prüfen Sie, ob der Selbstbehalt pro Person oder Schadenfall gilt."] },
                 { h: 'Wann die großen Events meist stattfinden', list: ['Februar/März: Karneval in Sitges und in Rio de Janeiro.', 'Mai: Maspalomas Pride auf Gran Canaria.', 'Juni: Lissabon, Paris, New York, São Paulo, Bangkok und viele weitere Städte.', 'Ende Juni/Juli: Madrid (MADO), London, Barcelona.', 'Juli: Christopher Street Day in Berlin.', 'Ende Juli/August: Pride Amsterdam und die Canal Parade.'] },
                 { h: 'Termine prüfen', p: ['Die Termine ändern sich jedes Jahr: Prüfen Sie sie vor der Buchung immer bei den offiziellen Veranstaltern.'] },
                 { h: 'Tipps für die Planung', list: ['Buchen Sie Flüge und Unterkunft früh und prüfen Sie die Stornobedingungen.', 'Wählen Sie eine Unterkunft nahe den Events oder mit guter Nachtverbindung.', 'Trinken Sie Wasser, nutzen Sie Sonnenschutz und machen Sie Pausen: Sommerevents sind lang und heiß.', 'Vereinbaren Sie mit Ihrer Gruppe einen Treffpunkt, falls die Handys ausfallen.'] },
