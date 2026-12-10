@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import { CONTENT } from '../../content';
 import { LOCALES, DESTINATIONS, GUIDES, destPath, guidePath, sectionPath, SITE, type Locale } from '../../routes';
-import { widgetSrc, widgetCreditHref } from '../../widget';
+import { widgetCreditHref } from '../../widget';
+import HelloSafeWidget from '../../components/HelloSafeWidget.astro';
 import Photo from '../../components/Photo.astro';
 import { HERO_IMAGE, DEST_IMAGES, GUIDE_IMAGES, PHOTO_NOTE } from '../../images';
 export const getStaticPaths = () => LOCALES.map((lang) => ({ params: { lang } }));
@@ -34,9 +35,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Pr
     <section class="section home-widget" id="comparar"><div class="wrap">
         <h2>{h.compareTitle}</h2>
         <p class="section-lead">{h.compareText}</p>
-        <div class="widget-box">
-            <iframe src={widgetSrc(lang)} title="HelloSafe" width="100%" height="780" style="border:0;border-radius:16px;max-width:100%" loading="lazy" allow="payment; clipboard-write"></iframe>
-        </div>
+        <HelloSafeWidget lang={lang} />
         <p class="widget-credit">{c.compare.credit.split('{0}')[0]}<a href={widgetCreditHref(lang)} target="_blank" rel="noopener">HelloSafe</a>{c.compare.credit.split('{0}')[1] ?? ''}</p>
         <div class="callout"><h3>{c.compare.excessTitle}</h3><p>{c.compare.excessText} <a href={guidePath(lang, 'excess')}>{c.guides.excess.title} →</a></p></div>
     </div></section>

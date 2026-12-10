@@ -82,6 +82,7 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(30,20,6
 .partner-note { font-size: .95rem; background: #fff; border: 1px solid #E4DFF2; border-radius: 14px; padding: 14px 18px; }
 .widget-box { background: #fff; border: 1px solid #E4DFF2; border-radius: 22px; padding: 8px; margin-top: 18px; }
 .widget-box iframe { display: block; }
+.cta-early { margin: 6px 0 26px; }
 .widget-credit { text-align: center; font-size: 13px; opacity: .8; margin: 8px 0 0; }
 /* Âncora #comparar da homepage: deixa espaço para o cabeçalho fixo. */
 .home-widget { scroll-margin-top: 84px; }

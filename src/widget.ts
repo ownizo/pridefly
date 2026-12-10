@@ -20,3 +20,22 @@ export const widgetSrc = (l: Locale) =>
     `&utm_source=hellosafe-widget&utm_medium=affiliate&utm_campaign=widget-forTourism&embed=1&bg=transparent&contact=0`;
 
 export const widgetCreditHref = (l: Locale) => `${HELLOSAFE_ORIGIN}${WIDGET[l].path}/travel-insurance`;
+
+// Loader oficial da HelloSafe (atlas.hellosafe.com/widget.js), o mesmo código que o painel de parceiro gera.
+// Em vez de um iframe fixo de 780 px, o loader:
+//  - segue a altura real do funil (mensagem hellosafe:embed:height), sem scroll dentro do iframe nem resultados cortados;
+//  - diz ao funil quanto do topo está tapado pelo cabeçalho fixo do site (hellosafe:embed:inset), para os pop-ups
+//    de detalhe/checkout abrirem abaixo do cabeçalho e o botão de fechar ficar visível;
+//  - só carrega o iframe (e o ref) quando o widget está visível, como pedem os termos da HelloSafe (art. 3).
+export const HELLOSAFE_LOADER = 'https://atlas.hellosafe.com/widget.js';
+
+export const widgetLoaderAttrs = (l: Locale) => ({
+    'data-ref': HELLOSAFE_REF,
+    'data-lang': l,
+    'data-residence': WIDGET[l].residence,
+    'data-intent': 'forTourism',
+    'data-bg': 'transparent',
+    'data-contact': 'off',
+    // A linha de crédito já é escrita pelo próprio site, por baixo do widget.
+    'data-credit': 'off'
+});

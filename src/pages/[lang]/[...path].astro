@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import { CONTENT, rich } from '../../content';
 import type { Block } from '../../content/types';
-import { widgetSrc, widgetCreditHref } from '../../widget';
+import { widgetCreditHref } from '../../widget';
+import HelloSafeWidget from '../../components/HelloSafeWidget.astro';
 import Photo from '../../components/Photo.astro';
 import { DEST_IMAGES, GUIDE_IMAGES, PHOTO_NOTE } from '../../images';
 import { LOCALES, DESTINATIONS, GUIDES, SECTIONS, destPath, guidePath, sectionPath, homePath, SITE, type Locale, type SectionKey } from '../../routes';
@@ -94,9 +95,7 @@ const regions = ['europe', 'americas', 'asia'] as const;
         <p class="lead">{c.compare.lead}</p>
         <p>{c.home.compareText}</p>
         <p class="partner-note" set:html={rich(c.compare.partner, lang)} />
-        <div class="widget-box">
-            <iframe src={widgetSrc(lang)} title="HelloSafe" width="100%" height="780" style="border:0;border-radius:16px;max-width:100%" loading="lazy" allow="payment; clipboard-write"></iframe>
-        </div>
+        <HelloSafeWidget lang={lang} />
         <p class="widget-credit">{c.compare.credit.split('{0}')[0]}<a href={widgetCreditHref(lang)} target="_blank" rel="noopener">HelloSafe</a>{c.compare.credit.split('{0}')[1] ?? ''}</p>
         <div class="callout"><h3>{c.compare.excessTitle}</h3><p>{c.compare.excessText} <a href={guidePath(lang, 'excess')}>{c.guides.excess.title} →</a></p></div>
         <h2>{c.compare.willTitle}</h2>
@@ -125,6 +124,8 @@ const regions = ['europe', 'americas', 'asia'] as const;
         <div class="chips">{dm.tags.map((t) => <span class="chip">{c.ui.tags[t]}</span>)}</div>
         <Photo img={DEST_IMAGES[key]} lang={lang} sizes="(max-width: 800px) calc(100vw - 44px), 716px" eager credit class="page-photo" />
         <p class="lead" style="margin-top:18px">{d.intro}</p>
+        {/* CTA logo no início: quem chega a uma página de destino pelo Google raramente desce até ao painel do fim. */}
+        <p class="cta-early"><a class="btn" href={compareUrl}>{c.home.ctaCompare}</a></p>
         <h2>{c.destPage.lgbt}</h2><p>{d.lgbt}</p>
         <h2>{c.destPage.when}</h2><p>{d.when} {review && <a href={review.url}>{review.source}</a>}</p>
         <h2>{c.destPage.entry}</h2><p>{d.entry} <a href={guidePath(lang, 'visas')}>{c.guides.visas.title} →</a></p>
@@ -145,6 +146,7 @@ const regions = ['europe', 'americas', 'asia'] as const;
         <h1>{g.title}</h1>
         <Photo img={GUIDE_IMAGES[key]} lang={lang} sizes="(max-width: 800px) calc(100vw - 44px), 716px" eager credit class="page-photo" />
         <p class="lead" set:html={rich(g.intro, lang)} />
+        <p class="cta-early"><a class="btn" href={compareUrl}>{c.home.ctaCompare}</a></p>
         {g.blocks.map((b) => <><h2>{b.h}</h2>{b.p?.map((p) => <p set:html={rich(p, lang)} />)}{b.list && <ul>{b.list.map((li) => <li set:html={rich(li, lang)} />)}</ul>}</>)}
         <p><a class="btn" href={compareUrl}>{c.home.ctaCompare}</a></p>
         {key !== 'excess' && <div class="callout"><h3>{c.destPage.excessTitle}</h3><p>{c.home.excessText} <a href={guidePath(lang, 'excess')}>{c.guides.excess.title} →</a></p></div>}
