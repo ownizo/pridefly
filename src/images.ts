@@ -12,6 +12,8 @@ export type SiteImage = {
     ratio: number;
     alt: Alt;
     kind: 'photo' | 'ai';
+    /** Extensão dos ficheiros (por omissão webp). */
+    ext?: 'webp' | 'svg';
     author?: string;
     license?: string;
     licenseUrl?: string;
@@ -200,13 +202,13 @@ export const GUIDE_IMAGES: Record<string, SiteImage> = {
         fr: 'Valises posées au sol dans un terminal d’aéroport',
         de: 'Koffer warten auf dem Boden eines Flughafenterminals'
     }),
-    couples: ai('/images/guides/couples', {
+    couples: { ...ai('/images/guides/couples', {
         pt: 'Casal de dois homens abraçado numa varanda sobre uma vila à beira-mar, com passaportes e café',
         en: 'Two men embracing on a balcony above a seaside town, holding passports and coffee',
         es: 'Pareja de dos hombres abrazados en un balcón sobre un pueblo costero, con pasaportes y café',
         fr: 'Couple de deux hommes enlacés sur un balcon surplombant une ville côtière, passeports et café en main',
         de: 'Zwei Männer umarmen sich auf einem Balkon über einem Küstenort, mit Reisepässen und Kaffee'
-    }),
+    }), ext: 'svg' },
     pride: photo('/images/guides/pride', 'vic_burton', 'CC BY-SA 2.0', 'Flags,_Brighton_Pride_2013_(9431928500).jpg', {
         pt: 'Bandeiras arco-íris e Union Jack ao vento contra o céu azul no Brighton Pride',
         en: 'Rainbow and Union flags flying against a blue sky at Brighton Pride',
@@ -234,8 +236,8 @@ Object.assign(GUIDE_IMAGES, {
     'pride-amsterdam': DEST_IMAGES.amsterdam
 });
 
-export const srcset = (img: SiteImage) => img.widths.map((w) => `${img.base}-${w}.webp ${w}w`).join(', ');
-export const src = (img: SiteImage, w = img.widths[1] ?? img.widths[0]) => `${img.base}-${w}.webp`;
+export const srcset = (img: SiteImage) => img.widths.map((w) => `${img.base}-${w}.${img.ext ?? 'webp'} ${w}w`).join(', ');
+export const src = (img: SiteImage, w = img.widths[1] ?? img.widths[0]) => `${img.base}-${w}.${img.ext ?? 'webp'}`;
 
 /** Nota por baixo das grelhas de cartões com fotos (o crédito completo está na página de cada destino ou guia). */
 export const PHOTO_NOTE: Record<Locale, string> = {
