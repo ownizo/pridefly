@@ -1,6 +1,12 @@
 import type { Content } from './types';
 import medicalEn from './guides/medical-en';
 import couplesEn from './guides/couples-en';
+import prideEn from './guides/pride-en';
+import schengenEn from './guides/schengen-en';
+import usaEn from './guides/usa-en';
+import prideEventsEn from './pride/en';
+import { prideGuides } from './pride-events';
+import { PRIDE_DESTS } from '../routes';
 import legalPages from './legal/en';
 
 const en: Content = {
@@ -396,20 +402,7 @@ const en: Content = {
             ]
         },
         couples: couplesEn,
-        pride: {
-            title: 'Pride trips and events: a planning guide',
-            metaTitle: 'Pride trips and events calendar with travel insurance tips | PrideFly',
-            description: 'When the major Pride events usually take place, how to plan a Pride trip and what to check in your travel insurance for crowded events.',
-            intro: 'Pride trips are among the most special trips of the year, and also some of the busiest: flights and hotels sell out and prices go up. Plan early and choose insurance that matches what you prepay.',
-            blocks: [
-                { h: "Before you book", p: ["Suppose the parade is called off but your flight operates. Look for that reason in the cancellation wording. Add up eligible non-refundable costs and check whether the excess applies per person or per claim."] },
-                { h: 'When the big events usually happen', list: ['February/March: Sitges Carnival, and Carnival in Rio de Janeiro.', 'May: Maspalomas Pride, Gran Canaria.', 'June: Lisbon, Paris, New York, São Paulo, Bangkok and many other cities.', 'Late June/July: Madrid (MADO), London, Barcelona.', 'July: Berlin’s Christopher Street Day.', 'Late July/August: Pride Amsterdam and the Canal Parade.'] },
-                { p: ['Dates change every year: always confirm with the official organisers before booking.'], h: 'Confirm the dates' },
-                { h: 'Planning tips', list: ['Book flights and accommodation early and check cancellation conditions.', 'Choose accommodation close to the events or with good night transport.', 'Drink water, use sunscreen and plan breaks: summer events are long and hot.', 'Agree on a meeting point with your group in case phones stop working.'] },
-                { h: 'Insurance for Pride trips', p: ['Check the cancellation limit against what you prepay, the excess on baggage and phones, and medical expenses for emergencies. If the event is cancelled, that is often not a covered reason on its own: read the policy. See also [cancellations and delays](guide:cancellation).'] },
-                { h: 'WorldPride and EuroPride', p: ['WorldPride and EuroPride move between host cities and attract visitors from around the world. If you plan to attend, book early and check visa and entry rules for the host country.'] }
-            ]
-        },
+        pride: prideEn,
         capitals: {
             title: 'LGBTQ+ friendly capitals for your next city break',
             metaTitle: 'LGBTQ+ friendly capitals in Europe and beyond | PrideFly',
@@ -422,7 +415,10 @@ const en: Content = {
                 { h: 'Beyond Europe', p: ['[Bangkok](dest:bangkok) is the capital of the first country in Southeast Asia with marriage equality (2025). Buenos Aires (Argentina, 2010) and Mexico City (which approved same-sex marriage in 2009) are among Latin America’s most welcoming capitals. For long-haul capitals, choose high medical limits.'] },
                 { h: 'Insurance for city breaks', list: ['Theft and pickpocketing: check baggage and valuables limits and the excess.', 'Strikes and delays: check delay cover.', 'Prepaid hotels and shows: compare the cancellation limit with the total.'] }
             ]
-        }
+        },
+        schengen: schengenEn,
+        usa: usaEn,
+        ...prideGuides(prideEventsEn, PRIDE_DESTS)
     }
 };
 export default en;
