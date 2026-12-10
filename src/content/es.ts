@@ -1,4 +1,5 @@
 import type { Content } from './types';
+import medicalEs from './guides/medical-es';
 import legalPages from './legal/es';
 
 const es: Content = {
@@ -379,20 +380,7 @@ const es: Content = {
                 { h: 'Lista de comprobación', list: ['Causas cubiertas y definición de familiares', 'Importe máximo por persona', 'Franquicia en la cancelación', 'Retraso: a partir de cuántas horas y cuánto paga', 'Conexión perdida con billetes separados'] }
             ]
         },
-        medical: {
-            title: 'Asistencia médica y viajar con medicación',
-            metaTitle: 'Asistencia médica en viaje y medicación, incluida la del VIH | PrideFly',
-            description: 'Cómo funciona la cobertura médica en viaje, las enfermedades preexistentes y la planificación práctica para viajar con medicación, incluido el tratamiento del VIH y la PrEP. Información para planificar el viaje; el consejo médico lo da tu médico.',
-            intro: 'Los gastos médicos y la repatriación son el núcleo del seguro de viaje. Si tomas medicación habitual, incluido el tratamiento del VIH o la PrEP, un poco de planificación evita problemas en la frontera y en el extranjero. Esta guía trata de planificación de viajes; para consejo médico, habla con tu médico sobre tu salud.',
-            blocks: [
-                { h: 'Gastos médicos y repatriación', p: ['Revisa el límite de gastos médicos, si se incluyen el transporte sanitario y la repatriación, y si debes llamar a la línea de asistencia antes del tratamiento. En EE. UU. y otros destinos caros, los límites altos marcan la diferencia.'] },
-                { h: 'TSE y seguro de viaje', p: ['Si vives en la UE, lleva la Tarjeta Sanitaria Europea en tus viajes por Europa. Da acceso a la sanidad pública en las mismas condiciones que los residentes, pero no cubre la repatriación, las clínicas privadas ni los gastos del viaje. El seguro de viaje la complementa.'] },
-                { h: 'Enfermedades preexistentes', p: ['Muchas pólizas piden declarar las enfermedades preexistentes, y algunas las excluyen o las limitan. Responde con sinceridad: una enfermedad no declarada puede llevar al rechazo de un siniestro. La información médica que declaras es un dato sensible protegido por la ley.'] },
-                { h: 'Viajar con medicación', list: ['Lleva medicación suficiente para todo el viaje y unos días más.', 'Guárdala en el equipaje de mano, en su envase original.', 'Lleva la receta o un informe médico, preferiblemente en inglés, con el nombre genérico de cada medicamento.', 'Comprueba las normas del destino: algunos países limitan las cantidades o prohíben ciertas sustancias.', 'Si la medicación necesita frío, planifica el trayecto.'] },
-                { h: 'Tratamiento del VIH y PrEP', p: ['Las personas con VIH pueden viajar a la mayoría de los países sin restricciones, pero algunos todavía tienen normas de entrada o residencia relacionadas con el VIH, normalmente para estancias largas. En viajes cortos, lo esencial es llevar medicación suficiente, llevar los documentos y saber cómo conseguir ayuda si la pierdes. Revisa cómo trata tu póliza las enfermedades existentes y pregunta a la aseguradora si algo no está claro.'] },
-                { h: 'Salud sexual de viaje', p: ['Infórmate de dónde hay una clínica o farmacia en el destino y guarda el número de la línea de asistencia de tu aseguradora, que normalmente puede orientarte hacia servicios médicos.'] }
-            ]
-        },
+        medical: medicalEs,
         baggage: {
             title: 'Cobertura de equipaje: maletas perdidas, retrasadas o robadas',
             metaTitle: 'La cobertura de equipaje del seguro de viaje explicada | PrideFly',

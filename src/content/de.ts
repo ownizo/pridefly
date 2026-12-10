@@ -1,4 +1,5 @@
 import type { Content } from './types';
+import medicalDe from './guides/medical-de';
 import legalPages from './legal/de';
 
 const de: Content = {
@@ -379,20 +380,7 @@ const de: Content = {
                 { h: 'Checkliste', list: ['Versicherte Gründe und Definition von Angehörigen', 'Höchstbetrag pro Person', 'Selbstbeteiligung bei der Stornierung', 'Verspätung: ab wie vielen Stunden und wie viel', 'Verpasster Anschluss bei getrennten Tickets'] }
             ]
         },
-        medical: {
-            title: 'Medizinische Versorgung und Reisen mit Medikamenten',
-            metaTitle: 'Reisekrankenversicherung und Reisen mit Medikamenten, auch HIV-Medikamenten | PrideFly',
-            description: 'Wie die Reisekrankenversicherung funktioniert, Vorerkrankungen und die praktische Planung für Reisen mit Medikamenten, auch HIV-Therapie und PrEP. Informationen zur Reiseplanung; medizinischen Rat gibt Ihre Ärztin oder Ihr Arzt.',
-            intro: 'Behandlungskosten und Rücktransport sind der Kern der Reiseversicherung. Wenn Sie regelmäßig Medikamente nehmen, auch eine HIV-Therapie oder PrEP, vermeidet etwas Planung Probleme an der Grenze und im Ausland. Dieser Ratgeber behandelt die Reiseplanung; für medizinische Beratung sprechen Sie mit Ihrer Ärztin oder Ihrem Arzt über Ihre Gesundheit.',
-            blocks: [
-                { h: 'Behandlungskosten und Rücktransport', p: ['Prüfen Sie den Höchstbetrag für Behandlungskosten, ob Krankentransport und Rücktransport enthalten sind und ob Sie vor einer Behandlung die Notrufzentrale anrufen müssen. In den USA und an anderen teuren Reisezielen machen hohe Höchstbeträge einen Unterschied.'] },
-                { h: 'EHIC und Reiseversicherung', p: ['Wer in der EU lebt, sollte bei Reisen in Europa die Europäische Krankenversicherungskarte dabeihaben. Sie gibt Zugang zur öffentlichen Versorgung zu denselben Bedingungen wie für Einheimische, deckt aber weder Rücktransport, Privatkliniken noch Reisekosten. Die Reiseversicherung ergänzt sie.'] },
-                { h: 'Vorerkrankungen', p: ['Viele Policen fragen nach Vorerkrankungen, und manche schließen sie aus oder begrenzen sie. Antworten Sie ehrlich: Eine nicht angegebene Erkrankung kann zur Ablehnung einer Leistung führen. Gesundheitsdaten, die Sie angeben, sind besonders geschützte Daten.'] },
-                { h: 'Reisen mit Medikamenten', list: ['Nehmen Sie genug Medikamente für die ganze Reise und ein paar Tage mehr mit.', 'Tragen Sie sie im Handgepäck, in der Originalverpackung.', 'Haben Sie ein Rezept oder ein ärztliches Attest dabei, am besten auf Englisch, mit dem Wirkstoffnamen jedes Medikaments.', 'Prüfen Sie die Regeln des Reiseziels: Manche Länder begrenzen Mengen oder verbieten bestimmte Wirkstoffe.', 'Wenn Ihre Medikamente gekühlt werden müssen, planen Sie die Reise entsprechend.'] },
-                { h: 'HIV-Therapie und PrEP', p: ['Menschen mit HIV können in die meisten Länder ohne Einschränkungen reisen, einige wenige haben aber noch HIV-bezogene Einreise- oder Aufenthaltsregeln, meist für lange Aufenthalte. Bei kurzen Reisen kommt es vor allem darauf an, genug Medikamente mitzunehmen, die Dokumente dabeizuhaben und zu wissen, wie Sie bei Verlust Hilfe bekommen. Prüfen Sie, wie Ihre Police bestehende Erkrankungen behandelt, und fragen Sie den Versicherer, wenn etwas unklar ist.'] },
-                { h: 'Sexuelle Gesundheit auf Reisen', p: ['Informieren Sie sich, wo es am Reiseziel eine Klinik oder Apotheke gibt, und speichern Sie die Nummer der Notrufzentrale Ihres Versicherers, die Sie meist an medizinische Dienste vermitteln kann.'] }
-            ]
-        },
+        medical: medicalDe,
         baggage: {
             title: 'Gepäckversicherung: verlorenes, verspätetes und gestohlenes Gepäck',
             metaTitle: 'Gepäckversicherung bei Reisen erklärt | PrideFly',

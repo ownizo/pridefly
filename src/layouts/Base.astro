@@ -7,7 +7,7 @@ import VisitTracker from '../components/VisitTracker.astro';
 import { CONTENT } from '../content';
 import { LOCALES, LOCALE_META, SITE, alternatesFor, sectionPath, homePath, type Locale } from '../routes';
 
-interface Props { lang: Locale; pageKey: string; title: string; description: string; jsonLd?: object; noindex?: boolean }
+interface Props { lang: Locale; pageKey: string; title: string; description: string; jsonLd?: object | object[]; noindex?: boolean }
 const { lang, pageKey, title, description, jsonLd, noindex = false } = Astro.props;
 const t = CONTENT[lang].ui;
 const alts = alternatesFor(pageKey);

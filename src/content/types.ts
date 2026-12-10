@@ -3,7 +3,22 @@ export type Destination = {
     name: string; country: string; summary: string; metaTitle: string;
     intro: string; lgbt: string; when: string; entry: string; insurance: string[];
 };
-export type Guide = { title: string; metaTitle: string; description: string; intro: string; blocks: Block[] };
+export type Faq = { q: string; a: string };
+export type Source = { t: string; u: string; n?: string };
+/** Guia editorial. Os campos opcionais (resposta direta, CTA a meio, FAQ, fontes) só são usados nos guias otimizados para pesquisa. */
+export type Guide = {
+    title: string; metaTitle: string; description: string; intro: string; blocks: Block[];
+    /** Caixa de resposta direta, logo a seguir à introdução. */
+    answer?: { h: string; p: string };
+    /** Painel com o botão de comparar, inserido depois do bloco `after` (índice em `blocks`). */
+    midCta?: { after: number; title: string; text: string };
+    /** Perguntas frequentes (visíveis e em FAQPage JSON-LD). Respostas aceitam ligações [texto](url). */
+    faq?: { title: string; items: Faq[] };
+    /** Fontes citadas, com ligação. `note` = nota sobre o âmbito das fontes. */
+    sources?: { title: string; items: Source[]; note?: string };
+    /** Linha de revisão visível (substitui ui.reviewed) e data ISO para dateModified. */
+    reviewed?: string; modified?: string;
+};
 export type SimplePage = { title: string; metaTitle: string; description: string; updated?: string; blocks: Block[] };
 export type LegalPages = { legal: SimplePage; privacy: SimplePage; terms: SimplePage };
 export type Content = {

@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { CONTENT, rich } from '../../content';
+import { CONTENT, rich, plain } from '../../content';
 import type { Block } from '../../content/types';
 import { widgetCreditHref } from '../../widget';
 import HelloSafeWidget from '../../components/HelloSafeWidget.astro';
@@ -45,7 +45,9 @@ const review = d && reviewedDestinations[key];
 const compareUrl = sectionPath(lang, 'compare') + '?utm_content=' + encodeURIComponent(pageKey);
 const destRelated = dm ? (dm.region === 'europe' ? ['excess', 'medical', 'cancellation'] : ['visas', 'medical', 'excess']) : [];
 const self = SITE + (kind === 'dest' ? destPath(lang, key) : kind === 'guide' ? guidePath(lang, key) : sectionPath(lang, key as SectionKey));
-const jsonLd = g ? { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description, inLanguage: lang, dateModified: '2026-12-08', url: self, publisher: { '@type': 'Organization', name: 'Ownizo, Unipessoal Lda.' } }
+const articleLd = g ? { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description, inLanguage: lang, dateModified: g.modified ?? '2026-12-08', url: self, publisher: { '@type': 'Organization', name: 'Ownizo, Unipessoal Lda.' } } : undefined;
+const faqLd = g?.faq ? { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: g.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })) } : undefined;
+const jsonLd = g ? (faqLd ? [articleLd, faqLd] : articleLd)
     : d ? { '@context': 'https://schema.org', '@type': 'TouristDestination', name: d.name, description: d.summary, url: self, inLanguage: lang } : undefined;
 const capitals = DESTINATIONS.filter((x) => x.tags.includes('capital'));
 const regions = ['europe', 'americas', 'asia'] as const;
@@ -146,11 +148,17 @@ const regions = ['europe', 'americas', 'asia'] as const;
         <h1>{g.title}</h1>
         <Photo img={GUIDE_IMAGES[key]} lang={lang} sizes="(max-width: 800px) calc(100vw - 44px), 716px" eager credit class="page-photo" />
         <p class="lead" set:html={rich(g.intro, lang)} />
+        {g.answer && <div class="answer-box"><h2>{g.answer.h}</h2><p set:html={rich(g.answer.p, lang)} /></div>}
         <p class="cta-early"><a class="btn" href={compareUrl}>{c.home.ctaCompare}</a></p>
-        {g.blocks.map((b) => <><h2>{b.h}</h2>{b.p?.map((p) => <p set:html={rich(p, lang)} />)}{b.list && <ul>{b.list.map((li) => <li set:html={rich(li, lang)} />)}</ul>}</>)}
+        {g.blocks.map((b, i) => <>
+            <h2>{b.h}</h2>{b.p?.map((p) => <p set:html={rich(p, lang)} />)}{b.list && <ul>{b.list.map((li) => <li set:html={rich(li, lang)} />)}</ul>}
+            {g.midCta && g.midCta.after === i && <div class="panel guide-cta"><h3>{g.midCta.title}</h3><p>{g.midCta.text}</p><a class="btn" style="background:#fff;color:var(--navy)!important" href={compareUrl}>{c.home.ctaCompare}</a></div>}
+        </>)}
+        {g.faq && <section class="faq"><h2>{g.faq.title}</h2>{g.faq.items.map((f) => <details><summary>{f.q}</summary><p set:html={rich(f.a, lang)} /></details>)}</section>}
         <p><a class="btn" href={compareUrl}>{c.home.ctaCompare}</a></p>
         {key !== 'excess' && <div class="callout"><h3>{c.destPage.excessTitle}</h3><p>{c.home.excessText} <a href={guidePath(lang, 'excess')}>{c.guides.excess.title} →</a></p></div>}
-        <p class="reviewed">{c.ui.reviewed}</p>
+        {g.sources && <section class="sources-list"><h2>{g.sources.title}</h2><ul>{g.sources.items.map((x) => <li><a href={x.u} target="_blank" rel="noopener">{x.t}</a>{x.n ? ' · ' + x.n : ''}</li>)}</ul>{g.sources.note && <p class="photo-note">{g.sources.note}</p>}</section>}
+        <p class="reviewed">{g.reviewed ?? c.ui.reviewed}</p>
         <div class="grid">{GUIDES.filter((x) => x.key !== key).slice(0, 3).map((x) => <a class="card" href={guidePath(lang, x.key)}><h3>{c.guides[x.key].title}</h3></a>)}</div>
     </div>
 )}
