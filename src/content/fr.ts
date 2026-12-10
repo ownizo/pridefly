@@ -1,4 +1,5 @@
 import type { Content } from './types';
+import medicalFr from './guides/medical-fr';
 import legalPages from './legal/fr';
 
 const fr: Content = {
@@ -379,20 +380,7 @@ const fr: Content = {
                 { h: 'Check-list', list: ['Motifs couverts et définition des proches', 'Montant maximal par personne', 'Franchise sur l’annulation', 'Retard : à partir de combien d’heures, et pour quel montant', 'Correspondance manquée avec billets séparés'] }
             ]
         },
-        medical: {
-            title: 'Frais médicaux et voyager avec ses médicaments',
-            metaTitle: 'Frais médicaux en voyage et médicaments, y compris contre le VIH | PrideFly',
-            description: 'Comment fonctionne la garantie frais médicaux en voyage, les maladies préexistantes, et l’organisation pratique pour voyager avec des médicaments, y compris un traitement contre le VIH et la PrEP. Informations pour organiser le voyage ; le conseil médical revient à votre médecin.',
-            intro: 'Les frais médicaux et le rapatriement sont au cœur de l’assurance voyage. Si vous suivez un traitement régulier, y compris contre le VIH ou une PrEP, un peu d’organisation évite des problèmes à la frontière et à l’étranger. Ce guide porte sur l’organisation du voyage ; pour un conseil médical, parlez de votre santé avec votre médecin.',
-            blocks: [
-                { h: 'Frais médicaux et rapatriement', p: ['Vérifiez le plafond des frais médicaux, si le transport médical et le rapatriement sont inclus, et si vous devez appeler l’assistance avant tout soin. Aux États-Unis et dans d’autres destinations chères, des plafonds élevés font la différence.'] },
-                { h: 'CEAM et assurance voyage', p: ['Les résidents de l’UE doivent emporter la carte européenne d’assurance maladie lors de leurs voyages en Europe. Elle donne accès aux soins publics aux mêmes conditions que les résidents, mais ne couvre ni le rapatriement, ni les cliniques privées, ni les frais de voyage. L’assurance voyage la complète.'] },
-                { h: 'Maladies préexistantes', p: ['Beaucoup de contrats demandent de déclarer les maladies préexistantes, et certains les excluent ou les limitent. Répondez honnêtement : une maladie non déclarée peut entraîner un refus de prise en charge. Les informations médicales que vous déclarez sont des données sensibles protégées par la loi.'] },
-                { h: 'Voyager avec ses médicaments', list: ['Emportez assez de médicaments pour tout le voyage, plus quelques jours.', 'Gardez-les en bagage cabine, dans leur emballage d’origine.', 'Ayez sur vous l’ordonnance ou un certificat médical, idéalement en anglais, avec le nom générique de chaque médicament.', 'Vérifiez les règles du pays : certains limitent les quantités ou interdisent certaines substances.', 'Si vos médicaments doivent rester au frais, prévoyez le trajet.'] },
-                { h: 'Traitement contre le VIH et PrEP', p: ['Les personnes vivant avec le VIH peuvent se rendre dans la plupart des pays sans restriction, mais quelques-uns ont encore des règles d’entrée ou de séjour liées au VIH, généralement pour les longs séjours. Pour un court voyage, l’essentiel est d’emporter assez de traitement, d’avoir vos documents et de savoir comment obtenir de l’aide en cas de perte. Vérifiez comment votre contrat traite les maladies existantes et interrogez l’assureur si un point n’est pas clair.'] },
-                { h: 'Santé sexuelle en voyage', p: ['Repérez une clinique ou une pharmacie sur place et enregistrez le numéro d’assistance de votre assureur, qui peut généralement vous orienter vers des services médicaux.'] }
-            ]
-        },
+        medical: medicalFr,
         baggage: {
             title: 'Garantie bagages : bagages perdus, retardés ou volés',
             metaTitle: 'La garantie bagages en assurance voyage expliquée | PrideFly',
