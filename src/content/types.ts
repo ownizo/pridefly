@@ -18,6 +18,8 @@ export type Guide = {
     sources?: { title: string; items: Source[]; note?: string };
     /** Linha de revisão visível (substitui ui.reviewed) e data ISO para dateModified. */
     reviewed?: string; modified?: string;
+    /** Guias relacionados (chaves), em vez dos três primeiros da lista. */
+    related?: string[];
 };
 export type SimplePage = { title: string; metaTitle: string; description: string; updated?: string; blocks: Block[] };
 export type LegalPages = { legal: SimplePage; privacy: SimplePage; terms: SimplePage };

@@ -44,6 +44,18 @@ export const DESTINATIONS: { key: string; slug: Slugs; tags: DestTag[]; region: 
     { key: 'bangkok', slug: { pt: 'banguecoque', en: 'bangkok', es: 'bangkok', fr: 'bangkok', de: 'bangkok' }, tags: ['capital', 'city'], region: 'asia' }
 ];
 
+/** Eventos Pride com página própria. `dest` = página de destino relacionada (se existir). */
+export const PRIDE_EVENTS: { key: string; slug: Slugs; dest?: string }[] = [
+    { key: 'pride-maspalomas', slug: same('maspalomas-pride'), dest: 'gran-canaria' },
+    { key: 'pride-lisbon', slug: { pt: 'marcha-orgulho-lisboa-pride', en: 'lisbon-pride', es: 'orgullo-lisboa', fr: 'marche-des-fiertes-lisbonne', de: 'lissabon-pride' }, dest: 'lisbon' },
+    { key: 'europride-turin', slug: { pt: 'europride-2027-turim', en: 'europride-2027-turin', es: 'europride-2027-turin', fr: 'europride-2027-turin', de: 'europride-2027-turin' } },
+    { key: 'pride-madrid', slug: { pt: 'orgulho-madrid-mado', en: 'madrid-pride-mado', es: 'orgullo-madrid-mado', fr: 'marche-des-fiertes-madrid-mado', de: 'madrid-pride-mado' }, dest: 'madrid' },
+    { key: 'pride-berlin', slug: { pt: 'csd-berlim-pride', en: 'berlin-pride-csd', es: 'orgullo-berlin-csd', fr: 'marche-des-fiertes-berlin-csd', de: 'csd-berlin' }, dest: 'berlin' },
+    { key: 'pride-amsterdam', slug: { pt: 'pride-amesterdao', en: 'pride-amsterdam', es: 'orgullo-amsterdam', fr: 'pride-amsterdam', de: 'pride-amsterdam' }, dest: 'amsterdam' }
+];
+export const PRIDE_DESTS: Record<string, string | undefined> = Object.fromEntries(PRIDE_EVENTS.map((e) => [e.key, e.dest]));
+export const isPrideEvent = (key: string) => PRIDE_EVENTS.some((e) => e.key === key);
+
 export const GUIDES: { key: string; slug: Slugs }[] = [
     { key: 'compare', slug: { pt: 'como-comparar-seguros-de-viagem', en: 'how-to-compare-travel-insurance', es: 'como-comparar-seguros-de-viaje', fr: 'comment-comparer-assurances-voyage', de: 'reiseversicherung-vergleichen' } },
     { key: 'excess', slug: { pt: 'franquia-explicada', en: 'excess-explained', es: 'franquicia-explicada', fr: 'franchise-expliquee', de: 'selbstbeteiligung-erklaert' } },
@@ -54,7 +66,11 @@ export const GUIDES: { key: string; slug: Slugs }[] = [
     { key: 'baggage', slug: { pt: 'bagagem', en: 'baggage-cover', es: 'equipaje', fr: 'bagages', de: 'gepaeck' } },
     { key: 'couples', slug: { pt: 'casais-familia-escolhida-e-documentos', en: 'couples-chosen-family-and-documents', es: 'parejas-familia-elegida-y-documentos', fr: 'couples-famille-choisie-et-documents', de: 'paare-wahlfamilie-und-dokumente' } },
     { key: 'pride', slug: { pt: 'viagens-e-eventos-pride', en: 'pride-trips-and-events', es: 'viajes-y-eventos-pride', fr: 'voyages-et-evenements-pride', de: 'pride-reisen-und-events' } },
-    { key: 'capitals', slug: { pt: 'capitais-lgbt-friendly', en: 'lgbt-friendly-capitals', es: 'capitales-lgbt-friendly', fr: 'capitales-lgbt-friendly', de: 'lgbt-freundliche-hauptstaedte' } }
+    { key: 'capitals', slug: { pt: 'capitais-lgbt-friendly', en: 'lgbt-friendly-capitals', es: 'capitales-lgbt-friendly', fr: 'capitales-lgbt-friendly', de: 'lgbt-freundliche-hauptstaedte' } },
+    { key: 'schengen', slug: { pt: 'seguro-de-viagem-visto-schengen', en: 'schengen-visa-travel-insurance', es: 'seguro-de-viaje-visado-schengen', fr: 'assurance-voyage-visa-schengen', de: 'reiseversicherung-schengen-visum' } },
+    { key: 'usa', slug: { pt: 'seguro-de-viagem-estados-unidos', en: 'travel-insurance-usa', es: 'seguro-de-viaje-estados-unidos', fr: 'assurance-voyage-etats-unis', de: 'reiseversicherung-usa' } },
+    // Páginas de eventos Pride (ligadas a partir do guia `pride`, que é o hub).
+    ...PRIDE_EVENTS.map((e) => ({ key: e.key, slug: e.slug }))
 ];
 
 export const homePath = (l: Locale) => `/${l}`;
