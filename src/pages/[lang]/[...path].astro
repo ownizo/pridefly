@@ -7,6 +7,7 @@ import HelloSafeWidget from '../../components/HelloSafeWidget.astro';
 
 import Photo from '../../components/Photo.astro';
 import { DEST_IMAGES, GUIDE_IMAGES, PHOTO_NOTE } from '../../images';
+import { DEST_HEALTH, DEST_HEALTH_TEXT } from '../../content/dest-health';
 import { LOCALES, DESTINATIONS, GUIDES, PRIDE_EVENTS, SECTIONS, destPath, guidePath, sectionPath, homePath, SITE, isPrideEvent, type Locale, type SectionKey } from '../../routes';
 
 export function getStaticPaths() {
@@ -40,7 +41,7 @@ if (kind === 'section' && ['about', 'legal', 'privacy', 'terms'].includes(key)) 
 } else if (kind === 'section' && key === 'destinations') { title = c.destIndex.metaTitle; description = c.destIndex.description; }
 else if (kind === 'section' && key === 'guides') { title = c.guidesIndex.metaTitle; description = c.guidesIndex.description; }
 else if (kind === 'section' && key === 'compare') { title = c.compare.metaTitle; description = c.compare.description; }
-else if (kind === 'dest') { title = c.destinations[key].metaTitle; description = c.destinations[key].summary; }
+else if (kind === 'dest') { title = c.destinations[key].metaTitle; description = c.destinations[key].summary + ' ' + DEST_HEALTH_TEXT[lang].metaSuffix; }
 else if (kind === 'guide') { title = c.guides[key].metaTitle; description = c.guides[key].description; }
 
 const d = kind === 'dest' ? c.destinations[key] : undefined;
@@ -57,6 +58,11 @@ const compareUrl = sectionPath(lang, 'compare') + '?utm_content=' + encodeURICom
 const schengenEmbed = kind === 'guide' && key === 'schengen';
 const ctaHref = schengenEmbed ? '#comparar' : compareUrl;
 const destEvent = dm ? PRIDE_EVENTS.find((e) => e.dest === dm.key)?.key : undefined;
+// Secção de saúde/Pride/seguro em cada destino (texto e fontes em content/dest-health.ts).
+const ht = DEST_HEALTH_TEXT[lang];
+const health = d && dm ? ht.cats[DEST_HEALTH[dm.key]] : undefined;
+const fill = (t: string) => (d ? t.replaceAll('{name}', d.name) : t);
+const prideLine = destEvent ? ht.pride.replace('{event}', `[${c.guides[destEvent].title}](guide:${destEvent})`) : ht.prideHub;
 const destRelated = dm ? [...(destEvent ? [destEvent] : []), ...(['new-york', 'miami'].includes(dm.key) ? ['usa'] : []), ...(dm.region === 'europe' ? ['excess', 'medical', 'cancellation'] : ['visas', 'medical', 'excess'])].slice(0, 3) : [];
 // Guias relacionados de guias antigos sem `related` no conteúdo.
 const RELATED: Record<string, string[]> = { visas: ['schengen', 'usa', 'safety'], medical: ['usa', 'schengen', 'couples'], cancellation: ['pride', 'excess', 'compare'], couples: ['schengen', 'medical', 'pride'], capitals: ['pride', 'schengen', 'safety'] };
@@ -142,7 +148,7 @@ const regions = ['europe', 'americas', 'asia'] as const;
     <div class="wrap narrow article">
         <div class="crumbs"><a href={homePath(lang)}>{c.ui.home}</a> / <a href={sectionPath(lang, 'destinations')}>{c.ui.nav.destinations}</a></div>
         <div class="kicker">{d.country}</div>
-        <h1>{d.name}</h1>
+        <h1>{fill(ht.h1)}</h1>
         <div class="chips">{dm.tags.map((t) => <span class="chip">{c.ui.tags[t]}</span>)}</div>
         <Photo img={DEST_IMAGES[key]} lang={lang} sizes="(max-width: 800px) calc(100vw - 44px), 716px" eager credit class="page-photo" />
         <p class="lead" style="margin-top:18px">{d.intro}</p>
@@ -153,6 +159,12 @@ const regions = ['europe', 'americas', 'asia'] as const;
         <h2>{c.destPage.entry}</h2><p>{d.entry} <a href={guidePath(lang, 'visas')}>{c.guides.visas.title} →</a></p>
         <h2>{c.destPage.insurance}</h2>
         <ul>{d.insurance.map((x) => <li>{x}</li>)}</ul>
+        {health && <h2>{fill(ht.h)}</h2>}
+        {health && <p set:html={rich(fill(health.p), lang)} />}
+        <p set:html={rich(prideLine, lang)} />
+        <p set:html={rich(ht.meds, lang)} />
+        <p class="cta-early"><a class="btn" href={compareUrl}>{fill(ht.cta)}</a></p>
+        {health && <p class="sources">{ht.sourcesLabel} {health.src.map((x, i) => <>{i > 0 && ' · '}<a href={x.u} target="_blank" rel="noopener">{x.t}</a></>)}</p>}
         <div class="callout"><h3>{c.destPage.excessTitle}</h3><p>{c.destPage.excessText} <a href={guidePath(lang, 'excess')}>{c.guides.excess.title} →</a></p></div>
         <div class="panel" style="margin-top:30px"><h3>{c.destPage.ctaTitle}</h3><p>{c.destPage.ctaText}</p><a class="btn" style="background:#fff;color:var(--navy)!important" href={compareUrl}>{c.home.compareCta}</a> <a class="btn btn-ghost" style="color:#fff!important;border-color:#fff" href={guidePath(lang, 'compare')}>{c.guides.compare.title}</a></div>
         <p class="sources">{c.destPage.sources}</p>
@@ -185,7 +197,7 @@ const regions = ['europe', 'americas', 'asia'] as const;
             </section>
         )}
         {key !== 'excess' && <div class="callout"><h3>{c.destPage.excessTitle}</h3><p>{c.home.excessText} <a href={guidePath(lang, 'excess')}>{c.guides.excess.title} →</a></p></div>}
-        {g.sources && <section class="sources-list"><h2>{g.sources.title}</h2><ul>{g.sources.items.map((x) => <li><a href={x.u} target="_blank" rel="noopener">{x.t}</a>{x.n ? ' · ' + x.n : ''}</li>)}</ul>{g.sources.note && <p class="photo-note">{g.sources.note}</p>}</section>}
+        {g.sources && <section class="sources-list"><h2>{g.sources.title}</h2>{g.sources.items.length > 0 && <ul>{g.sources.items.map((x) => <li><a href={x.u} target="_blank" rel="noopener">{x.t}</a>{x.n ? ' · ' + x.n : ''}</li>)}</ul>}{g.sources.note && <p class="photo-note">{g.sources.note}</p>}</section>}
         <p class="reviewed">{g.reviewed ?? c.ui.reviewed}</p>
         {key === 'pride' && <div class="grid">{PRIDE_EVENTS.map((x) => <a class="card" href={guidePath(lang, x.key)}><h3>{c.guides[x.key].title}</h3></a>)}</div>}
         <div class="grid">{related.map((k) => <a class="card" href={guidePath(lang, k)}><h3>{c.guides[k].title}</h3></a>)}</div>

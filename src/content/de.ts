@@ -1,4 +1,8 @@
 import type { Content } from './types';
+import compareDe from './guides/compare-de';
+import excessDe from './guides/excess-de';
+import cancellationDe from './guides/cancellation-de';
+import baggageDe from './guides/baggage-de';
 import medicalDe from './guides/medical-de';
 import prideDe from './guides/pride-de';
 import schengenDe from './guides/schengen-de';
@@ -49,8 +53,8 @@ const de: Content = {
     destIndex: {
         metaTitle: 'LGBTQ+ freundliche Reiseziele und Tipps zur Reiseversicherung | PrideFly',
         description: 'Lissabon, Madrid, Berlin, Amsterdam, New York, Mykonos, Rio, Bangkok und mehr: LGBTQ+ Kontext, Pride-Termine, Einreisebestimmungen und Tipps zur Reiseversicherung für jedes Reiseziel.',
-        h1: 'LGBTQ+ freundliche Reiseziele',
-        lead: 'Jeder Reiseziel-Ratgeber behandelt den LGBTQ+ Kontext vor Ort, die beste Reisezeit, die Einreisebestimmungen und die Punkte der Reiseversicherung, die Sie vor der Buchung prüfen sollten.',
+        h1: 'LGBTQ+ freundliche Reiseziele und Reiseversicherung',
+        lead: 'Jeder Reiseziel-Ratgeber behandelt den LGBTQ+ Kontext vor Ort, die beste Reisezeit, die Einreisebestimmungen und die Punkte der Reiseversicherung, die Sie vor der Buchung prüfen sollten: Behandlungskosten und EHIC, Pride-Termine, Diebstahl und Medikamente. Vergleichen Sie den Schutz für Ihre Reise, sobald Sie wissen, worauf es ankommt.',
         capitalsTitle: 'Hauptstädte',
         cautionTitle: 'Reisen Sie an einen weniger offenen Ort?',
         cautionText: 'Einige Länder stellen gleichgeschlechtliche Beziehungen noch unter Strafe oder schränken LGBTQ+ Ausdruck ein. Lesen Sie vor der Reise unseren Sicherheitsratgeber.'
@@ -69,9 +73,9 @@ const de: Content = {
         lead: 'Alles, was Sie vor dem Abschluss einer Reiseversicherung und vor dem Abflug wissen sollten, in einfacher Sprache.'
     },
     compare: {
-        metaTitle: 'Reiseversicherungen vergleichen | PrideFly',
+        metaTitle: 'Reiseversicherungen vergleichen für LGBTQ+ Reisende | PrideFly',
         description: 'Vergleichen Sie Reiseversicherungen mit dem Vergleich von HelloSafe, dem Versicherungsvermittler: Angebote und Preise in Echtzeit. Prüfen Sie immer Leistungen, Ausschlüsse und Selbstbeteiligung.',
-        h1: 'Reiseversicherungen vergleichen', lead: 'Geben Sie Ihre Reisedaten ein und vergleichen Sie Reiseversicherungsangebote nebeneinander, mit Preisen in Echtzeit.',
+        h1: 'Reiseversicherungen für LGBTQ+ Reisen vergleichen', lead: 'Geben Sie Ihre Reisedaten ein und vergleichen Sie Reiseversicherungsangebote nebeneinander, mit Preisen in Echtzeit. Prüfen Sie dann, wie jeder Vertrag Partner und Wahlfamilie, Vorerkrankungen wie HIV und die Selbstbeteiligung behandelt.',
         badge: 'HelloSafe-Vergleich',
         partner: 'Vergleich und Versicherungen stammen von **HelloSafe** (HELLO SAFE SAS, ORIAS Nr. 21008038), dem Versicherungsvermittler. Vergleich, Abschluss und Zahlung erfolgen auf der Plattform von HelloSafe, und HelloSafe und die Versicherer verantworten die Produkte. PrideFly ist eine Marketing- und Werbeplattform rund um Reiseversicherungen. Mehr dazu in unseren [AGB](page:terms) und in der [Datenschutzerklärung](page:privacy).',
         credit: 'Reiseversicherungsvergleich bereitgestellt von {0}',
@@ -90,7 +94,7 @@ const de: Content = {
         meanwhile: 'Lesen Sie unseren Schritt-für-Schritt-Ratgeber zum Vergleich von Reiseversicherungen und unsere Erklärung der Selbstbeteiligung. Sie gelten für jeden Versicherer.'
     },
     about: {
-        title: 'Über PrideFly', metaTitle: 'Über PrideFly', description: 'Wer hinter PrideFly steht und wie die Website funktioniert.',
+        title: 'Über PrideFly', metaTitle: 'Über PrideFly: Reiseversicherung für LGBTQ+ Reisende', description: 'Wer hinter PrideFly steht, der Informationsseite zur Reiseversicherung für LGBTQ+ Reisende, und wie die Website funktioniert.',
         blocks: [
             { h: 'Warum es PrideFly gibt', p: ['LGBTQ+ Reisende stellen Fragen, die allgemeine Versicherungsseiten selten beantworten: Ist mein Partner oder meine Partnerin versichert, wenn wir nicht verheiratet sind? Was passiert, wenn ich in einem Land Hilfe brauche, in dem meine Beziehung nicht anerkannt wird? Darf ich mit meinen Medikamenten reisen? PrideFly bündelt diese Antworten und hilft Ihnen, Reiseversicherungen mit Blick darauf zu vergleichen.'] },
             { h: 'Was wir sind', p: ['PrideFly ist eine Marketing- und Werbeplattform rund um Reiseversicherungen. Die Versicherungen und die Vergleichsplattform stammen von HelloSafe (HELLO SAFE SAS, ORIAS Nr. 21008038), dem Versicherungsvermittler: Jede Police wird über HelloSafe zu deren Bedingungen und denen des Versicherers abgeschlossen, und HelloSafe und die Versicherer verantworten die gezeigten Produkte.', 'PrideFly erhält von HelloSafe eine Provision, wenn Sie über die Website eine Versicherung abschließen. Ihr Preis ist derselbe wie auf der Plattform von HelloSafe.'] },
@@ -315,35 +319,8 @@ const de: Content = {
         }
     },
     guides: {
-        compare: {
-            title: 'Reiseversicherungen vergleichen, Schritt für Schritt',
-            metaTitle: 'Reiseversicherungen vergleichen (Checkliste für LGBTQ+ Reisende) | PrideFly',
-            description: 'Eine praktische Checkliste zum Vergleich von Reiseversicherungen: Höchstbeträge, Rücktransport, Stornierung, Selbstbeteiligung, Ausschlüsse und wer als Partner oder Familie gilt.',
-            intro: 'Reiseversicherungen nur nach dem Preis zu vergleichen ist der häufigste Fehler. Zwei Policen können gleich viel kosten und im Ernstfall zu sehr unterschiedlichen Rechnungen führen. Nutzen Sie diese Checkliste bei jedem Versicherer.',
-            blocks: [
-                { h: '1. Beginnen Sie mit der Reise, nicht mit dem Preis', p: ['Notieren Sie, wohin Sie reisen, wie lange, mit wem und wie viel Sie im Voraus bezahlen (Flüge, Unterkunft, Events). Diese vier Antworten entscheiden, welche Leistungen am wichtigsten sind.'] },
-                { h: '2. Behandlungskosten und Rücktransport', p: ['Das ist die wichtigste Leistung. Prüfen Sie den Höchstbetrag für Behandlungskosten im Ausland und ob Rücktransport oder Krankentransport enthalten ist. Für die USA, Kanada oder Fernreisen wählen Sie hohe Höchstbeträge. Für ein Schengen-Visum muss die Police mindestens 30.000 € abdecken.'] },
-                { h: '3. Die Selbstbeteiligung jeder Leistung', p: ['Die Selbstbeteiligung ist der Betrag, den Sie in jedem Schadenfall selbst zahlen. Sie kann bei Behandlungskosten, Gepäck und Stornierung unterschiedlich sein. Vergleichen Sie sie so sorgfältig wie den Preis: Eine günstigere Police mit hoher Selbstbeteiligung kann Sie mehr kosten. Siehe [unseren Ratgeber zur Selbstbeteiligung](guide:excess).'] },
-                { h: '4. Stornierung: versicherte Gründe und Höchstbeträge', p: ['Die Stornoleistung zahlt nur bei den in der Police genannten Gründen (zum Beispiel einer schweren Erkrankung). Prüfen Sie die Liste, den Höchstbetrag und ob die Erkrankung von Partner oder Angehörigen abgedeckt ist und wie die Police diese definiert. Mehr unter [Stornierung und Verspätungen](guide:cancellation).'] },
-                { h: '5. Wer versichert ist', p: ['Wenn Sie als Paar oder mit Freunden reisen, prüfen Sie, wie die Police „Partner“, „Familie“ und „Mitreisende“ definiert. Manche verlangen eine Ehe oder eine gemeinsame Adresse. Siehe [Paare und Wahlfamilie](guide:couples).'] },
-                { h: '6. Ausschlüsse', list: ['Vorerkrankungen und ob sie angegeben werden müssen.', 'Sport und Aktivitäten (Roller, Tauchen, Skifahren).', 'Vorfälle im Zusammenhang mit Alkohol oder Drogen.', 'Reisen in Länder mit offizieller Reisewarnung.', 'Unbeaufsichtigt gelassene Wertsachen.'] },
-                { h: '7. Notruf und Schadenmeldung', p: ['Prüfen Sie, ob es eine Notrufzentrale rund um die Uhr gibt, in welchen Sprachen, und wie Schäden gemeldet werden. Bewahren Sie Belege und Anzeigen auf: Fast jede Schadenmeldung braucht sie.'] },
-                { h: 'Kurz-Checkliste', list: ['Höchstbetrag für Behandlungskosten passend zum Reiseziel', 'Rücktransport enthalten', 'Selbstbeteiligung jeder Leistung bekannt', 'Stornogründe und Höchstbetrag', 'Definition von Partner und Familie', 'Wichtigste Ausschlüsse gelesen', '24-Stunden-Notrufnummer gespeichert'] }
-            ]
-        },
-        excess: {
-            title: 'Die Selbstbeteiligung erklärt: was Sie selbst zahlen',
-            metaTitle: 'Selbstbeteiligung bei der Reiseversicherung erklärt | PrideFly',
-            description: 'Was die Selbstbeteiligung in der Reiseversicherung ist, wie sie bei Behandlungskosten, Gepäck und Stornierung funktioniert und warum Sie sie vor dem Abschluss immer prüfen sollten.',
-            intro: 'Die Selbstbeteiligung ist der Teil eines Schadens, den Sie selbst zahlen, bevor der Versicherer den Rest übernimmt. Sie ist eine der wichtigsten Zahlen einer Police und eine der am leichtesten übersehenen. Bei PrideFly ist sie immer enthalten.',
-            blocks: [
-                { h: 'So funktioniert es', p: ['Hat Ihre Police beim Gepäck 100 € Selbstbeteiligung und Sie melden 400 € für eine gestohlene Tasche, zahlt der Versicherer 300 € und Sie tragen 100 €. Diese Zahlen sind nur ein Beispiel: Jede Police legt ihre eigenen fest.'] },
-                { h: 'Sie kann je nach Leistung anders sein', p: ['Dieselbe Police kann bei Behandlungskosten keine Selbstbeteiligung haben, beim Gepäck einen festen Betrag und bei der Stornierung einen Prozentsatz. Lesen Sie die Leistungstabelle Zeile für Zeile.'] },
-                { h: 'Pro Schaden, pro Person oder pro Reise', p: ['Prüfen Sie, ob die Selbstbeteiligung pro Schaden, pro Person oder pro Reise gilt. Meldet ein Paar zwei Gepäckstücke, kann eine Selbstbeteiligung pro Person zweimal anfallen.'] },
-                { h: 'Niedriger Preis, höhere Selbstbeteiligung', p: ['Günstigere Policen haben oft eine höhere Selbstbeteiligung. Manche Versicherer bieten an, sie gegen Aufpreis zu senken oder zu streichen. Vergleichen Sie die Gesamtkosten: Preis plus die Selbstbeteiligung, die Sie realistischerweise zahlen könnten.'] },
-                { h: 'Unsere Regel', p: ['In unseren Ratgebern wird die Selbstbeteiligung immer genannt und bleibt immer sichtbar. Wenn Sie Angebote im HelloSafe-Vergleich vergleichen, suchen Sie die Selbstbeteiligung jeder Leistung und prüfen Sie sie vor dem Abschluss in den Vertragsunterlagen, auch wenn die Information in einer anderen Sprache ist.'] }
-            ]
-        },
+        compare: compareDe,
+        excess: excessDe,
         safety: {
             title: 'Sicher reisen in Länder, in denen LGBTQ+ sein strafbar ist',
             metaTitle: 'LGBTQ+ Reisesicherheit in Risikoländern | PrideFly',
@@ -359,7 +336,7 @@ const de: Content = {
         },
         visas: {
             title: 'Visa und Einreisebestimmungen: was die Reiseversicherung damit zu tun hat',
-            metaTitle: 'Visa, ETIAS, ESTA, britische ETA und Reiseversicherung | PrideFly',
+            metaTitle: 'Visa, ETIAS, ESTA, britische ETA und Reiseversicherung für LGBTQ+ Reisende | PrideFly',
             description: 'Versicherungspflicht beim Schengen-Visum, die EU-Einreisesysteme (EES und ETIAS), das US-ESTA, die britische ETA und weitere Reisegenehmigungen, erklärt für LGBTQ+ Reisende.',
             intro: 'Immer mehr Länder verlangen vor der Reise eine Online-Genehmigung, und manche einen Nachweis über eine Reiseversicherung. Kümmern Sie sich lange vor der Abreise darum: Ein fehlendes Dokument ist selten versichert.',
             blocks: [
@@ -372,34 +349,9 @@ const de: Content = {
                 { h: 'HIV und Einreisebestimmungen', p: ['Einige wenige Länder haben noch HIV-bezogene Einreise- oder Aufenthaltsbeschränkungen, meist für lange Aufenthalte. Wenn Sie das betrifft, prüfen Sie vor dem Visumantrag offizielle Quellen oder Organisationen, die diese Regeln verfolgen.'] }
             ]
         },
-        cancellation: {
-            title: 'Reisestornierung, Verspätungen und verpasste Anschlüsse',
-            metaTitle: 'Reiserücktritt und Flugverspätung: Leistungen erklärt | PrideFly',
-            description: 'Was die Reiserücktrittsversicherung abdeckt, der Unterschied zwischen Versicherung und EU-Fluggastrechten und was Sie bei Pride-Reisen und Events prüfen sollten.',
-            intro: 'Die Stornoleistung erstattet im Voraus bezahlte Kosten, die Sie verlieren, wenn Sie aus einem in der Police genannten Grund nicht reisen können. Die Verspätungsleistung hilft bei Zusatzkosten, wenn Ihre Reise gestört wird. Keine deckt alles ab, daher lohnt es sich, die Grenzen zu kennen.',
-            blocks: [
-                { h: 'Was die Stornierung meist abdeckt', p: ['Policen nennen die versicherten Gründe, etwa schwere Erkrankung, Unfall oder Tod der versicherten Person oder eines nahen Angehörigen oder bestimmte schwere Ereignisse zu Hause. Eine Meinungsänderung gehört nicht dazu. Lesen Sie die Liste und wie „naher Angehöriger“ definiert ist.'] },
-                { h: 'Früh abschließen', p: ['Der Stornoschutz beginnt in der Regel mit dem Abschluss der Police. Wenn Sie eine Pride-Reise Monate im Voraus buchen, schützt Sie ein gleichzeitiger Abschluss länger. Manche Versicherer setzen eine Frist nach der Buchung.'] },
-                { h: 'Wenn ein Event abgesagt wird', p: ['Wird ein Festival oder Pride-Event abgesagt oder verschoben, ist das für sich genommen oft kein versicherter Grund, die Reise zu stornieren. Prüfen Sie die Ticketbedingungen und die Liste der versicherten Gründe.'] },
-                { h: 'Flugverspätungen: Versicherung und Ihre Rechte', p: ['Nach EU-Recht (Verordnung 261/2004) haben Fluggäste auf Flügen ab der EU, oder in die EU mit einer EU-Airline, bei langen Verspätungen oder Annullierungen unter Umständen Anspruch auf Betreuung und eine Ausgleichszahlung von 250 € bis 600 €, außer bei außergewöhnlichen Umständen. Diese wird bei der Airline geltend gemacht. Die Reiseversicherung kann je nach Police Zusatzkosten abdecken, etwa eine Hotelnacht oder einen verpassten Anschluss. Die EU diskutiert Änderungen dieser Regeln, prüfen Sie daher die geltende Fassung.'] },
-                { h: 'Verpasste Anschlüsse', p: ['Wenn Sie mit getrennten Tickets reisen, haften die Airlines nicht für einen verpassten Anschluss. Manche Policen decken ihn ab, mit Bedingungen zur Mindestumsteigezeit.'] },
-                { h: 'Checkliste', list: ['Versicherte Gründe und Definition von Angehörigen', 'Höchstbetrag pro Person', 'Selbstbeteiligung bei der Stornierung', 'Verspätung: ab wie vielen Stunden und wie viel', 'Verpasster Anschluss bei getrennten Tickets'] }
-            ]
-        },
+        cancellation: cancellationDe,
         medical: medicalDe,
-        baggage: {
-            title: 'Gepäckversicherung: verlorenes, verspätetes und gestohlenes Gepäck',
-            metaTitle: 'Gepäckversicherung bei Reisen erklärt | PrideFly',
-            description: 'Was die Gepäckversicherung bei Verlust, Verspätung oder Diebstahl zahlt, Höchstbeträge pro Gegenstand, die Selbstbeteiligung und was am Flughafen zu tun ist.',
-            intro: 'Die Gepäckversicherung hilft, wenn Ihr Gepäck verloren geht, beschädigt wird, verspätet ankommt oder gestohlen wird. Die Höchstbeträge sind oft niedriger als gedacht: Prüfen Sie sie, bevor Sie teure Outfits oder Elektronik einer Police anvertrauen.',
-            blocks: [
-                { h: 'Verspätetes Gepäck', p: ['Kommt Ihr Koffer verspätet, zahlen manche Policen nach einer Mindestwartezeit notwendige Einkäufe. Bewahren Sie die Belege und den am Flughafen erstellten Schadensbericht der Airline (PIR) auf.'] },
-                { h: 'Verlorenes oder beschädigtes Gepäck', p: ['Zuerst haftet nach internationalen Regeln die Airline. Die Reiseversicherung kann den Rest übernehmen, bis zu ihrem Höchstbetrag und nach Abzug der Selbstbeteiligung. Melden Sie das Problem am Flughafen, bevor Sie die Gepäckausgabe verlassen.'] },
-                { h: 'Diebstahl', p: ['Bei Diebstahl verlangen Versicherer meist eine Polizeianzeige innerhalb einer bestimmten Frist. Unbeaufsichtigte Gegenstände, etwa am Strand oder im Auto, sind oft ausgeschlossen.'] },
-                { h: 'Höchstbeträge pro Gegenstand und Wertsachen', p: ['Die meisten Policen haben einen Höchstbetrag pro Gegenstand und einen niedrigeren für Wertsachen wie Handys, Kameras und Schmuck. Für Festival-Outfits oder teure Ausrüstung prüfen Sie, ob eine eigene Versicherung sinnvoller ist.'] },
-                { h: 'Checkliste', list: ['Gesamthöchstbetrag für Gepäck', 'Höchstbeträge pro Gegenstand und für Wertsachen', 'Selbstbeteiligung beim Gepäck', 'Verspätung: ab wie vielen Stunden', 'Frist für die Polizeianzeige bei Diebstahl'] }
-            ]
-        },
+        baggage: baggageDe,
         couples: {
             title: 'Paare, Wahlfamilie und Dokumente',
             metaTitle: 'Reiseversicherung für LGBTQ+ Paare und Wahlfamilie | PrideFly',
