@@ -1,4 +1,8 @@
 import type { Content } from './types';
+import comparePt from './guides/compare-pt';
+import excessPt from './guides/excess-pt';
+import cancellationPt from './guides/cancellation-pt';
+import baggagePt from './guides/baggage-pt';
 import medicalPt from './guides/medical-pt';
 import pridePt from './guides/pride-pt';
 import schengenPt from './guides/schengen-pt';
@@ -50,8 +54,8 @@ const pt: Content = {
     destIndex: {
         metaTitle: 'Destinos LGBTQ+ friendly e dicas de seguro de viagem | PrideFly',
         description: 'Lisboa, Madrid, Berlim, Amesterdão, Nova Iorque, Mykonos, Rio, Banguecoque e mais: contexto LGBTQ+, datas Pride, regras de entrada e dicas de seguro de viagem para cada destino.',
-        h1: 'Destinos LGBTQ+ friendly',
-        lead: 'Cada guia de destino aborda o contexto LGBTQ+ local, a melhor altura para ir, as regras de entrada e os pontos do seguro de viagem que vale a pena verificar antes de reservar.',
+        h1: 'Destinos LGBTQ+ friendly e seguro de viagem',
+        lead: 'Cada guia de destino aborda o contexto LGBTQ+ local, a melhor altura para ir, as regras de entrada e os pontos do seguro de viagem que vale a pena verificar antes de reservar: custos de saúde e o CESD, datas do Pride, furtos e medicação. Compare coberturas para a sua viagem quando souber o que conta.',
         capitalsTitle: 'Capitais',
         cautionTitle: 'Vai para um destino menos acolhedor?',
         cautionText: 'Alguns países ainda criminalizam as relações entre pessoas do mesmo sexo ou restringem a expressão LGBTQ+. Leia o nosso guia de segurança antes de partir.'
@@ -70,9 +74,9 @@ const pt: Content = {
         lead: 'Tudo o que vale a pena saber antes de comprar um seguro de viagem e antes de voar, em linguagem simples.'
     },
     compare: {
-        metaTitle: 'Comparar seguros de viagem | PrideFly',
+        metaTitle: 'Comparar seguros de viagem para viajantes LGBTQ+ | PrideFly',
         description: 'Compare seguros de viagem com o comparador da HelloSafe, o mediador de seguros: ofertas e preços em tempo real. Verifique sempre as coberturas, as exclusões e a franquia.',
-        h1: 'Comparar seguros de viagem', lead: 'Indique os dados da sua viagem e compare ofertas de seguro de viagem lado a lado, com preços em tempo real.',
+        h1: 'Comparar seguros de viagem para viagens LGBTQ+', lead: 'Indique os dados da sua viagem e compare ofertas de seguro de viagem lado a lado, com preços em tempo real. Depois confirme como cada apólice trata parceiros e família escolhida, doenças preexistentes como o VIH e a franquia.',
         badge: 'Comparador HelloSafe',
         partner: 'O comparador e os seguros são da **HelloSafe** (HELLO SAFE SAS, ORIAS n.º 21008038), o mediador de seguros. A comparação, a contratação e o pagamento são feitos na plataforma da HelloSafe, e a HelloSafe e as seguradoras respondem pelos produtos. A PrideFly é uma plataforma de marketing e publicidade sobre seguros de viagem. Saiba mais nos [termos e condições](page:terms) e na [política de privacidade](page:privacy).',
         credit: 'Comparador de seguros de viagem fornecido pela {0}',
@@ -91,7 +95,7 @@ const pt: Content = {
         meanwhile: 'Leia o nosso guia passo a passo para comparar seguros de viagem e a nossa explicação da franquia. Servem para qualquer seguradora.'
     },
     about: {
-        title: 'Sobre a PrideFly', metaTitle: 'Sobre a PrideFly', description: 'Quem está por trás da PrideFly e como funciona o site.',
+        title: 'Sobre a PrideFly', metaTitle: 'Sobre a PrideFly: seguro de viagem para viajantes LGBTQ+', description: 'Quem está por trás da PrideFly, o site de informação sobre seguros de viagem para viajantes LGBTQ+, e como funciona.',
         blocks: [
             { h: 'Porque existe a PrideFly', p: ['Os viajantes LGBTQ+ fazem perguntas a que os sites de seguros genéricos raramente respondem: o meu parceiro fica coberto se não formos casados? O que acontece se precisar de ajuda num país onde a minha relação não é reconhecida? Posso viajar com a minha medicação? A PrideFly reúne essas respostas e ajuda a comparar seguros de viagem a pensar nelas.'] },
             { h: 'O que somos', p: ['A PrideFly é uma plataforma de marketing e publicidade sobre seguros de viagem. Os seguros e a plataforma de comparação são da HelloSafe (HELLO SAFE SAS, ORIAS n.º 21008038), o mediador de seguros: qualquer apólice é contratada através da HelloSafe, nas condições desta e da seguradora, e a HelloSafe e as seguradoras respondem pelos produtos apresentados.', 'A PrideFly é remunerada pela HelloSafe com uma comissão quando compra um seguro a partir do site. O preço que paga é o mesmo da plataforma da HelloSafe.'] },
@@ -316,35 +320,8 @@ const pt: Content = {
         }
     },
     guides: {
-        compare: {
-            title: 'Como comparar seguros de viagem, passo a passo',
-            metaTitle: 'Como comparar seguros de viagem (lista para viajantes LGBTQ+) | PrideFly',
-            description: 'Uma lista prática para comparar seguros de viagem: limites médicos, repatriamento, cancelamento, franquia, exclusões e quem conta como parceiro ou família.',
-            intro: 'Comparar seguros de viagem só pelo preço é o erro mais comum. Duas apólices podem custar o mesmo e deixá-lo com contas muito diferentes quando algo corre mal. Use esta lista com qualquer seguradora.',
-            blocks: [
-                { h: '1. Comece pela viagem, não pelo preço', p: ['Anote para onde vai, por quanto tempo, quem viaja consigo e quanto paga antecipadamente (voos, alojamento, eventos). Estas quatro respostas decidem que coberturas importam mais.'] },
-                { h: '2. Despesas médicas e repatriamento', p: ['É a cobertura mais importante. Verifique o limite de despesas médicas no estrangeiro e se o repatriamento ou transporte médico está incluído. Para os Estados Unidos, o Canadá ou destinos de longo curso, escolha limites elevados. Para pedidos de visto Schengen, a apólice tem de cobrir pelo menos 30 000 €.'] },
-                { h: '3. A franquia de cada cobertura', p: ['A franquia é o que paga do seu bolso em cada sinistro. Pode ser diferente nas despesas médicas, na bagagem e no cancelamento. Compare-a com o mesmo cuidado que o preço: uma apólice mais barata com uma franquia alta pode sair-lhe mais cara. Veja [o nosso guia da franquia](guide:excess).'] },
-                { h: '4. Cancelamento: motivos cobertos e limites', p: ['O cancelamento só paga pelos motivos previstos na apólice (por exemplo, uma doença grave). Verifique a lista, o valor máximo e se cobre a doença de um parceiro ou familiar, e como a apólice os define. Mais em [cancelamentos e atrasos](guide:cancellation).'] },
-                { h: '5. Quem está coberto', p: ['Se viajar em casal ou com amigos, veja como a apólice define "parceiro", "família" e "acompanhante de viagem". Algumas exigem casamento ou morada comum. Veja [casais e família escolhida](guide:couples).'] },
-                { h: '6. Exclusões', list: ['Doenças preexistentes e se têm de ser declaradas.', 'Desportos e atividades (scooters, mergulho, esqui).', 'Incidentes relacionados com álcool ou drogas.', 'Viagens para países com recomendação oficial para não viajar.', 'Objetos de valor deixados sem vigilância.'] },
-                { h: '7. Assistência e sinistros', p: ['Confirme que existe uma linha de assistência 24 horas, em que línguas, e como se participa um sinistro. Guarde recibos e participações: quase todos os sinistros os exigem.'] },
-                { h: 'Lista rápida', list: ['Limite médico adequado ao destino', 'Repatriamento incluído', 'Franquia conhecida em cada cobertura', 'Motivos e limite de cancelamento', 'Definição de parceiro e família', 'Principais exclusões lidas', 'Número de assistência 24 horas guardado'] }
-            ]
-        },
-        excess: {
-            title: 'A franquia explicada: o que paga do seu bolso',
-            metaTitle: 'Franquia no seguro de viagem explicada | PrideFly',
-            description: 'O que é a franquia no seguro de viagem, como funciona nas despesas médicas, na bagagem e no cancelamento, e porque deve verificá-la sempre antes de comprar.',
-            intro: 'A franquia é a parte de um sinistro que paga do seu bolso antes de a seguradora pagar o resto. É um dos números mais importantes de uma apólice e um dos mais fáceis de passar despercebido. Na PrideFly está sempre incluída.',
-            blocks: [
-                { h: 'Como funciona', p: ['Se a sua apólice tiver uma franquia de 100 € na bagagem e participar 400 € por uma mala furtada, a seguradora paga 300 € e os restantes 100 € ficam a seu cargo. Estes números são apenas um exemplo: cada apólice define os seus.'] },
-                { h: 'Pode mudar de cobertura para cobertura', p: ['A mesma apólice pode não ter franquia nas despesas médicas, ter uma franquia fixa na bagagem e uma percentagem no cancelamento. Leia a tabela de garantias linha a linha.'] },
-                { h: 'Por sinistro, por pessoa ou por viagem', p: ['Verifique se a franquia se aplica por sinistro, por pessoa ou por viagem. Para um casal que participa duas malas, uma franquia por pessoa pode ser paga duas vezes.'] },
-                { h: 'Preço mais baixo, franquia mais alta', p: ['As apólices mais baratas têm muitas vezes uma franquia mais alta. Algumas seguradoras deixam pagar mais para a reduzir ou eliminar. Compare o custo total: o preço mais a franquia que poderia realisticamente pagar.'] },
-                { h: 'A nossa regra', p: ['Nos nossos guias, a franquia é sempre mencionada e sempre visível. Ao comparar ofertas no comparador da HelloSafe, procure a franquia de cada cobertura e confirme-a nos documentos da apólice antes de comprar, mesmo quando a informação está noutra língua.'] }
-            ]
-        },
+        compare: comparePt,
+        excess: excessPt,
         safety: {
             title: 'Viajar em segurança para países onde ser LGBTQ+ é crime',
             metaTitle: 'Segurança LGBTQ+ em viagem para países de risco | PrideFly',
@@ -360,7 +337,7 @@ const pt: Content = {
         },
         visas: {
             title: 'Vistos e regras de entrada: o que o seguro de viagem tem a ver com isso',
-            metaTitle: 'Vistos, ETIAS, ESTA, ETA do Reino Unido e seguro de viagem | PrideFly',
+            metaTitle: 'Vistos, ETIAS, ESTA, ETA do Reino Unido e seguro de viagem para viajantes LGBTQ+ | PrideFly',
             description: 'O seguro exigido para o visto Schengen, os sistemas de entrada da UE (EES e ETIAS), o ESTA dos EUA, a ETA do Reino Unido e outras autorizações de viagem explicados para viajantes LGBTQ+.',
             intro: 'Cada vez mais países pedem uma autorização online antes da viagem, e alguns exigem comprovativo de seguro de viagem. Trate disto bem antes da partida: a falta de um documento raramente está coberta pelo seguro.',
             blocks: [
@@ -373,34 +350,9 @@ const pt: Content = {
                 { h: 'VIH e regras de entrada', p: ['Um pequeno número de países ainda tem restrições de entrada ou de residência relacionadas com o VIH, normalmente para estadias longas. Se isto o preocupa, consulte fontes oficiais ou organizações que acompanham estas regras antes de pedir o visto.'] }
             ]
         },
-        cancellation: {
-            title: 'Cancelamento da viagem, atrasos e ligações perdidas',
-            metaTitle: 'Cobertura de cancelamento e atraso de voo explicada | PrideFly',
-            description: 'O que cobre o seguro de cancelamento, a diferença entre o seguro e os direitos dos passageiros na UE, e o que verificar em viagens e eventos Pride.',
-            intro: 'A cobertura de cancelamento reembolsa custos pagos antecipadamente que perde se não puder viajar por um motivo previsto na apólice. A cobertura de atraso ajuda com custos extra quando a viagem é perturbada. Nenhuma cobre tudo, por isso vale a pena saber onde estão os limites.',
-            blocks: [
-                { h: 'O que o cancelamento costuma cobrir', p: ['As apólices enumeram os motivos cobertos, como doença grave, acidente ou morte da pessoa segura ou de um familiar próximo, ou certos acontecimentos graves em casa. Mudar de ideias não é um deles. Leia a lista e como é definido "familiar próximo".'] },
-                { h: 'Compre cedo', p: ['A cobertura de cancelamento começa normalmente quando compra a apólice. Se reservar uma viagem Pride com meses de antecedência, comprar o seguro na mesma altura protege-o durante mais tempo. Algumas seguradoras fixam um prazo após a reserva.'] },
-                { h: 'Se um evento for cancelado', p: ['Se um festival ou evento Pride for cancelado ou mudar de data, isso muitas vezes não é, por si só, um motivo coberto para cancelar a viagem. Verifique as condições do bilhete e a lista de motivos cobertos.'] },
-                { h: 'Atrasos de voos: o seguro e os seus direitos', p: ['Segundo as regras da UE (Regulamento 261/2004), os passageiros de voos que partem da UE, ou que chegam à UE numa companhia europeia, podem ter direito a assistência e a uma indemnização de 250 € a 600 € em atrasos longos ou cancelamentos, salvo circunstâncias extraordinárias. Isso é pedido à companhia aérea. O seguro de viagem pode acrescentar cobertura para custos extra, como uma noite de hotel ou uma ligação perdida, conforme a apólice. A UE está a discutir alterações a estas regras, por isso confirme a versão em vigor.'] },
-                { h: 'Ligações perdidas', p: ['Se viajar com bilhetes separados, as companhias aéreas não são responsáveis por uma ligação perdida. Algumas apólices cobrem-na, com condições sobre o tempo mínimo de escala.'] },
-                { h: 'Lista de verificação', list: ['Motivos cobertos e definição de familiares', 'Valor máximo por pessoa', 'Franquia no cancelamento', 'Atraso: a partir de quantas horas e quanto paga', 'Ligação perdida com bilhetes separados'] }
-            ]
-        },
+        cancellation: cancellationPt,
         medical: medicalPt,
-        baggage: {
-            title: 'Cobertura de bagagem: malas perdidas, atrasadas ou furtadas',
-            metaTitle: 'Cobertura de bagagem no seguro de viagem explicada | PrideFly',
-            description: 'O que paga a cobertura de bagagem em caso de perda, atraso ou furto, os limites por objeto, a franquia e o que fazer no aeroporto.',
-            intro: 'A cobertura de bagagem ajuda quando a mala se perde, se danifica, chega atrasada ou é furtada. Os limites são muitas vezes mais baixos do que se pensa, por isso verifique-os antes de confiar numa apólice para roupa cara ou eletrónica.',
-            blocks: [
-                { h: 'Bagagem atrasada', p: ['Se a mala chegar atrasada, algumas apólices pagam compras essenciais a partir de um atraso mínimo. Guarde os recibos e o relatório da companhia aérea (PIR) emitido no aeroporto.'] },
-                { h: 'Bagagem perdida ou danificada', p: ['A companhia aérea é a primeira responsável, segundo as regras internacionais. O seguro de viagem pode cobrir o resto, até ao seu limite e depois da franquia. Participe o problema no aeroporto antes de sair da zona de recolha de bagagem.'] },
-                { h: 'Furto', p: ['Em caso de furto, as seguradoras exigem normalmente uma participação à polícia num prazo definido. Os objetos deixados sem vigilância, por exemplo na praia ou no carro, são muitas vezes excluídos.'] },
-                { h: 'Limites por objeto e objetos de valor', p: ['A maioria das apólices tem um limite por objeto e um limite mais baixo para objetos de valor, como telemóveis, máquinas fotográficas e joias. Para roupa de festival ou equipamento caro, veja se compensa uma cobertura à parte.'] },
-                { h: 'Lista de verificação', list: ['Limite total de bagagem', 'Limites por objeto e para objetos de valor', 'Franquia na bagagem', 'Atraso: a partir de quantas horas', 'Prazo para participar um furto à polícia'] }
-            ]
-        },
+        baggage: baggagePt,
         couples: {
             title: 'Casais, família escolhida e documentos',
             metaTitle: 'Seguro de viagem para casais LGBTQ+ e família escolhida | PrideFly',

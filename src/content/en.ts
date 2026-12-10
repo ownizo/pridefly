@@ -1,4 +1,8 @@
 import type { Content } from './types';
+import compareEn from './guides/compare-en';
+import excessEn from './guides/excess-en';
+import cancellationEn from './guides/cancellation-en';
+import baggageEn from './guides/baggage-en';
 import medicalEn from './guides/medical-en';
 import couplesEn from './guides/couples-en';
 import prideEn from './guides/pride-en';
@@ -50,8 +54,8 @@ const en: Content = {
     destIndex: {
         metaTitle: 'LGBTQ+ friendly destinations and travel insurance tips | PrideFly',
         description: 'Lisbon, Madrid, Berlin, Amsterdam, New York, Mykonos, Rio, Bangkok and more: LGBTQ+ context, Pride dates, entry rules and travel insurance tips for each destination.',
-        h1: 'LGBTQ+ friendly destinations',
-        lead: 'Each destination guide covers the local LGBTQ+ context, the best time to go, entry rules and the travel insurance points worth checking before you book.',
+        h1: 'LGBTQ+ friendly destinations and travel insurance',
+        lead: 'Each destination guide covers the local LGBTQ+ context, the best time to go, entry rules and the travel insurance points worth checking before you book: healthcare costs and the EHIC, Pride dates, theft and medication. Compare cover for your trip once you know what matters.',
         capitalsTitle: 'Capitals',
         cautionTitle: 'Travelling somewhere less welcoming?',
         cautionText: 'Some countries still criminalise same-sex relationships or restrict LGBTQ+ expression. Read our safety guide before you go.'
@@ -70,9 +74,9 @@ const en: Content = {
         lead: 'Everything worth knowing before you buy travel insurance and before you fly, in plain language.'
     },
     compare: {
-        metaTitle: 'Compare travel insurance | PrideFly',
+        metaTitle: 'Compare travel insurance for LGBTQ+ travellers | PrideFly',
         description: 'Compare travel insurance with the comparator of HelloSafe, the insurance intermediary: offers and prices in real time. Always check the cover, the exclusions and the excess.',
-        h1: 'Compare travel insurance', lead: 'Enter your trip details and compare travel insurance offers side by side, with prices in real time.',
+        h1: 'Compare travel insurance for LGBTQ+ trips', lead: 'Enter your trip details and compare travel insurance offers side by side, with prices in real time. Then check how each policy treats partners and chosen family, pre-existing conditions such as HIV, and the excess.',
         badge: 'HelloSafe comparator',
         partner: 'The comparator and the insurance come from **HelloSafe** (HELLO SAFE SAS, ORIAS number 21008038), the insurance intermediary. Comparison, purchase and payment take place on the HelloSafe platform, and HelloSafe and the insurers are responsible for the products. PrideFly is a marketing and advertising platform about travel insurance. Find out more in our [terms and conditions](page:terms) and [privacy policy](page:privacy).',
         credit: 'Travel insurance comparison provided by {0}',
@@ -91,7 +95,7 @@ const en: Content = {
         meanwhile: 'Read our step-by-step guide to comparing travel insurance and our explanation of the excess. They work with any insurer.'
     },
     about: {
-        title: 'About PrideFly', metaTitle: 'About PrideFly', description: 'Who is behind PrideFly and how the site works.',
+        title: 'About PrideFly', metaTitle: 'About PrideFly: travel insurance for LGBTQ+ travellers', description: 'Who is behind PrideFly, the travel insurance information site for LGBTQ+ travellers, and how the site works.',
         blocks: [
             { h: 'Why PrideFly exists', p: ['LGBTQ+ travellers ask questions that generic insurance sites rarely answer: will my partner be covered if we are not married? What happens if I need help in a country where my relationship is not recognised? Can I travel with my medication? PrideFly brings those answers together and helps you compare travel insurance with them in mind.'] },
             { h: 'What we are', p: ['PrideFly is a marketing and advertising platform about travel insurance. The insurance and the comparison platform come from HelloSafe (HELLO SAFE SAS, ORIAS number 21008038), the insurance intermediary: any policy is bought through HelloSafe, under its terms and those of the insurer, and HelloSafe and the insurers are responsible for the products shown.', 'PrideFly is paid a commission by HelloSafe when you buy insurance from the site. The price you pay is the same as on the HelloSafe platform.'] },
@@ -316,35 +320,8 @@ const en: Content = {
         }
     },
     guides: {
-        compare: {
-            title: 'How to compare travel insurance, step by step',
-            metaTitle: 'How to compare travel insurance (LGBTQ+ checklist) | PrideFly',
-            description: 'A practical checklist to compare travel insurance: medical limits, repatriation, cancellation, the excess, exclusions and who counts as a partner or family.',
-            intro: 'Comparing travel insurance only by price is the most common mistake. Two policies can cost the same and leave you with very different bills when something goes wrong. Use this checklist with any insurer.',
-            blocks: [
-                { h: '1. Start with the trip, not the price', p: ['Write down where you are going, for how long, who travels with you and how much you prepay (flights, accommodation, events). These four answers decide which cover matters most.'] },
-                { h: '2. Medical expenses and repatriation', p: ['This is the most important cover. Check the limit for medical expenses abroad and that medical repatriation or transport is included. For the United States, Canada or long-haul destinations, choose high limits. For Schengen visa applications, the policy must cover at least €30,000.'] },
-                { h: '3. The excess on each cover', p: ['The excess is what you pay yourself in each claim. It can be different for medical expenses, baggage and cancellation. Compare it as carefully as the price: a cheaper policy with a high excess may cost you more. See [our excess guide](guide:excess).'] },
-                { h: '4. Cancellation: covered reasons and limits', p: ['Cancellation pays only for the reasons listed in the policy (for example a serious illness). Check the list, the maximum amount and whether it covers the illness of a partner or relative, and how the policy defines them. More in [cancellations and delays](guide:cancellation).'] },
-                { h: '5. Who is covered', p: ['If you travel as a couple or with friends, check how the policy defines "partner", "family" and "travel companion". Some require you to be married or to live at the same address. See [couples and chosen family](guide:couples).'] },
-                { h: '6. Exclusions', list: ['Pre-existing medical conditions and whether they must be declared.', 'Sports and activities (scooters, diving, skiing).', 'Alcohol- or drug-related incidents.', 'Travel to countries with official advice against travel.', 'Valuables left unattended.'] },
-                { h: '7. Assistance and claims', p: ['Check that there is a 24-hour assistance line, in which languages, and how claims are made. Keep receipts and reports: almost all claims need them.'] },
-                { h: 'Quick checklist', list: ['Medical limit suited to the destination', 'Repatriation included', 'Excess known for each cover', 'Cancellation reasons and limit', 'Definition of partner and family', 'Main exclusions read', '24-hour assistance number saved'] }
-            ]
-        },
-        excess: {
-            title: 'The excess explained: what you pay yourself',
-            metaTitle: 'Travel insurance excess explained | PrideFly',
-            description: 'What the excess (deductible) is in travel insurance, how it works for medical expenses, baggage and cancellation, and why you should always check it before buying.',
-            intro: 'The excess, also called deductible, is the part of a claim you pay yourself before the insurer pays the rest. It is one of the most important numbers in a policy, and one of the easiest to miss. At PrideFly it is always included.',
-            blocks: [
-                { h: 'How it works', p: ['If your policy has a €100 excess on baggage and you claim €400 for a stolen bag, the insurer pays €300 and you pay €100. These numbers are only an example: each policy sets its own.'] },
-                { h: 'It can change from cover to cover', p: ['The same policy can have no excess on medical expenses, a fixed excess on baggage and a percentage on cancellation. Read the table of benefits line by line.'] },
-                { h: 'Per claim, per person or per trip', p: ['Check whether the excess applies per claim, per person or per trip. For a couple claiming for two bags, a per-person excess may be paid twice.'] },
-                { h: 'Lower price, higher excess', p: ['Cheaper policies often have a higher excess. Some insurers let you pay more to reduce or remove it. Compare the total cost: price plus the excess you could realistically pay.'] },
-                { h: 'Our rule', p: ['In our guides the excess is always mentioned and always visible. When you compare offers in the HelloSafe comparator, look for the excess on each cover and check it in the policy documents before you buy, even when the information is in another language.'] }
-            ]
-        },
+        compare: compareEn,
+        excess: excessEn,
         safety: {
             title: 'Travelling safely to countries where being LGBTQ+ is criminalised',
             metaTitle: 'LGBTQ+ travel safety in high-risk countries | PrideFly',
@@ -360,7 +337,7 @@ const en: Content = {
         },
         visas: {
             title: 'Visas and entry rules: what travel insurance has to do with it',
-            metaTitle: 'Visas, ETIAS, ESTA, UK ETA and travel insurance | PrideFly',
+            metaTitle: 'Visas, ETIAS, ESTA, UK ETA and travel insurance for LGBTQ+ travellers | PrideFly',
             description: 'Schengen visa insurance requirements, the EU entry systems (EES and ETIAS), US ESTA, UK ETA and other travel authorisations explained for LGBTQ+ travellers.',
             intro: 'More and more countries ask for an online authorisation before you travel, and some require proof of travel insurance. Get these right well before departure: a missing document is rarely covered by insurance.',
             blocks: [
@@ -373,34 +350,9 @@ const en: Content = {
                 { h: 'HIV and entry rules', p: ['A small number of countries still have HIV-related entry or residence restrictions, usually for long stays. If this concerns you, check official sources or organisations that track these rules before applying for a visa.'] }
             ]
         },
-        cancellation: {
-            title: 'Trip cancellation, delays and missed connections',
-            metaTitle: 'Trip cancellation and flight delay cover explained | PrideFly',
-            description: 'What trip cancellation insurance covers, the difference between insurance and EU passenger rights, and what to check for Pride trips and events.',
-            intro: 'Cancellation cover reimburses prepaid costs you lose if you cannot travel for a reason listed in the policy. Delay cover helps with extra costs when your journey is disrupted. Neither covers everything, so it is worth knowing where the limits are.',
-            blocks: [
-                { h: 'What cancellation usually covers', p: ['Policies list the reasons that are covered, such as serious illness, accident or death of the insured person or a close relative, or certain serious events at home. Changing your mind is not one of them. Read the list and how "close relative" is defined.'] },
-                { h: 'Buy early', p: ['Cancellation cover usually starts when you buy the policy. If you book a Pride trip months ahead, buying insurance at the same time protects you for longer. Some insurers set a deadline after booking.'] },
-                { h: 'If an event is cancelled', p: ['If a festival or Pride event is cancelled or moved, that is often not, by itself, a covered reason to cancel your trip. Check the ticket conditions and the list of covered reasons.'] },
-                { h: 'Flight delays: insurance and your rights', p: ['Under EU rules (Regulation 261/2004), passengers on flights departing from the EU, or arriving in it on an EU airline, may be entitled to assistance and compensation of €250 to €600 for long delays or cancellations, unless there are extraordinary circumstances. That is claimed from the airline. Travel insurance can add cover for extra costs, such as a hotel night or a missed connection, according to the policy. The EU is discussing changes to these rules, so check the current version.'] },
-                { h: 'Missed connections', p: ['If you travel on separate tickets, airlines are not responsible for a missed connection. Some policies cover it, with conditions on minimum connection time.'] },
-                { h: 'Checklist', list: ['Covered reasons and definition of relatives', 'Maximum amount per person', 'Excess on cancellation', 'Delay: from how many hours, and how much', 'Missed connection on separate tickets'] }
-            ]
-        },
+        cancellation: cancellationEn,
         medical: medicalEn,
-        baggage: {
-            title: 'Baggage cover: lost, delayed and stolen luggage',
-            metaTitle: 'Travel insurance baggage cover explained | PrideFly',
-            description: 'What baggage cover pays for lost, delayed or stolen luggage, per-item limits, the excess and what to do at the airport.',
-            intro: 'Baggage cover helps when your luggage is lost, damaged, delayed or stolen. Limits are often lower than people expect, so check them before trusting a policy with expensive outfits or electronics.',
-            blocks: [
-                { h: 'Delayed baggage', p: ['If your bag arrives late, some policies pay for essential purchases after a minimum delay. Keep the receipts and the airline’s report (PIR) issued at the airport.'] },
-                { h: 'Lost or damaged baggage', p: ['The airline is responsible first, under international rules. Travel insurance can cover the rest, up to its limit and after the excess. Report the problem at the airport before leaving the baggage hall.'] },
-                { h: 'Theft', p: ['For theft, insurers usually require a police report within a set time. Items left unattended, for example on the beach or in a car, are often excluded.'] },
-                { h: 'Per-item limits and valuables', p: ['Most policies have a limit per item and a lower limit for valuables such as phones, cameras and jewellery. For festival outfits or expensive equipment, check whether separate cover is better.'] },
-                { h: 'Checklist', list: ['Total baggage limit', 'Per-item and valuables limits', 'Excess on baggage', 'Delay: after how many hours', 'Police report deadline for theft'] }
-            ]
-        },
+        baggage: baggageEn,
         couples: couplesEn,
         pride: prideEn,
         capitals: {
