@@ -1,4 +1,5 @@
 import type { Content } from './types';
+import medicalPt from './guides/medical-pt';
 import legalPages from './legal/pt';
 
 // Português europeu (PT-PT)
@@ -380,20 +381,7 @@ const pt: Content = {
                 { h: 'Lista de verificação', list: ['Motivos cobertos e definição de familiares', 'Valor máximo por pessoa', 'Franquia no cancelamento', 'Atraso: a partir de quantas horas e quanto paga', 'Ligação perdida com bilhetes separados'] }
             ]
         },
-        medical: {
-            title: 'Assistência médica e viajar com medicação',
-            metaTitle: 'Assistência médica em viagem e medicação, incluindo para o VIH | PrideFly',
-            description: 'Como funciona a cobertura médica em viagem, as doenças preexistentes, e o planeamento prático para viajar com medicação, incluindo tratamento para o VIH e PrEP. Informação para planear a viagem; o aconselhamento médico fica com o seu médico.',
-            intro: 'As despesas médicas e o repatriamento são o centro do seguro de viagem. Se toma medicação regular, incluindo tratamento para o VIH ou PrEP, um pouco de planeamento evita problemas na fronteira e no estrangeiro. Este guia trata do planeamento de viagem; para aconselhamento médico, fale com o seu médico sobre a sua saúde.',
-            blocks: [
-                { h: 'Despesas médicas e repatriamento', p: ['Verifique o limite de despesas médicas, se o transporte médico e o repatriamento estão incluídos e se tem de ligar para a linha de assistência antes do tratamento. Nos EUA e noutros destinos caros, os limites elevados fazem diferença.'] },
-                { h: 'CESD e seguro de viagem', p: ['Quem vive na UE deve levar o Cartão Europeu de Seguro de Doença nas viagens pela Europa. Dá acesso aos cuidados públicos nas mesmas condições que os residentes, mas não cobre repatriamento, clínicas privadas nem custos da viagem. O seguro de viagem complementa-o.'] },
-                { h: 'Doenças preexistentes', p: ['Muitas apólices pedem que declare doenças preexistentes, e algumas excluem-nas ou limitam-nas. Responda às perguntas com verdade: uma doença não declarada pode levar à recusa de um sinistro. A informação médica que declara é um dado sensível, protegido por lei.'] },
-                { h: 'Viajar com medicação', list: ['Leve medicação suficiente para toda a viagem e mais alguns dias.', 'Guarde-a na bagagem de mão, na embalagem original.', 'Leve a receita ou uma declaração médica, de preferência em inglês, com o nome genérico de cada medicamento.', 'Confirme as regras do destino: alguns países limitam as quantidades ou proíbem certas substâncias.', 'Se a medicação tiver de estar refrigerada, planeie a viagem.'] },
-                { h: 'Tratamento para o VIH e PrEP', p: ['As pessoas que vivem com VIH podem viajar para a maioria dos países sem restrições, mas alguns ainda têm regras de entrada ou de residência relacionadas com o VIH, normalmente para estadias longas. Em viagens curtas, o essencial é levar medicação suficiente, ter os documentos consigo e saber como obter ajuda se a perder. Veja como a sua apólice trata doenças existentes e pergunte à seguradora se algo não for claro.'] },
-                { h: 'Saúde sexual em viagem', p: ['Saiba onde fica uma clínica ou farmácia no destino e guarde o número da linha de assistência da seguradora, que normalmente o pode encaminhar para serviços médicos.'] }
-            ]
-        },
+        medical: medicalPt,
         baggage: {
             title: 'Cobertura de bagagem: malas perdidas, atrasadas ou furtadas',
             metaTitle: 'Cobertura de bagagem no seguro de viagem explicada | PrideFly',
