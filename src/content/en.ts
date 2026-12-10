@@ -1,4 +1,6 @@
 import type { Content } from './types';
+import medicalEn from './guides/medical-en';
+import couplesEn from './guides/couples-en';
 import legalPages from './legal/en';
 
 const en: Content = {
@@ -379,20 +381,7 @@ const en: Content = {
                 { h: 'Checklist', list: ['Covered reasons and definition of relatives', 'Maximum amount per person', 'Excess on cancellation', 'Delay: from how many hours, and how much', 'Missed connection on separate tickets'] }
             ]
         },
-        medical: {
-            title: 'Medical cover and travelling with medication',
-            metaTitle: 'Travel medical cover and travelling with medication, including HIV medication | PrideFly',
-            description: 'How travel medical cover works, pre-existing conditions, and practical planning for travelling with medication, including HIV treatment and PrEP. Travel planning information, with medical advice left to your doctor.',
-            intro: 'Medical expenses and repatriation are the heart of travel insurance. If you take regular medication, including HIV treatment or PrEP, a little planning avoids problems at the border and abroad. This guide covers travel planning; for medical advice, talk to your doctor about your health.',
-            blocks: [
-                { h: 'Medical expenses and repatriation', p: ['Check the medical expenses limit, whether medical transport and repatriation are included, and whether you must call the assistance line before treatment. In the US and other expensive destinations, high limits matter.'] },
-                { h: 'EHIC and travel insurance', p: ['EU travellers should carry the European Health Insurance Card in Europe. It gives access to public healthcare on the same terms as locals, but it does not cover repatriation, private clinics or trip costs. Travel insurance complements it.'] },
-                { h: 'Pre-existing conditions', p: ['Many policies ask you to declare pre-existing medical conditions, and some exclude or limit them. Answer the questions honestly: an undeclared condition can lead to a refused claim. Medical information you declare is sensitive data, protected by law.'] },
-                { h: 'Travelling with medication', list: ['Take enough medication for the whole trip plus a few extra days.', 'Keep it in your hand luggage, in its original packaging.', 'Carry a prescription or a doctor’s letter, ideally in English, with the generic name of each medicine.', 'Check the destination’s rules: some countries limit quantities or ban certain substances.', 'If your medication needs to stay cool, plan for the journey.'] },
-                { h: 'HIV treatment and PrEP', p: ['People living with HIV can travel to most countries without restrictions, but a few still have HIV-related entry or residence rules, usually for long stays. For short trips, the main points are planning enough medication, carrying documents and knowing how to get help if you lose it. Check how your policy treats existing conditions, and ask the insurer if anything is unclear.'] },
-                { h: 'Sexual health while travelling', p: ['Know where to find a clinic or pharmacy at your destination, and save the number of your insurer’s assistance line, which can usually direct you to medical services.'] }
-            ]
-        },
+        medical: medicalEn,
         baggage: {
             title: 'Baggage cover: lost, delayed and stolen luggage',
             metaTitle: 'Travel insurance baggage cover explained | PrideFly',
@@ -406,20 +395,7 @@ const en: Content = {
                 { h: 'Checklist', list: ['Total baggage limit', 'Per-item and valuables limits', 'Excess on baggage', 'Delay: after how many hours', 'Police report deadline for theft'] }
             ]
         },
-        couples: {
-            title: 'Couples, chosen family and documents',
-            metaTitle: 'Travel insurance for LGBTQ+ couples and chosen family | PrideFly',
-            description: 'How travel insurance defines partners, family and travel companions, couple and family policies, and travelling with documents that match your name and gender.',
-            intro: 'Many LGBTQ+ people travel with a partner they are not married to, or with chosen family: the friends who are family. Insurance policies have their own definitions, and they matter when you need to cancel or claim.',
-            blocks: [
-                { h: "Before you book", p: ["If a friend sharing your hotel falls ill before departure, check how the policy defines a travelling companion and whether you must share a booking. Couples should check what proof of a shared address is required."] },
-                { h: 'Who is a "partner" for the insurer?', p: ['Some policies cover a spouse only; others include a civil partner or a partner living at the same address, sometimes for a minimum time. If you are not married, check the definition before buying a couple policy.'] },
-                { h: 'Cancellation because of someone you love', p: ['Cancellation usually covers serious illness or death of a "close relative". This often means spouses, parents, children and siblings. Chosen family may not count. If someone important to you is not covered by the definition, consider insuring them as a travel companion or ask the insurer.'] },
-                { h: 'Couple, group and family policies', p: ['Couple and family policies can be cheaper than separate policies. Check whether a "family" policy requires legal ties or a shared address, and whether each person has the full limits or a shared limit.'] },
-                { h: 'Names and gender markers', p: ['Your name and details must match your passport on tickets, authorisations and the policy. If your passport has not yet been updated after a name or gender change, book with the name in the passport you will travel with. Keep supporting documents if useful.'] },
-                { h: 'Medical decisions abroad', p: ['In some countries, an unmarried partner may not be recognised as next of kin in hospital. Consider carrying a document naming who should be contacted and, where possible, legal documents that recognise your relationship.'] }
-            ]
-        },
+        couples: couplesEn,
         pride: {
             title: 'Pride trips and events: a planning guide',
             metaTitle: 'Pride trips and events calendar with travel insurance tips | PrideFly',
