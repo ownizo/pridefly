@@ -1,4 +1,8 @@
 import type { Content } from './types';
+import compareFr from './guides/compare-fr';
+import excessFr from './guides/excess-fr';
+import cancellationFr from './guides/cancellation-fr';
+import baggageFr from './guides/baggage-fr';
 import medicalFr from './guides/medical-fr';
 import prideFr from './guides/pride-fr';
 import schengenFr from './guides/schengen-fr';
@@ -49,8 +53,8 @@ const fr: Content = {
     destIndex: {
         metaTitle: 'Destinations LGBTQ+ friendly et conseils d’assurance voyage | PrideFly',
         description: 'Lisbonne, Madrid, Berlin, Amsterdam, New York, Mykonos, Rio, Bangkok et plus : contexte LGBTQ+, dates des Pride, conditions d’entrée et conseils d’assurance voyage pour chaque destination.',
-        h1: 'Destinations LGBTQ+ friendly',
-        lead: 'Chaque guide de destination présente le contexte LGBTQ+ local, la meilleure période pour partir, les conditions d’entrée et les points de l’assurance voyage à vérifier avant de réserver.',
+        h1: 'Destinations LGBTQ+ friendly et assurance voyage',
+        lead: 'Chaque guide de destination présente le contexte LGBTQ+ local, la meilleure période pour partir, les conditions d’entrée et les points de l’assurance voyage à vérifier avant de réserver : coût des soins et CEAM, dates des Prides, vols et médicaments. Comparez les garanties pour votre voyage une fois que vous savez ce qui compte.',
         capitalsTitle: 'Capitales',
         cautionTitle: 'Vous partez dans un pays moins accueillant ?',
         cautionText: 'Certains pays pénalisent encore les relations entre personnes de même sexe ou restreignent l’expression LGBTQ+. Lisez notre guide sécurité avant de partir.'
@@ -69,9 +73,9 @@ const fr: Content = {
         lead: 'Tout ce qu’il faut savoir avant de souscrire une assurance voyage et avant de prendre l’avion, en termes simples.'
     },
     compare: {
-        metaTitle: 'Comparer les assurances voyage | PrideFly',
+        metaTitle: 'Comparer les assurances voyage pour voyageurs LGBTQ+ | PrideFly',
         description: 'Comparez les assurances voyage avec le comparateur de HelloSafe, l’intermédiaire d’assurance : offres et prix en temps réel. Vérifiez toujours les garanties, les exclusions et la franchise.',
-        h1: 'Comparer les assurances voyage', lead: 'Indiquez les détails de votre voyage et comparez les offres d’assurance voyage côte à côte, avec des prix en temps réel.',
+        h1: 'Comparer les assurances voyage pour vos voyages LGBTQ+', lead: 'Indiquez les détails de votre voyage et comparez les offres d’assurance voyage côte à côte, avec des prix en temps réel. Vérifiez ensuite comment chaque contrat traite le partenaire et la famille choisie, les antécédents médicaux comme le VIH, et la franchise.',
         badge: 'Comparateur HelloSafe',
         partner: 'Le comparateur et les assurances sont ceux de **HelloSafe** (HELLO SAFE SAS, ORIAS n° 21008038), l’intermédiaire d’assurance. La comparaison, la souscription et le paiement se font sur la plateforme HelloSafe, et HelloSafe et les assureurs répondent des produits. PrideFly est une plateforme de marketing et de publicité sur l’assurance voyage. En savoir plus dans nos [conditions générales](page:terms) et notre [politique de confidentialité](page:privacy).',
         credit: 'Comparateur d’assurance voyage fourni par {0}',
@@ -90,7 +94,7 @@ const fr: Content = {
         meanwhile: 'Lisez notre guide pas à pas pour comparer les assurances voyage et notre explication de la franchise. Ils valent pour n’importe quel assureur.'
     },
     about: {
-        title: 'À propos de PrideFly', metaTitle: 'À propos de PrideFly', description: 'Qui est derrière PrideFly et comment fonctionne le site.',
+        title: 'À propos de PrideFly', metaTitle: 'À propos de PrideFly : assurance voyage pour voyageurs LGBTQ+', description: 'Qui est derrière PrideFly, le site d’information sur l’assurance voyage pour les voyageurs LGBTQ+, et comment il fonctionne.',
         blocks: [
             { h: 'Pourquoi PrideFly existe', p: ['Les voyageurs LGBTQ+ se posent des questions auxquelles les sites d’assurance généralistes répondent rarement : mon ou ma partenaire sera-t-il couvert si nous ne sommes pas mariés ? Que se passe-t-il si j’ai besoin d’aide dans un pays où ma relation n’est pas reconnue ? Puis-je voyager avec mes médicaments ? PrideFly rassemble ces réponses et vous aide à comparer les assurances voyage en les gardant à l’esprit.'] },
             { h: 'Ce que nous sommes', p: ['PrideFly est une plateforme de marketing et de publicité sur l’assurance voyage. Les assurances et la plateforme de comparaison sont celles de HelloSafe (HELLO SAFE SAS, ORIAS n° 21008038), l’intermédiaire d’assurance : tout contrat est souscrit via HelloSafe, selon ses conditions et celles de l’assureur, et HelloSafe et les assureurs répondent des produits présentés.', 'PrideFly est rémunérée par HelloSafe par une commission lorsque vous souscrivez une assurance depuis le site. Le prix que vous payez est le même que sur la plateforme HelloSafe.'] },
@@ -315,35 +319,8 @@ const fr: Content = {
         }
     },
     guides: {
-        compare: {
-            title: 'Comment comparer les assurances voyage, étape par étape',
-            metaTitle: 'Comment comparer les assurances voyage (check-list LGBTQ+) | PrideFly',
-            description: 'Une check-list pratique pour comparer les assurances voyage : plafonds médicaux, rapatriement, annulation, franchise, exclusions et qui est considéré comme partenaire ou famille.',
-            intro: 'Comparer les assurances voyage uniquement sur le prix est l’erreur la plus courante. Deux contrats peuvent coûter le même prix et vous laisser des factures très différentes en cas de problème. Utilisez cette check-list avec n’importe quel assureur.',
-            blocks: [
-                { h: '1. Partez du voyage, pas du prix', p: ['Notez où vous allez, pour combien de temps, avec qui et combien vous payez d’avance (vols, hébergement, événements). Ces quatre réponses déterminent les garanties les plus importantes.'] },
-                { h: '2. Frais médicaux et rapatriement', p: ['C’est la garantie la plus importante. Vérifiez le plafond de frais médicaux à l’étranger et que le rapatriement ou le transport médical est inclus. Pour les États-Unis, le Canada ou les destinations long-courrier, choisissez des plafonds élevés. Pour une demande de visa Schengen, le contrat doit couvrir au moins 30 000 €.'] },
-                { h: '3. La franchise de chaque garantie', p: ['La franchise est ce qui reste à votre charge à chaque sinistre. Elle peut différer pour les frais médicaux, les bagages et l’annulation. Comparez-la avec autant de soin que le prix : un contrat moins cher avec une franchise élevée peut vous coûter plus. Voir [notre guide de la franchise](guide:excess).'] },
-                { h: '4. Annulation : motifs couverts et plafonds', p: ['L’annulation ne joue que pour les motifs prévus au contrat (par exemple une maladie grave). Vérifiez la liste, le montant maximal et si la maladie de votre partenaire ou d’un proche est couverte, et comment le contrat les définit. Plus d’infos dans [annulations et retards](guide:cancellation).'] },
-                { h: '5. Qui est couvert', p: ['Si vous voyagez en couple ou entre amis, regardez comment le contrat définit « partenaire », « famille » et « compagnon de voyage ». Certains exigent d’être mariés ou de vivre à la même adresse. Voir [couples et famille choisie](guide:couples).'] },
-                { h: '6. Exclusions', list: ['Les maladies préexistantes et l’obligation de les déclarer.', 'Les sports et activités (scooter, plongée, ski).', 'Les incidents liés à l’alcool ou aux drogues.', 'Les voyages vers des pays déconseillés par les autorités.', 'Les objets de valeur laissés sans surveillance.'] },
-                { h: '7. Assistance et sinistres', p: ['Vérifiez qu’il existe une assistance 24 h/24, dans quelles langues, et comment déclarer un sinistre. Gardez reçus et procès-verbaux : presque tous les sinistres en exigent.'] },
-                { h: 'Check-list express', list: ['Plafond médical adapté à la destination', 'Rapatriement inclus', 'Franchise connue pour chaque garantie', 'Motifs et plafond d’annulation', 'Définition du partenaire et de la famille', 'Principales exclusions lues', 'Numéro d’assistance 24 h/24 enregistré'] }
-            ]
-        },
-        excess: {
-            title: 'La franchise expliquée : ce qui reste à votre charge',
-            metaTitle: 'La franchise en assurance voyage expliquée | PrideFly',
-            description: 'Ce qu’est la franchise en assurance voyage, comment elle s’applique aux frais médicaux, aux bagages et à l’annulation, et pourquoi il faut toujours la vérifier avant de souscrire.',
-            intro: 'La franchise est la part d’un sinistre qui reste à votre charge avant que l’assureur ne paie le reste. C’est l’un des chiffres les plus importants d’un contrat, et l’un des plus faciles à manquer. Chez PrideFly, elle est toujours incluse.',
-            blocks: [
-                { h: 'Comment ça marche', p: ['Si votre contrat prévoit une franchise de 100 € sur les bagages et que vous déclarez 400 € pour un sac volé, l’assureur verse 300 € et 100 € restent à votre charge. Ces chiffres ne sont qu’un exemple : chaque contrat fixe les siens.'] },
-                { h: 'Elle peut varier selon la garantie', p: ['Un même contrat peut n’avoir aucune franchise sur les frais médicaux, une franchise fixe sur les bagages et un pourcentage sur l’annulation. Lisez le tableau des garanties ligne par ligne.'] },
-                { h: 'Par sinistre, par personne ou par voyage', p: ['Vérifiez si la franchise s’applique par sinistre, par personne ou par voyage. Pour un couple qui déclare deux bagages, une franchise par personne peut être payée deux fois.'] },
-                { h: 'Prix plus bas, franchise plus haute', p: ['Les contrats les moins chers ont souvent une franchise plus élevée. Certains assureurs permettent de payer plus pour la réduire ou la supprimer. Comparez le coût total : le prix plus la franchise que vous pourriez réellement payer.'] },
-                { h: 'Notre règle', p: ['Dans nos guides, la franchise est toujours mentionnée et toujours visible. Lorsque vous comparez des offres dans le comparateur HelloSafe, cherchez la franchise de chaque garantie et vérifiez-la dans les documents du contrat avant de souscrire, même lorsque l’information est dans une autre langue.'] }
-            ]
-        },
+        compare: compareFr,
+        excess: excessFr,
         safety: {
             title: 'Voyager en sécurité dans les pays où être LGBTQ+ est pénalisé',
             metaTitle: 'Sécurité des voyageurs LGBTQ+ dans les pays à risque | PrideFly',
@@ -359,7 +336,7 @@ const fr: Content = {
         },
         visas: {
             title: 'Visas et conditions d’entrée : le rôle de l’assurance voyage',
-            metaTitle: 'Visas, ETIAS, ESTA, ETA britannique et assurance voyage | PrideFly',
+            metaTitle: 'Visas, ETIAS, ESTA, ETA britannique et assurance voyage pour voyageurs LGBTQ+ | PrideFly',
             description: 'L’assurance exigée pour le visa Schengen, les systèmes d’entrée de l’UE (EES et ETIAS), l’ESTA américain, l’ETA britannique et les autres autorisations de voyage expliqués aux voyageurs LGBTQ+.',
             intro: 'De plus en plus de pays exigent une autorisation en ligne avant le départ, et certains demandent une attestation d’assurance voyage. Réglez ces points bien avant le départ : un document manquant est rarement couvert par l’assurance.',
             blocks: [
@@ -372,34 +349,9 @@ const fr: Content = {
                 { h: 'VIH et conditions d’entrée', p: ['Un petit nombre de pays maintiennent des restrictions d’entrée ou de séjour liées au VIH, généralement pour les longs séjours. Si cela vous concerne, consultez les sources officielles ou les organisations qui suivent ces règles avant de demander un visa.'] }
             ]
         },
-        cancellation: {
-            title: 'Annulation de voyage, retards et correspondances manquées',
-            metaTitle: 'Garanties annulation et retard de vol expliquées | PrideFly',
-            description: 'Ce que couvre l’assurance annulation, la différence entre l’assurance et les droits des passagers dans l’UE, et ce qu’il faut vérifier pour les voyages et événements Pride.',
-            intro: 'La garantie annulation rembourse les frais payés d’avance que vous perdez si vous ne pouvez pas partir pour un motif prévu au contrat. La garantie retard aide à couvrir les frais supplémentaires quand votre voyage est perturbé. Aucune ne couvre tout : mieux vaut connaître leurs limites.',
-            blocks: [
-                { h: 'Ce que couvre généralement l’annulation', p: ['Les contrats énumèrent les motifs couverts, comme une maladie grave, un accident ou le décès de l’assuré ou d’un proche, ou certains événements graves au domicile. Changer d’avis n’en fait pas partie. Lisez la liste et la définition de « proche ».'] },
-                { h: 'Souscrivez tôt', p: ['La garantie annulation commence généralement à la souscription. Si vous réservez un voyage Pride des mois à l’avance, souscrire en même temps vous protège plus longtemps. Certains assureurs fixent un délai après la réservation.'] },
-                { h: 'Si un événement est annulé', p: ['Si un festival ou un événement Pride est annulé ou reporté, ce n’est souvent pas, à lui seul, un motif couvert pour annuler votre voyage. Vérifiez les conditions du billet et la liste des motifs couverts.'] },
-                { h: 'Retards de vol : l’assurance et vos droits', p: ['Selon les règles de l’UE (règlement 261/2004), les passagers des vols au départ de l’UE, ou à destination de l’UE sur une compagnie européenne, peuvent avoir droit à une assistance et à une indemnisation de 250 € à 600 € en cas de long retard ou d’annulation, sauf circonstances extraordinaires. Elle se réclame auprès de la compagnie. L’assurance voyage peut ajouter une prise en charge des frais supplémentaires, comme une nuit d’hôtel ou une correspondance manquée, selon le contrat. L’UE discute de modifications de ces règles : vérifiez la version en vigueur.'] },
-                { h: 'Correspondances manquées', p: ['Si vous voyagez avec des billets séparés, les compagnies ne sont pas responsables d’une correspondance manquée. Certains contrats la couvrent, sous conditions de temps de correspondance minimum.'] },
-                { h: 'Check-list', list: ['Motifs couverts et définition des proches', 'Montant maximal par personne', 'Franchise sur l’annulation', 'Retard : à partir de combien d’heures, et pour quel montant', 'Correspondance manquée avec billets séparés'] }
-            ]
-        },
+        cancellation: cancellationFr,
         medical: medicalFr,
-        baggage: {
-            title: 'Garantie bagages : bagages perdus, retardés ou volés',
-            metaTitle: 'La garantie bagages en assurance voyage expliquée | PrideFly',
-            description: 'Ce que paie la garantie bagages en cas de perte, de retard ou de vol, les plafonds par objet, la franchise et ce qu’il faut faire à l’aéroport.',
-            intro: 'La garantie bagages intervient lorsque votre valise est perdue, endommagée, retardée ou volée. Les plafonds sont souvent plus bas qu’on ne le pense : vérifiez-les avant de confier à un contrat des tenues coûteuses ou de l’électronique.',
-            blocks: [
-                { h: 'Bagages retardés', p: ['Si votre valise arrive en retard, certains contrats remboursent les achats de première nécessité au-delà d’un délai minimum. Gardez les tickets et le constat de la compagnie (PIR) établi à l’aéroport.'] },
-                { h: 'Bagages perdus ou endommagés', p: ['La compagnie aérienne est responsable en premier lieu, selon les règles internationales. L’assurance voyage peut couvrir le reste, dans la limite de son plafond et après la franchise. Signalez le problème à l’aéroport avant de quitter la zone de livraison des bagages.'] },
-                { h: 'Vol', p: ['En cas de vol, les assureurs exigent généralement un dépôt de plainte dans un délai fixé. Les objets laissés sans surveillance, par exemple sur la plage ou dans une voiture, sont souvent exclus.'] },
-                { h: 'Plafonds par objet et objets de valeur', p: ['La plupart des contrats prévoient un plafond par objet et un plafond plus bas pour les objets de valeur comme les téléphones, appareils photo et bijoux. Pour des tenues de festival ou du matériel coûteux, voyez si une garantie séparée est plus adaptée.'] },
-                { h: 'Check-list', list: ['Plafond bagages total', 'Plafonds par objet et objets de valeur', 'Franchise bagages', 'Retard : à partir de combien d’heures', 'Délai de dépôt de plainte en cas de vol'] }
-            ]
-        },
+        baggage: baggageFr,
         couples: {
             title: 'Couples, famille choisie et documents',
             metaTitle: 'Assurance voyage pour couples LGBTQ+ et famille choisie | PrideFly',
