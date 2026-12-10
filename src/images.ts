@@ -239,9 +239,9 @@ export const src = (img: SiteImage, w = img.widths[1] ?? img.widths[0]) => `${im
 
 /** Nota por baixo das grelhas de cartões com fotos (o crédito completo está na página de cada destino ou guia). */
 export const PHOTO_NOTE: Record<Locale, string> = {
-    pt: 'Fotos: Wikimedia Commons e imagens ilustrativas criadas com IA. Autor e licença de cada foto na respetiva página.',
-    en: 'Photos: Wikimedia Commons and illustrative images created with AI. Author and licence of each photo on its page.',
-    es: 'Fotos: Wikimedia Commons e imágenes ilustrativas creadas con IA. Autor y licencia de cada foto en su página.',
-    fr: 'Photos : Wikimedia Commons et images d’illustration créées par IA. Auteur et licence de chaque photo sur sa page.',
-    de: 'Fotos: Wikimedia Commons und mit KI erstellte Illustrationsbilder. Urheber und Lizenz jedes Fotos auf der jeweiligen Seite.'
+    pt: 'Fotos: Wikimedia Commons. Autor e licença de cada foto na respetiva página.',
+    en: 'Photos: Wikimedia Commons. Author and licence of each photo on its page.',
+    es: 'Fotos: Wikimedia Commons. Autor y licencia de cada foto en su página.',
+    fr: 'Photos : Wikimedia Commons. Auteur et licence de chaque photo sur sa page.',
+    de: 'Fotos: Wikimedia Commons. Urheber und Lizenz jedes Fotos auf der jeweiligen Seite.'
 };

@@ -62,7 +62,6 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(30,20,6
 .hero-photo::before { inset: auto 0 0 0; height: 6px; transform: none; opacity: 1; filter: none; z-index: 1; }
 .hero-photo .photo, .hero-photo .photo img { width: 100%; height: 100%; }
 .hero-photo .photo img { object-fit: cover; filter: none; }
-.hero-photo figcaption { position: absolute; right: 10px; bottom: 14px; margin: 0; background: rgba(30,20,66,.62); color: #fff; padding: 2px 8px; border-radius: 999px; font-size: .68rem; z-index: 1; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 .chip { font-size: .72rem; font-weight: 700; background: #F4EEF9; color: var(--accent); border-radius: 999px; padding: 2px 9px; }
 .panel { background: var(--navy); color: #EDE9F7; border-radius: 26px; padding: 34px; position: relative; overflow: hidden; }
