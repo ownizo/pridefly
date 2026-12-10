@@ -15,9 +15,12 @@ const WIDGET: Record<Locale, { path: string; residence: string }> = {
     de: { path: '/de', residence: 'DE' }
 };
 
-export const widgetSrc = (l: Locale) =>
-    `${HELLOSAFE_ORIGIN}${WIDGET[l].path}/travel-insurance/app?countryResidence=${WIDGET[l].residence}&intent=forTourism&ref=${HELLOSAFE_REF}` +
-    `&utm_source=hellosafe-widget&utm_medium=affiliate&utm_campaign=widget-forTourism&embed=1&bg=transparent&contact=0`;
+// Modo do comparador (data-intent do loader oficial). 'schengenArea' = seguros para o visto Schengen.
+export type WidgetIntent = 'forTourism' | 'schengenArea';
+
+export const widgetSrc = (l: Locale, intent: WidgetIntent = 'forTourism') =>
+    `${HELLOSAFE_ORIGIN}${WIDGET[l].path}/travel-insurance/app?countryResidence=${WIDGET[l].residence}&intent=${intent}&ref=${HELLOSAFE_REF}` +
+    `&utm_source=hellosafe-widget&utm_medium=affiliate&utm_campaign=widget-${intent}&embed=1&bg=transparent&contact=0`;
 
 export const widgetCreditHref = (l: Locale) => `${HELLOSAFE_ORIGIN}${WIDGET[l].path}/travel-insurance`;
 
@@ -29,11 +32,11 @@ export const widgetCreditHref = (l: Locale) => `${HELLOSAFE_ORIGIN}${WIDGET[l].p
 //  - só carrega o iframe (e o ref) quando o widget está visível, como pedem os termos da HelloSafe (art. 3).
 export const HELLOSAFE_LOADER = 'https://atlas.hellosafe.com/widget.js';
 
-export const widgetLoaderAttrs = (l: Locale) => ({
+export const widgetLoaderAttrs = (l: Locale, intent: WidgetIntent = 'forTourism') => ({
     'data-ref': HELLOSAFE_REF,
     'data-lang': l,
     'data-residence': WIDGET[l].residence,
-    'data-intent': 'forTourism',
+    'data-intent': intent,
     'data-bg': 'transparent',
     'data-contact': 'off',
     // A linha de crédito já é escrita pelo próprio site, por baixo do widget.

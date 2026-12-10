@@ -4,6 +4,7 @@ import { CONTENT, rich, plain } from '../../content';
 import type { Block } from '../../content/types';
 import { widgetCreditHref } from '../../widget';
 import HelloSafeWidget from '../../components/HelloSafeWidget.astro';
+
 import Photo from '../../components/Photo.astro';
 import { DEST_IMAGES, GUIDE_IMAGES, PHOTO_NOTE } from '../../images';
 import { LOCALES, DESTINATIONS, GUIDES, PRIDE_EVENTS, SECTIONS, destPath, guidePath, sectionPath, homePath, SITE, isPrideEvent, type Locale, type SectionKey } from '../../routes';
@@ -18,6 +19,15 @@ export function getStaticPaths() {
     return out;
 }
 const lang = Astro.params.lang as Locale;
+// Texto por cima do comparador em modo Schengen, na página do visto Schengen.
+const SCHENGEN_WIDGET: Record<Locale, { h: string; p: string }> = {
+    pt: { h: 'Compare seguros para o visto Schengen', p: 'Este comparador da HelloSafe abre no modo para o visto Schengen. Antes de comprar, confirme no certificado os 30 000 € de cobertura médica, a validade em todos os países Schengen, as datas da estadia e o repatriamento.' },
+    en: { h: 'Compare Schengen visa insurance', p: 'This HelloSafe comparator opens in Schengen visa mode. Before you buy, check that the certificate shows €30,000 of medical cover, validity in all Schengen countries, your travel dates and repatriation.' },
+    es: { h: 'Compara seguros para el visado Schengen', p: 'Este comparador de HelloSafe se abre en el modo para el visado Schengen. Antes de contratar, comprueba que el certificado indica 30.000 € de cobertura médica, validez en todos los países Schengen, las fechas del viaje y la repatriación.' },
+    fr: { h: 'Comparez les assurances pour le visa Schengen', p: 'Ce comparateur HelloSafe s’ouvre en mode visa Schengen. Avant d’acheter, vérifiez que l’attestation indique 30 000 € de couverture médicale, la validité dans tous les pays Schengen, vos dates de voyage et le rapatriement.' },
+    de: { h: 'Versicherungen für das Schengen-Visum vergleichen', p: 'Dieser HelloSafe-Vergleichsrechner öffnet sich im Modus für das Schengen-Visum. Prüfen Sie vor dem Kauf, ob die Bestätigung 30.000 € Krankheitskostendeckung, Gültigkeit in allen Schengen-Staaten, Ihre Reisedaten und den Rücktransport nennt.' }
+};
+
 const { kind, key } = Astro.props;
 const c = CONTENT[lang];
 const pageKey = kind === 'section' ? key : `${kind}:${key}`;
@@ -43,6 +53,9 @@ const reviewedDestinations: Record<string, { date: string; source: string; url: 
 };
 const review = d && reviewedDestinations[key];
 const compareUrl = sectionPath(lang, 'compare') + '?utm_content=' + encodeURIComponent(pageKey);
+// Página do visto Schengen: os botões levam ao comparador em modo Schengen (intent=schengenArea) incorporado na própria página.
+const schengenEmbed = kind === 'guide' && key === 'schengen';
+const ctaHref = schengenEmbed ? '#comparar' : compareUrl;
 const destEvent = dm ? PRIDE_EVENTS.find((e) => e.dest === dm.key)?.key : undefined;
 const destRelated = dm ? [...(destEvent ? [destEvent] : []), ...(['new-york', 'miami'].includes(dm.key) ? ['usa'] : []), ...(dm.region === 'europe' ? ['excess', 'medical', 'cancellation'] : ['visas', 'medical', 'excess'])].slice(0, 3) : [];
 // Guias relacionados de guias antigos sem `related` no conteúdo.
@@ -156,13 +169,21 @@ const regions = ['europe', 'americas', 'asia'] as const;
         <Photo img={GUIDE_IMAGES[key]} lang={lang} sizes="(max-width: 800px) calc(100vw - 44px), 716px" eager credit class="page-photo" />
         <p class="lead" set:html={rich(g.intro, lang)} />
         {g.answer && <div class="answer-box"><h2>{g.answer.h}</h2><p set:html={rich(g.answer.p, lang)} /></div>}
-        <p class="cta-early"><a class="btn" href={compareUrl}>{c.home.ctaCompare}</a></p>
+        <p class="cta-early"><a class="btn" href={ctaHref}>{c.home.ctaCompare}</a></p>
         {g.blocks.map((b, i) => <>
             <h2>{b.h}</h2>{b.p?.map((p) => <p set:html={rich(p, lang)} />)}{b.list && <ul>{b.list.map((li) => <li set:html={rich(li, lang)} />)}</ul>}
-            {g.midCta && g.midCta.after === i && <div class="panel guide-cta"><h3>{g.midCta.title}</h3><p>{g.midCta.text}</p><a class="btn" style="background:#fff;color:var(--navy)!important" href={compareUrl}>{c.home.ctaCompare}</a></div>}
+            {g.midCta && g.midCta.after === i && <div class="panel guide-cta"><h3>{g.midCta.title}</h3><p>{g.midCta.text}</p><a class="btn" style="background:#fff;color:var(--navy)!important" href={ctaHref}>{c.home.ctaCompare}</a></div>}
         </>)}
         {g.faq && <section class="faq"><h2>{g.faq.title}</h2>{g.faq.items.map((f) => <details><summary>{f.q}</summary><p set:html={rich(f.a, lang)} /></details>)}</section>}
-        <p><a class="btn" href={compareUrl}>{c.home.ctaCompare}</a></p>
+        <p><a class="btn" href={ctaHref}>{c.home.ctaCompare}</a></p>
+        {schengenEmbed && (
+            <section class="schengen-widget" id="comparar">
+                <h2>{SCHENGEN_WIDGET[lang].h}</h2>
+                <p>{SCHENGEN_WIDGET[lang].p}</p>
+                <HelloSafeWidget lang={lang} intent="schengenArea" />
+                <p class="widget-credit">{c.compare.credit.split('{0}')[0]}<a href={widgetCreditHref(lang)} target="_blank" rel="noopener">HelloSafe</a>{c.compare.credit.split('{0}')[1] ?? ''}</p>
+            </section>
+        )}
         {key !== 'excess' && <div class="callout"><h3>{c.destPage.excessTitle}</h3><p>{c.home.excessText} <a href={guidePath(lang, 'excess')}>{c.guides.excess.title} →</a></p></div>}
         {g.sources && <section class="sources-list"><h2>{g.sources.title}</h2><ul>{g.sources.items.map((x) => <li><a href={x.u} target="_blank" rel="noopener">{x.t}</a>{x.n ? ' · ' + x.n : ''}</li>)}</ul>{g.sources.note && <p class="photo-note">{g.sources.note}</p>}</section>}
         <p class="reviewed">{g.reviewed ?? c.ui.reviewed}</p>
