@@ -1,5 +1,11 @@
 import type { Content } from './types';
 import medicalFr from './guides/medical-fr';
+import prideFr from './guides/pride-fr';
+import schengenFr from './guides/schengen-fr';
+import usaFr from './guides/usa-fr';
+import prideEventsFr from './pride/fr';
+import { prideGuides } from './pride-events';
+import { PRIDE_DESTS } from '../routes';
 import legalPages from './legal/fr';
 
 const fr: Content = {
@@ -408,20 +414,7 @@ const fr: Content = {
                 { h: 'Décisions médicales à l’étranger', p: ['Dans certains pays, un partenaire non marié peut ne pas être reconnu comme proche à l’hôpital. Pensez à emporter un document indiquant qui contacter et, si possible, des documents juridiques reconnaissant votre relation.'] }
             ]
         },
-        pride: {
-            title: 'Voyages et événements Pride : le guide pour s’organiser',
-            metaTitle: 'Calendrier des voyages et événements Pride, conseils d’assurance | PrideFly',
-            description: 'Quand ont généralement lieu les grands événements Pride, comment organiser un voyage Pride et ce qu’il faut vérifier dans votre assurance voyage pour les événements très fréquentés.',
-            intro: 'Les voyages Pride comptent parmi les plus spéciaux de l’année, et parmi les plus courus : vols et hôtels affichent complet et les prix grimpent. Organisez-vous tôt et choisissez une assurance adaptée à ce que vous payez d’avance.',
-            blocks: [
-                { h: "Avant de réserver", p: ["Imaginez que le défilé soit annulé mais que votre vol soit maintenu. Cherchez ce motif dans la garantie annulation. Additionnez les frais admissibles non remboursables et vérifiez si la franchise s’applique par personne ou par sinistre."] },
-                { h: 'Quand ont lieu les grands événements', list: ['Février/mars : Carnaval de Sitges et Carnaval de Rio de Janeiro.', 'Mai : Maspalomas Pride, à Gran Canaria.', 'Juin : Lisbonne, Paris, New York, São Paulo, Bangkok et bien d’autres villes.', 'Fin juin/juillet : Madrid (MADO), Londres, Barcelone.', 'Juillet : Christopher Street Day de Berlin.', 'Fin juillet/août : Pride Amsterdam et la Canal Parade.'] },
-                { h: 'Vérifiez les dates', p: ['Les dates changent chaque année : vérifiez-les toujours auprès des organisateurs officiels avant de réserver.'] },
-                { h: 'Conseils d’organisation', list: ['Réservez vols et hébergement tôt et vérifiez les conditions d’annulation.', 'Choisissez un hébergement proche des événements ou bien desservi la nuit.', 'Buvez de l’eau, mettez de la crème solaire et faites des pauses : les événements d’été sont longs et chauds.', 'Convenez d’un point de rendez-vous avec votre groupe au cas où les téléphones ne fonctionneraient plus.'] },
-                { h: 'L’assurance pour un voyage Pride', p: ['Comparez le plafond annulation à ce que vous payez d’avance, la franchise sur les bagages et les téléphones, et les frais médicaux pour les urgences. Si l’événement est annulé, ce n’est souvent pas, à lui seul, un motif couvert : lisez le contrat. Voir aussi [annulations et retards](guide:cancellation).'] },
-                { h: 'WorldPride et EuroPride', p: ['La WorldPride et l’EuroPride changent de ville hôte et attirent des visiteurs du monde entier. Si vous prévoyez d’y aller, réservez tôt et vérifiez les règles de visa et d’entrée du pays hôte.'] }
-            ]
-        },
+        pride: prideFr,
         capitals: {
             title: 'Capitales LGBTQ+ friendly pour votre prochain city break',
             metaTitle: 'Capitales LGBTQ+ friendly en Europe et dans le monde | PrideFly',
@@ -434,7 +427,10 @@ const fr: Content = {
                 { h: 'Hors d’Europe', p: ['[Bangkok](dest:bangkok) est la capitale du premier pays d’Asie du Sud-Est à reconnaître l’égalité du mariage (2025). Buenos Aires (Argentine, 2010) et Mexico (qui a approuvé le mariage entre personnes de même sexe en 2009) comptent parmi les capitales les plus accueillantes d’Amérique latine. Pour les capitales long-courrier, choisissez des plafonds médicaux élevés.'] },
                 { h: 'L’assurance pour un city break', list: ['Vols et pickpockets : vérifiez les plafonds bagages et objets de valeur, et la franchise.', 'Grèves et retards : vérifiez la garantie retard.', 'Hôtels et spectacles payés d’avance : comparez le plafond annulation au total.'] }
             ]
-        }
+        },
+        schengen: schengenFr,
+        usa: usaFr,
+        ...prideGuides(prideEventsFr, PRIDE_DESTS)
     }
 };
 export default fr;

@@ -1,5 +1,11 @@
 import type { Content } from './types';
 import medicalPt from './guides/medical-pt';
+import pridePt from './guides/pride-pt';
+import schengenPt from './guides/schengen-pt';
+import usaPt from './guides/usa-pt';
+import prideEventsPt from './pride/pt';
+import { prideGuides } from './pride-events';
+import { PRIDE_DESTS } from '../routes';
 import legalPages from './legal/pt';
 
 // Português europeu (PT-PT)
@@ -409,20 +415,7 @@ const pt: Content = {
                 { h: 'Decisões médicas no estrangeiro', p: ['Em alguns países, um parceiro não casado pode não ser reconhecido como familiar no hospital. Pondere levar um documento que indique quem deve ser contactado e, quando possível, documentos legais que reconheçam a vossa relação.'] }
             ]
         },
-        pride: {
-            title: 'Viagens e eventos Pride: guia de planeamento',
-            metaTitle: 'Calendário de viagens e eventos Pride com dicas de seguro | PrideFly',
-            description: 'Quando costumam decorrer os grandes eventos Pride, como planear uma viagem Pride e o que verificar no seguro de viagem para eventos com muita gente.',
-            intro: 'As viagens Pride estão entre as mais especiais do ano, e também entre as mais concorridas: voos e hotéis esgotam e os preços sobem. Planeie cedo e escolha um seguro à medida do que paga antecipadamente.',
-            blocks: [
-                { h: "Antes de reservar", p: ["Imagine que o desfile é cancelado e o voo se mantém. Procure esse motivo na cláusula de cancelamento. Some as despesas não reembolsáveis elegíveis e confirme se a franquia se aplica por pessoa ou por sinistro."] },
-                { h: 'Quando costumam ser os grandes eventos', list: ['Fevereiro/março: Carnaval de Sitges e Carnaval do Rio de Janeiro.', 'Maio: Maspalomas Pride, em Gran Canaria.', 'Junho: Lisboa, Paris, Nova Iorque, São Paulo, Banguecoque e muitas outras cidades.', 'Fim de junho/julho: Madrid (MADO), Londres, Barcelona.', 'Julho: Christopher Street Day de Berlim.', 'Fim de julho/agosto: Pride Amsterdam e o Canal Parade.'] },
-                { h: 'Confirme as datas', p: ['As datas mudam todos os anos: confirme sempre junto da organização oficial antes de reservar.'] },
-                { h: 'Dicas de planeamento', list: ['Reserve voos e alojamento cedo e veja as condições de cancelamento.', 'Escolha alojamento perto dos eventos ou com bons transportes noturnos.', 'Beba água, use protetor solar e faça pausas: os eventos de verão são longos e quentes.', 'Combine um ponto de encontro com o grupo caso os telemóveis deixem de funcionar.'] },
-                { h: 'Seguro para viagens Pride', p: ['Compare o limite de cancelamento com o que paga antecipadamente, a franquia da bagagem e dos telemóveis, e as despesas médicas para urgências. Se o evento for cancelado, isso muitas vezes não é, por si só, um motivo coberto: leia a apólice. Veja também [cancelamentos e atrasos](guide:cancellation).'] },
-                { h: 'WorldPride e EuroPride', p: ['O WorldPride e o EuroPride mudam de cidade anfitriã e atraem visitantes de todo o mundo. Se pensa ir, reserve cedo e confirme as regras de visto e de entrada do país anfitrião.'] }
-            ]
-        },
+        pride: pridePt,
         capitals: {
             title: 'Capitais LGBTQ+ friendly para a próxima escapadinha',
             metaTitle: 'Capitais LGBTQ+ friendly na Europa e no mundo | PrideFly',
@@ -435,7 +428,10 @@ const pt: Content = {
                 { h: 'Fora da Europa', p: ['[Banguecoque](dest:bangkok) é a capital do primeiro país do Sudeste Asiático com igualdade no casamento (2025). Buenos Aires (Argentina, 2010) e a Cidade do México (que aprovou o casamento entre pessoas do mesmo sexo em 2009) estão entre as capitais mais acolhedoras da América Latina. Para capitais de longo curso, escolha limites médicos elevados.'] },
                 { h: 'Seguro para escapadinhas urbanas', list: ['Furtos e carteiristas: verifique os limites de bagagem e de objetos de valor e a franquia.', 'Greves e atrasos: verifique a cobertura de atraso.', 'Hotéis e espetáculos pagos antecipadamente: compare o limite de cancelamento com o total.'] }
             ]
-        }
+        },
+        schengen: schengenPt,
+        usa: usaPt,
+        ...prideGuides(prideEventsPt, PRIDE_DESTS)
     }
 };
 export default pt;

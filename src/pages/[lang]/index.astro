@@ -11,7 +11,7 @@ const lang = Astro.params.lang as Locale;
 const c = CONTENT[lang];
 const h = c.home;
 const featuredDest = ['lisbon', 'madrid', 'berlin', 'amsterdam', 'new-york', 'gran-canaria', 'mykonos', 'rio'];
-const featuredGuides = ['compare', 'excess', 'safety', 'couples', 'medical', 'pride'];
+const featuredGuides = ['compare', 'schengen', 'usa', 'pride', 'medical', 'couples', 'excess', 'safety', 'pride-maspalomas'];
 const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'PrideFly', url: SITE + '/' + lang, inLanguage: lang, publisher: { '@type': 'Organization', name: 'Ownizo, Unipessoal Lda.', logo: SITE + '/brand/pridefly-logo.svg' } };
 ---
 <Base lang={lang} pageKey="home" title={h.metaTitle} description={h.description} jsonLd={jsonLd}>

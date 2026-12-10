@@ -222,6 +222,17 @@ export const GUIDE_IMAGES: Record<string, SiteImage> = {
         de: 'Regenbogen-Zebrastreifen im Pariser Viertel Marais'
     })
 };
+// Páginas novas reutilizam fotos já licenciadas: visto Schengen = foto de vistos; EUA = Nova Iorque; eventos Pride = cidade do evento.
+Object.assign(GUIDE_IMAGES, {
+    schengen: GUIDE_IMAGES.visas,
+    usa: DEST_IMAGES['new-york'],
+    'pride-maspalomas': DEST_IMAGES['gran-canaria'],
+    'pride-lisbon': DEST_IMAGES.lisbon,
+    'europride-turin': GUIDE_IMAGES.pride,
+    'pride-madrid': DEST_IMAGES.madrid,
+    'pride-berlin': DEST_IMAGES.berlin,
+    'pride-amsterdam': DEST_IMAGES.amsterdam
+});
 
 export const srcset = (img: SiteImage) => img.widths.map((w) => `${img.base}-${w}.webp ${w}w`).join(', ');
 export const src = (img: SiteImage, w = img.widths[1] ?? img.widths[0]) => `${img.base}-${w}.webp`;
