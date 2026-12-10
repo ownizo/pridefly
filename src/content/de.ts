@@ -1,5 +1,11 @@
 import type { Content } from './types';
 import medicalDe from './guides/medical-de';
+import prideDe from './guides/pride-de';
+import schengenDe from './guides/schengen-de';
+import usaDe from './guides/usa-de';
+import prideEventsDe from './pride/de';
+import { prideGuides } from './pride-events';
+import { PRIDE_DESTS } from '../routes';
 import legalPages from './legal/de';
 
 const de: Content = {
@@ -408,20 +414,7 @@ const de: Content = {
                 { h: 'Medizinische Entscheidungen im Ausland', p: ['In manchen Ländern wird ein unverheirateter Partner im Krankenhaus möglicherweise nicht als Angehöriger anerkannt. Überlegen Sie, ein Dokument mitzunehmen, das festhält, wer kontaktiert werden soll, und wenn möglich rechtliche Dokumente, die Ihre Beziehung anerkennen.'] }
             ]
         },
-        pride: {
-            title: 'Pride-Reisen und Events: ein Planungsratgeber',
-            metaTitle: 'Kalender für Pride-Reisen und Events mit Versicherungstipps | PrideFly',
-            description: 'Wann die großen Pride-Events meist stattfinden, wie Sie eine Pride-Reise planen und was Sie bei der Reiseversicherung für große Events prüfen sollten.',
-            intro: 'Pride-Reisen gehören zu den besonderen Reisen des Jahres und zu den gefragtesten: Flüge und Hotels sind ausgebucht, die Preise steigen. Planen Sie früh und wählen Sie eine Versicherung, die zu Ihren Vorauszahlungen passt.',
-            blocks: [
-                { h: "Vor der Buchung", p: ["Angenommen, die Parade fällt aus, der Flug findet aber statt. Prüfen Sie, ob dieser Rücktrittsgrund versichert ist. Addieren Sie die erstattungsfähigen Stornokosten und prüfen Sie, ob der Selbstbehalt pro Person oder Schadenfall gilt."] },
-                { h: 'Wann die großen Events meist stattfinden', list: ['Februar/März: Karneval in Sitges und in Rio de Janeiro.', 'Mai: Maspalomas Pride auf Gran Canaria.', 'Juni: Lissabon, Paris, New York, São Paulo, Bangkok und viele weitere Städte.', 'Ende Juni/Juli: Madrid (MADO), London, Barcelona.', 'Juli: Christopher Street Day in Berlin.', 'Ende Juli/August: Pride Amsterdam und die Canal Parade.'] },
-                { h: 'Termine prüfen', p: ['Die Termine ändern sich jedes Jahr: Prüfen Sie sie vor der Buchung immer bei den offiziellen Veranstaltern.'] },
-                { h: 'Tipps für die Planung', list: ['Buchen Sie Flüge und Unterkunft früh und prüfen Sie die Stornobedingungen.', 'Wählen Sie eine Unterkunft nahe den Events oder mit guter Nachtverbindung.', 'Trinken Sie Wasser, nutzen Sie Sonnenschutz und machen Sie Pausen: Sommerevents sind lang und heiß.', 'Vereinbaren Sie mit Ihrer Gruppe einen Treffpunkt, falls die Handys ausfallen.'] },
-                { h: 'Versicherung für Pride-Reisen', p: ['Vergleichen Sie den Storno-Höchstbetrag mit Ihren Vorauszahlungen, die Selbstbeteiligung bei Gepäck und Handys sowie die Behandlungskosten für Notfälle. Wird das Event abgesagt, ist das für sich genommen oft kein versicherter Grund: Lesen Sie die Police. Siehe auch [Stornierung und Verspätungen](guide:cancellation).'] },
-                { h: 'WorldPride und EuroPride', p: ['WorldPride und EuroPride wechseln die Gastgeberstadt und ziehen Gäste aus aller Welt an. Wenn Sie hinfahren möchten, buchen Sie früh und prüfen Sie die Visa- und Einreiseregeln des Gastgeberlandes.'] }
-            ]
-        },
+        pride: prideDe,
         capitals: {
             title: 'LGBTQ+ freundliche Hauptstädte für die nächste Städtereise',
             metaTitle: 'LGBTQ+ freundliche Hauptstädte in Europa und weltweit | PrideFly',
@@ -434,7 +427,10 @@ const de: Content = {
                 { h: 'Außerhalb Europas', p: ['[Bangkok](dest:bangkok) ist die Hauptstadt des ersten Landes in Südostasien mit Ehe für alle (2025). Buenos Aires (Argentinien, 2010) und Mexiko-Stadt (das 2009 die gleichgeschlechtliche Ehe beschloss) gehören zu den offensten Hauptstädten Lateinamerikas. Für Fernreisen wählen Sie hohe Höchstbeträge für Behandlungskosten.'] },
                 { h: 'Versicherung für Städtereisen', list: ['Diebstahl und Taschendiebe: Prüfen Sie die Höchstbeträge für Gepäck und Wertsachen sowie die Selbstbeteiligung.', 'Streiks und Verspätungen: Prüfen Sie die Verspätungsleistung.', 'Im Voraus bezahlte Hotels und Shows: Vergleichen Sie den Storno-Höchstbetrag mit der Gesamtsumme.'] }
             ]
-        }
+        },
+        schengen: schengenDe,
+        usa: usaDe,
+        ...prideGuides(prideEventsDe, PRIDE_DESTS)
     }
 };
 export default de;
