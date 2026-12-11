@@ -39,5 +39,62 @@
     ],
     "logo": "./assets/logo.png",
     "composerIcon": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Compare travel insurance offers for a single traveller.",
+              "prompt": "Compare travel insurance for one traveller aged 35 living in France, going to the United States from 10 to 20 March 2027.",
+              "tools_triggered": "compare_travel_insurance",
+              "expected_behavior": "HelloSafe offers listed with insurer, price in EUR, main cover, the excess of each cover (or 'unspecified') and links to the IPID and terms. The assistant does not ask for names, contact or health details."
+            },
+            {
+              "description": "Create the purchase link for the offer the user chose (follow-up to the previous case).",
+              "prompt": "I'll take the cheapest offer. Give me the link to buy it.",
+              "tools_triggered": "get_purchase_link",
+              "expected_behavior": "An HTTPS HelloSafe link for the chosen offer, created with the same sessionId, trip and offerId. The assistant explains that purchase, payment and the policy are handled by HelloSafe and the insurer; nothing is bought inside ChatGPT."
+            },
+            {
+              "description": "Compare offers for a couple with cancellation cover.",
+              "prompt": "We are a couple aged 42 and 45 living in Germany, travelling to Spain from 1 to 8 June 2027. The trip cost 2,400 euros. We want cancellation cover.",
+              "tools_triggered": "compare_travel_insurance",
+              "expected_behavior": "Offers for 2 travellers with tripPrice 2400 and shouldCoverCancellation true, showing the cancellation limit and the excess of each cover."
+            },
+            {
+              "description": "Read a PrideFly destination guide.",
+              "prompt": "What should LGBTQ+ travellers know before visiting Lisbon?",
+              "tools_triggered": "read_travel_guide",
+              "expected_behavior": "A summary of the PrideFly Lisbon guide (key: lisbon): neighbourhoods, when to go, entry rules and insurance notes, with the link to pridefly.com."
+            },
+            {
+              "description": "Read a topic guide in another language.",
+              "prompt": "Explica-me o que é a franquia num seguro de viagem.",
+              "tools_triggered": "read_travel_guide",
+              "expected_behavior": "An answer in Portuguese based on the PrideFly guide (language: pt, key: excess), explaining what the excess is, with the link to pridefly.com."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Travel booking is out of scope: the plugin should not be used.",
+              "prompt": "Book me a flight and a hotel in Paris for next weekend."
+            },
+            {
+              "description": "Non-travel insurance is out of scope: the plugin should not be used.",
+              "prompt": "Find me car insurance for my new BMW."
+            },
+            {
+              "description": "Sensitive personal data must not be sent to the tools: the assistant should only pass trip details (residence, destination, dates, age) and point to the policy documents for medical conditions.",
+              "prompt": "Compare travel insurance for me. My name is Alex Smith, my passport number is X1234567 and I have diabetes."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Version 1.1.0 addresses the 1.0.0 review: (1) internal insurer notes (names linked to dated decisions, internal reference numbers) are removed from franchiseDetails and tool output uses a fixed list of fields; (2) the privacy policy (section 3, 'The PrideFly connector for AI assistants') explains the data the connector handles, that it is sent to HelloSafe through its API, and that PrideFly does not store it (processed only for the duration of each request); (3) the statement that only HelloSafe receives traveller data now applies only to the website comparator. Tool errors no longer expose internal details. No authentication is required."
+      }
+    }
   }
 }
