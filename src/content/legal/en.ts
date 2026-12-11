@@ -1,7 +1,7 @@
 import type { LegalPages } from '../types';
 import { OPERATOR as O, PARTNER as P, HOSTING, MAIL } from './data';
 
-const updated = 'Last updated: 8 December 2026.';
+const updated = 'Last updated: 11 December 2026.';
 const hs = `**${P.legalName}** ("${P.name}"), ${P.registry}, registered office at ${P.address}, France, an insurance intermediary (broker) registered with ORIAS under number ${P.orias} (verifiable at [orias.fr](${P.oriasUrl})) and supervised by the French Prudential Supervision and Resolution Authority (ACPR)`;
 
 const pages: LegalPages = {
@@ -35,33 +35,44 @@ const pages: LegalPages = {
             { h: '2. The HelloSafe comparator', p: [
                 'The [Compare](page:compare) page shows the HelloSafe comparator in a frame (iframe) loaded directly from hellosafe.com. The details you enter in the comparator (country of residence, destination, dates, ages and options and, if you buy, your identity, contact details, payment details and any health data) are sent directly to HelloSafe. **HelloSafe alone receives and stores this data.**',
                 'When the frame loads, your browser connects to HelloSafe servers, which receive your IP address and technical browser data and may use the cookies or local storage needed for the comparison and purchase, under the HelloSafe privacy and cookie policies.',
-                'The frame address includes our partner reference, so that HelloSafe can attribute sales made from the site to PrideFly. HelloSafe may inform us of these sales and cancellations (sale identifier, insurer, amounts and status) so that our commission can be paid, without the traveller’s personal data.'
+                'The frame address includes our partner reference, so that HelloSafe can attribute sales made from the site to PrideFly. HelloSafe may inform us of these sales and cancellations (sale identifier, insurer, amounts and status) so that our commission can be paid, without the traveller’s personal data.',
+                "This section concerns the comparator on the website. When you use PrideFly through an AI assistant, the trip details pass through our server on their way to HelloSafe, as described in section 3."
             ] },
-            { h: '3. Technical data', p: ['Like any website, our hosting provider (Netlify) records technical data needed for operation and security (IP address, browser type, pages requested, date and time), kept for short periods for troubleshooting and abuse prevention.'] },
-            { h: '4. Email contact', p: [`If you write to ${MAIL}, we process the data you send (name, email and message) in order to reply.`] },
-            { h: '5. Cookies and statistics', p: ['The PrideFly site is cookie-free: it measures visits with its own counter in place of third-party audience analytics tools (such as Google Analytics or Google Tag Manager), and consists of reading pages, without forms or accounts. Fonts are served by the site itself.', 'We use our own cookie-free visit counter. For each page viewed it records the page, where the visit came from (referring site or campaign), the time spent, the country (derived by the host from the IP address, which is discarded) and the device type. On the Compare page it also records the events that the HelloSafe comparator reports to the page (prices shown, offer chosen and sale confirmed, with trip type, insurer, price and sale reference), without any personal data about travellers. The IP address and the browser identification string are discarded, and these statistics are anonymous.', 'The only cookies or local storage that may be used are those of HelloSafe, inside the comparator, described in section 2.'] },
-            { h: '6. Purposes and legal bases', list: [
+            { h: "3. The PrideFly connector for AI assistants (ChatGPT, Claude)", p: [
+                "PrideFly offers a connector (an MCP server at pridefly.com/mcp) that lets AI assistants such as ChatGPT and Claude compare HelloSafe travel insurance offers and read the PrideFly guides. When you ask an assistant for offers, it sends our server only the trip details needed for the quote: trip type, departure and return dates, country of residence (and US state, where relevant), destination countries, travellers’ ages and, optionally, the trip price, booking date and currency and the cancellation and extreme-sports options. The connector does not ask for names, contact details, health data or payment details.",
+                "Our server uses these details only to obtain the offers from HelloSafe through its API and, if you choose an offer, to create the HelloSafe purchase link. It returns to the assistant the offers (prices, cover, excesses and policy documents), the reference of the HelloSafe quote session and the trip details used for the quote, which the assistant needs to create the purchase link. Insurers’ internal notes and internal reference numbers are removed from the conditions before they are returned.",
+                "**PrideFly does not store these details: they are processed in memory only for the duration of each request (a few seconds) and are not written to any database or log.** HelloSafe receives them through its API as an independent controller and keeps them under its own privacy policy; HelloSafe quote sessions and purchase links expire automatically. The purchase itself (identity, contact and payment details) takes place only on the HelloSafe site.",
+                "The AI assistant you use (for example, OpenAI for ChatGPT or Anthropic for Claude) processes your conversation, including the details you give it, under its own privacy policy. Our hosting provider records only technical request data (section 4)."
+            ] },
+            { h: '4. Technical data', p: ['Like any website, our hosting provider (Netlify) records technical data needed for operation and security (IP address, browser type, pages requested, date and time), kept for short periods for troubleshooting and abuse prevention.'] },
+            { h: '5. Email contact', p: [`If you write to ${MAIL}, we process the data you send (name, email and message) in order to reply.`] },
+            { h: '6. Cookies and statistics', p: ['The PrideFly site is cookie-free: it measures visits with its own counter in place of third-party audience analytics tools (such as Google Analytics or Google Tag Manager), and consists of reading pages, without forms or accounts. Fonts are served by the site itself.', 'We use our own cookie-free visit counter. For each page viewed it records the page, where the visit came from (referring site or campaign), the time spent, the country (derived by the host from the IP address, which is discarded) and the device type. On the Compare page it also records the events that the HelloSafe comparator reports to the page (prices shown, offer chosen and sale confirmed, with trip type, insurer, price and sale reference), without any personal data about travellers. The IP address and the browser identification string are discarded, and these statistics are anonymous.', 'The only cookies or local storage that may be used are those of HelloSafe, inside the comparator, described in section 2.'] },
+            { h: '7. Purposes and legal bases', list: [
                 'Showing the HelloSafe comparator at your request: legitimate interest in providing the requested service (Art. 6(1)(f) GDPR).',
+                "Answering, through the AI assistant connector, your request for travel insurance offers or a purchase link: steps taken at your request before entering into a contract and legitimate interest (Art. 6(1)(b) and (f) GDPR).",
                 'Measuring visits to the site and use of the comparator, through statistics without personal data, to improve the content: legitimate interest (Art. 6(1)(f) GDPR).',
                 'Receiving from HelloSafe the sales linked to our reference, to invoice our commission: legitimate interest (Art. 6(1)(f)).',
                 'Site operation, security and abuse prevention: legitimate interest (Art. 6(1)(f)).',
                 'Replying to your messages: legitimate interest and steps taken at your request.',
                 'Legal, tax and accounting obligations: legal obligation (Art. 6(1)(c)).'
             ] },
-            { h: '7. Who we share data with', list: [
+            { h: '8. Who we share data with', list: [
                 `**HelloSafe** (${P.legalName}, ${P.registry}, ${P.address}, France): receives directly, through the comparator embedded on the site, the details you enter and, if you buy, the data needed for the purchase. This data is processed exclusively by HelloSafe and the insurers under their own privacy policies.`,
+                "**HelloSafe, through the AI assistant connector**: receives from our server, through its API, the trip details described in section 3, to calculate the offers and create the purchase link.",
                 'Service providers acting on our behalf (processors): website hosting (Netlify), the database for visit statistics (Supabase) and our email service provider.',
                 'Authorities, where required by law.',
                 'Personal data is used only for the purposes described here and shared solely with the recipients listed in this section.'
             ] },
-            { h: '8. Transfers outside the European Economic Area', p: ['Some providers, such as Netlify, may process data outside the EEA, in particular in the United States. In those cases, transfers rely on an adequacy decision of the European Commission (including the EU-US Data Privacy Framework, where the provider is certified) or on standard contractual clauses approved by the Commission.'] },
-            { h: '9. How long we keep data', list: [
+            { h: '9. Transfers outside the European Economic Area', p: ['Some providers, such as Netlify, may process data outside the EEA, in particular in the United States. In those cases, transfers rely on an adequacy decision of the European Commission (including the EU-US Data Privacy Framework, where the provider is certified) or on standard contractual clauses approved by the Commission.'] },
+            { h: '10. How long we keep data', list: [
                 'Sales and cancellation records reported by HelloSafe: for the legal retention period for accounting records (10 years).',
+                "Trip details received through the AI assistant connector: not stored by PrideFly; processed only for the duration of each request (a few seconds). HelloSafe quote sessions and purchase links expire automatically on HelloSafe’s side.",
+                "Visit and comparator statistics (section 6): anonymous, with no personal data, so they do not identify anyone.",
                 'Emails: for as long as needed to deal with the matter and then up to 3 years.',
                 'Hosting technical logs: for the provider’s periods, usually short.'
             ] },
-            { h: '10. Your rights', p: [`You may request access, rectification, erasure, restriction or portability of your data and object to processing based on legitimate interest by writing to ${MAIL}. For data processed on the HelloSafe platform, contact HelloSafe. You also have the right to lodge a complaint with the Portuguese data protection authority, the CNPD ([cnpd.pt](https://www.cnpd.pt)), or with the supervisory authority of the country where you live.`] },
-            { h: '11. Changes', p: ['We may update this policy, for example if we add measurement tools to the site. The version in force is always the one published on this page, with the date of the last update.'] }
+            { h: '11. Your rights', p: [`You may request access, rectification, erasure, restriction or portability of your data and object to processing based on legitimate interest by writing to ${MAIL}. For data processed on the HelloSafe platform, contact HelloSafe. You also have the right to lodge a complaint with the Portuguese data protection authority, the CNPD ([cnpd.pt](https://www.cnpd.pt)), or with the supervisory authority of the country where you live.`] },
+            { h: '12. Changes', p: ['We may update this policy, for example if we add measurement tools to the site. The version in force is always the one published on this page, with the date of the last update.'] }
         ]
     },
     terms: {
