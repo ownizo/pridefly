@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "pridefly": {
+      "type": "http",
+      "url": "https://pridefly.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": { "type": "none" }
+        }
+      }
+    }
+  }
+}
