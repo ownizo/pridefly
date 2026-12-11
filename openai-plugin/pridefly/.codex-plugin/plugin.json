@@ -1,0 +1,34 @@
+{
+  "name": "pridefly",
+  "version": "1.1.0",
+  "description": "Plan LGBTQ+ travel with PrideFly destination guides in five languages and compare travel insurance offers from HelloSafe, the insurance intermediary, with prices, cover, excesses and policy documents.",
+  "author": {
+    "name": "Ownizo, Unipessoal Lda.",
+    "email": "info@pridefly.com",
+    "url": "https://pridefly.com"
+  },
+  "homepage": "https://pridefly.com",
+  "repository": "https://github.com/ownizo/pridefly",
+  "license": "Proprietary",
+  "keywords": ["travel insurance", "LGBTQ+ travel", "travel guides", "HelloSafe"],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "PrideFly",
+    "shortDescription": "Compare travel insurance",
+    "longDescription": "Plan LGBTQ+ travel with PrideFly destination and topic guides in English, Portuguese, Spanish, French and German. Compare travel insurance offers from HelloSafe for your trip, using only trip details (trip type, dates, country of residence, destinations and travellers' ages), with prices, cover, the excess of each cover and the policy documents. When you choose an offer, PrideFly creates the HelloSafe link where you review the terms and complete the purchase. PrideFly is a marketing platform run by Ownizo, Unipessoal Lda.; insurance is sold by HELLO SAFE SAS, an insurance intermediary registered with ORIAS (no. 21008038). PrideFly never asks for names, contact, health or payment details and does not store trip details.",
+    "developerName": "Ownizo, Unipessoal Lda.",
+    "category": "Travel",
+    "websiteURL": "https://pridefly.com",
+    "privacyPolicyURL": "https://pridefly.com/en/privacy",
+    "termsOfServiceURL": "https://pridefly.com/en/terms-and-conditions",
+    "supportURL": "https://pridefly.com/en/about",
+    "brandColor": "#1E1442",
+    "defaultPrompt": [
+      "Compare travel insurance for a 10-day trip to New York",
+      "What should LGBTQ+ travellers know before visiting Lisbon?",
+      "Explain travel insurance excess for a couple's trip"
+    ],
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/icon.png"
+  }
+}
